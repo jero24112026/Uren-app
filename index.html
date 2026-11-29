@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=6.3">
 <script>window.STANDALONE=true;window.PROXY='https://cold-credit-ee38.jelle-rotensen.workers.dev/'</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Caveat:wght@600;700&display=swap">
 <style>
 /* Layout: één kolom, maandoverzicht bovenaan, dagenlijst, vaste exportknop onderaan; dag bewerken in een bladwijzer-sheet */
 :root{
@@ -31,7 +31,7 @@
   --accent:#E3263A; --accent-ink:#FFFFFF; --soft:#3A1A1F; --sun:#3E2A13; --sun-ink:#FFC98A; --danger:#FF8A95; --ok:#4CC26A; --ok-ink:#0B1F10; --logo-bg:#FFFFFF; --action:#FF8E1F; --action-ink:#1C1000; color-scheme:dark}
 *{box-sizing:border-box}
 html,body,button,input,textarea,label,a{touch-action:manipulation}
-body{background:var(--page);color:var(--fg);font:15px/1.4 var(--font);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 76px;-webkit-text-size-adjust:100%}
+body{background:var(--page);color:var(--fg);font:15px/1.4 var(--font);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 12px;-webkit-text-size-adjust:100%}
 .wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -293,6 +293,7 @@ select{font:16px var(--font);color:var(--fg);background:var(--bg);border:1px sol
 .sheet.intro{position:relative}
 .inav{position:absolute;top:34%;width:38px;height:38px;border-radius:50%;border:1px solid var(--edge);background:var(--surface);color:var(--fg);display:grid;place-items:center;font:600 24px/1 var(--font);padding:0 0 3px;box-shadow:0 1px 4px rgba(0,0,0,.14);z-index:2}
 .inav.prev{left:8px}.inav.next{right:8px}
+.veil.pop .sheet.intro{position:relative;overflow-x:hidden}
 @media (prefers-reduced-motion:no-preference){.swi.sw-l{animation:swipe 1.8s ease-in-out infinite}.swi.sw-r{animation:swiper 1.8s ease-in-out infinite}.swi.sw-b{animation:swipeb 2.6s ease-in-out infinite}@keyframes swipe{0%,15%{transform:translateX(8px)}55%,70%{transform:translateX(-10px)}100%{transform:translateX(8px)}}@keyframes swiper{0%,15%{transform:translateX(-8px)}55%,70%{transform:translateX(10px)}100%{transform:translateX(-8px)}}@keyframes swipeb{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}.inav.pulse{animation:nudge 1.8s ease-in-out infinite}@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}}
 .intro p,.intro h2{padding:0 34px}
 .intro .swh{padding:0}
@@ -307,7 +308,7 @@ select{font:16px var(--font);color:var(--fg);background:var(--bg);border:1px sol
 .setup .intro-ic{width:80px;height:80px;border-radius:22px}
 .setup p{padding:0}
 .setup.intro h2{padding:0}
-.foot{position:fixed;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 2*max(16px,env(safe-area-inset-left,0px))));bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:5;padding:10px 16px;background:var(--surface);border:1px solid var(--edge);border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.foot{position:static;max-width:560px;margin:18px auto calc(4px + env(safe-area-inset-bottom,0px));padding:9px 16px;background:var(--surface);border:1px solid var(--edge);border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .foot b{color:var(--accent);font:700 14px var(--display)}
 .foot .fic{color:var(--accent);flex:none}
 .foot .fdot{opacity:.5}
@@ -349,7 +350,7 @@ select{font:16px var(--font);color:var(--fg);background:var(--bg);border:1px sol
 .sp-fx .st{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:sptw 1.8s ease-in-out infinite}
 @keyframes sptw{0%,100%{opacity:.2}50%{opacity:1}}
 
-.sp-fx .svi{width:1em;height:1.35em;display:block}.sp-fx .svi.tall{height:2.2em}
+.sp-fx .svi{width:1em;height:1.35em;display:block}.sp-fx .svi.pep{width:.85em;height:.85em;filter:drop-shadow(0 0 1.5px rgba(255,230,190,.9)) drop-shadow(0 2px 2px rgba(0,0,0,.3))}.sp-fx .svi.tall{height:2.2em}
 .sp-fx .pt.calm{top:-12%;animation:spcalm linear infinite}
 @keyframes spcalm{0%{transform:translate(0,0) rotate(-18deg)}25%{transform:translate(var(--sx),28vh) rotate(16deg)}50%{transform:translate(0,58vh) rotate(-14deg)}75%{transform:translate(var(--sx),86vh) rotate(14deg)}100%{transform:translate(0,118vh) rotate(-10deg)}}
 .splash.th-kerst{background:linear-gradient(180deg,#071630 0%,#123566 55%,#2C5C93 100%)}
@@ -536,7 +537,8 @@ select{font:16px var(--font);color:var(--fg);background:var(--bg);border:1px sol
 .nopl-b{display:flex;gap:8px;flex:none}
 .nopl-b .btn{padding:0 14px}
 .nopl-b .btn.ghost{background:var(--surface)}
-@media (max-width:400px){.today.nopl{flex-direction:column;align-items:stretch}.nopl-b .btn{flex:1}}
+@media (max-width:400px){.today.nopl{flex-direction:column;align-items:stretch}
+.today.bkrem{flex-direction:column;align-items:stretch}.nopl-b .btn{flex:1}}
 .thm{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:14px}
 .thm b{font-size:15px}
 .thm .hint{margin:0}
@@ -642,6 +644,139 @@ body.nofun .mbar.urg::before{animation:none}
 .eompop p{margin:0;color:var(--muted)}.eompop p b{color:var(--fg)}
 .eompop .btn{width:100%;margin-top:4px}
 body.nofun .mbar.urg:not(.open) .bell svg{animation:none}
+
+.rslink{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;background:none;color:var(--accent);font:600 14.5px var(--font);min-height:44px;padding:0 6px;text-decoration:underline;text-underline-offset:3px}
+.rslink.mut{color:var(--muted)}
+.intro .rslink{align-self:center;margin-top:-4px}
+.rsrow{display:flex;justify-content:space-between;width:100%;gap:8px;margin-top:-4px}
+.rstsheet{align-items:center;text-align:center;gap:10px!important;padding:24px 20px!important}
+.rstsheet .rsic{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--sun);color:var(--sun-ink)}
+.rstsheet h2{margin:0;font:700 22px/1.2 var(--display)}
+.rsdl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:4px 0;width:100%;text-align:left;background:var(--bg);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.rsdl dt{color:var(--muted)}.rsdl dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.rstsheet .actions{width:100%}
+
+.newsheet{gap:10px!important;padding:24px 20px!important;text-align:left}
+.newsheet .nwic{font-size:42px;line-height:1;text-align:center}
+.newsheet h2{margin:0;text-align:center;font:700 23px/1.2 var(--display)}
+.newsheet>.hint{text-align:center;margin:-4px 0 4px}
+.nwl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.nwl li{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start;background:var(--bg);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.4}
+.nwl li>span:first-child{font-size:20px;line-height:1.2}
+.nwv{display:block;margin-top:6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.newsheet .btn{width:100%;margin-top:6px;position:sticky;bottom:0;box-shadow:0 -12px 14px 8px var(--surface),0 30px 0 12px var(--surface)}
+@media (prefers-reduced-motion:no-preference){body:not(.nofun) .newsheet .nwic{animation:cpop .7s ease-out both}}
+
+/* tikhint: handje met rimpelingen */
+.sp-tap{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:tapin .5s ease-out 1.3s forwards;pointer-events:none}
+.tapc{position:relative;width:86px;height:86px;display:grid;place-items:center}
+.tapc i{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(255,255,255,.95);box-shadow:0 0 10px rgba(0,0,0,.15);opacity:0}
+.taph{position:relative;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.tapt{padding:5px 12px;border-radius:999px;background:rgba(20,20,24,.55);color:#fff;font:700 14px 'Inter',system-ui,sans-serif;white-space:nowrap;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+@keyframes tapin{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:no-preference){.tapc i{animation:tapring 1.8s ease-out infinite}.tapc i:nth-child(2){animation-delay:.6s}.tapc i:nth-child(3){animation-delay:1.2s}.taph{animation:tapp 1.8s ease-in-out infinite}}
+@media (prefers-reduced-motion:reduce){.tapc i:first-child{opacity:.8;transform:scale(.8)}}
+@keyframes tapp{0%,100%{transform:translateY(-4px)}40%,55%{transform:translateY(2px) scale(.92)}}
+@keyframes tapring{from{transform:scale(.3);opacity:1}to{transform:scale(1.4);opacity:0}}
+.splash:not(.th) .tapc i,.splash.th-pasen .tapc i,.splash.th-bday .tapc i,.cele.ty-bday .tapc i,.cele.ty-pasen .tapc i{border-color:rgba(240,120,0,.85);box-shadow:none}
+.ce-tap{position:fixed;animation:tapin .5s ease-out 1.3s forwards,tapout .4s ease-in calc(var(--cd,2s) - .2s) forwards}
+@keyframes tapout{to{opacity:0;transform:translate(-50%,12px)}}
+.cele{cursor:pointer}
+
+.hlpbtn{display:flex;align-items:center;gap:12px;width:100%;border:2px solid var(--action);background:var(--sun);color:var(--sun-ink);border-radius:14px;padding:12px 14px;text-align:left}
+.hlpbtn .mi-ic{font-size:22px;background:var(--surface)}
+.hlpbtn span:nth-child(2){display:grid;flex:1}.hlpbtn b{font-size:16px}.hlpbtn small{font-size:13px;opacity:.85}
+.hlpbtn .mi-ch{font-size:22px}
+.bkos{align-self:stretch}
+.bkg{background:var(--bg);border-radius:14px;padding:14px 14px 6px}
+.bkg h3{margin:0 0 10px;display:flex;align-items:center;gap:8px;font:700 17px/1.25 var(--display)}
+.bks{list-style:none;counter-reset:st;margin:0;padding:0;display:grid;gap:10px}
+.bks li{counter-increment:st;position:relative;padding:0 0 10px 40px;font-size:15.5px;line-height:1.45;border-bottom:1px solid var(--line)}
+.bks li:last-child{border-bottom:0}
+.bks li::before{content:counter(st);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--action);color:var(--action-ink);font:800 14px/28px var(--font);text-align:center}
+.bktips{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
+
+.greet .hl{transition:opacity .35s ease,transform .35s ease}
+.greet .hl.hlout{opacity:0;transform:translateY(-4px)}
+.greet .hl.hlin{opacity:0;transform:translateY(4px);transition:none}
+@media (prefers-reduced-motion:reduce){.greet .hl{transition:none}}
+
+.stgo{display:inline;border:0;background:none;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--action) 55%,transparent);text-underline-offset:3px}
+.stgo .gdc{color:var(--action);vertical-align:-1px;margin-left:3px}
+.golink{display:inline-flex;align-items:center;gap:3px;margin-top:4px;border:0;background:none;padding:2px 0;color:var(--sun-ink);font:700 14px var(--font);text-decoration:underline;text-underline-offset:3px;min-height:32px}
+.today p .golink{display:flex}
+@media (prefers-reduced-motion:no-preference){.flash{animation:flsh .45s ease-in-out 2}}
+@keyframes flsh{50%{transform:scale(1.12);box-shadow:0 0 0 4px var(--action)}}
+
+/* compacte balk bovenin bij scrollen, met logo */
+.mini{padding-top:calc(env(safe-area-inset-top,0px) + 5px)!important;padding-bottom:5px!important}
+.mini .icon{width:38px;height:38px;border-radius:11px}
+.mini-in{grid-template-columns:34px 1fr 38px!important;gap:8px!important}
+.mini .mrow{display:flex;align-items:center;justify-content:flex-start;gap:8px;max-width:100%}.mini .mtb{text-align:left}.mini .mrow .chev{color:var(--muted);flex:none}
+.mini .mlogo{width:30px;height:30px;flex:none}
+.mini .mt b{font-size:18px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ingeklapte weken */
+.fold-h{display:none;width:100%;border:0;background:transparent;color:var(--fg);align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;text-align:left;font:inherit}
+.wkcard.fold .fold-h{display:flex}
+.wkcard.fold:not(.open) .wgrid,.wkcard.fold:not(.open) .row,.wkcard.fold .week{display:none}
+.wkcard.fold.open .fold-h{border-bottom:1px solid var(--line)}
+.fold-h .fl{display:flex;align-items:baseline;gap:8px;min-width:0;white-space:nowrap;overflow:hidden}
+.fold-h .fl b{font:700 16px var(--display)}
+.fold-h .fl i{font-style:normal;font-size:13px;color:var(--muted);white-space:nowrap}
+.fold-h .fr{display:flex;align-items:center;gap:8px;flex:none}
+.fold-h .fr b{font:700 15px var(--display);font-variant-numeric:tabular-nums}
+.fold-h .fr i{font-style:normal;font-size:13px;color:var(--muted)}
+.fold-h .fr .ob{font-size:12px;display:inline;margin:0}
+.fold-h .fok{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ok);color:var(--ok-ink);font-size:13px;font-weight:800}
+.fold-h .chev{transition:transform .2s;color:var(--muted)}
+.wkcard.fold.open .fold-h .chev{transform:rotate(180deg)}
+.wkcard.fold:not(.open){background:var(--surface)}
+
+.slogan{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0 0;color:var(--muted);font-size:13.5px}
+.slogan img{width:22px;height:22px}.slogan b{color:var(--accent);font-family:var(--display)}
+.mini .mmenu{background:var(--surface)}
+
+.foot .flogo{width:30px;height:30px;flex:none}
+.foot .ftx{display:grid;gap:1px;text-align:left;line-height:1.25}
+.foot .ftx>span{color:var(--fg);font-size:13.5px}
+.foot .ftx small{font-size:12px;color:var(--muted)}
+
+.mini .mpill{display:inline-flex;align-items:center;justify-self:center;max-width:100%;border:1px solid var(--line);border-radius:999px;background:var(--bg);padding:2px}
+.mini .mpill .mtb{width:auto;padding:0 6px;min-width:0}
+.mini .mpill b{display:block;font:700 16.5px/1.2 var(--display)!important;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:capitalize}
+.mini .mar{width:34px;height:34px;flex:none;border:0;border-radius:50%;background:var(--surface);color:var(--fg);font-size:20px;line-height:1;box-shadow:0 1px 2px rgba(0,0,0,.12);display:grid;place-items:center;padding:0 0 2px}
+.mini .mlogo{width:32px;height:32px}
+
+/* rechts: twee blokjes (bevestigen + Excel) */
+.kcol{display:grid;grid-template-rows:1fr auto;gap:10px;min-width:0}
+.ktile{background:var(--surface);border:1px solid var(--edge);border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:10px 12px;text-align:left;font:inherit;color:var(--fg);min-width:0}
+.ktile small{display:block;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.kconf{border-top:4px solid var(--action);display:flex;flex-direction:column;justify-content:center;gap:2px}
+button.kconf{cursor:pointer}
+.kconf .krow{display:flex;align-items:baseline;gap:7px}
+.kconf .krow b{font:700 27px/1.05 var(--display);color:var(--action)}
+.kconf .krow span{font-size:14px;color:var(--muted)}
+.kconf.kdone{border-top-color:var(--ok)}
+.kconf.kdone .krow{align-items:center}
+.kconf .kok{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ok);color:var(--ok-ink)!important;font-weight:800;font-size:15px!important}
+.kconf.kempty{border-top-color:var(--line)}
+.kexc{background:var(--action);border-color:var(--action);color:var(--action-ink);display:flex;align-items:center;gap:10px;padding:11px 12px;cursor:pointer}
+.kexc span{display:grid;min-width:0}.kexc b{font-size:15.5px;font-weight:800}.kexc i{font-style:normal;font-size:12px;font-weight:600;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kexc svg{flex:none}
+
+/* menu: onderkant */
+.slh{margin:-2px 0 0;font-size:12.5px}
+.mfoot{display:grid;justify-items:center;gap:2px;margin-top:10px;padding:18px 12px 6px;border-top:1px solid var(--line);text-align:center}
+.mflogo{width:46px;height:46px;margin-bottom:4px}
+.mfname{font:700 19px var(--display);color:var(--accent)}
+.mfslog{font:700 21px/1.1 'Caveat','Bradley Hand','Segoe Script','Comic Sans MS',cursive;color:var(--fg);margin-bottom:6px}
+.mfver{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.mfmade{font-size:12px;color:var(--muted)}
+/* opstartscherm: handgeschreven leus */
+.splash .sp-hand{margin-top:6px;font:700 24px/1.1 'Caveat','Bradley Hand','Segoe Script','Comic Sans MS',cursive;color:#2B2B2D;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){.splash .sp-hand{clip-path:inset(0 100% 0 0);animation:handw 1.4s steps(28,end) .7s forwards}}
+@keyframes handw{to{clip-path:inset(0 0 0 0)}}
 @supports not (color:color-mix(in srgb,red 50%,blue)){
 .blocks.tl li:not(:last-child) .dt::after{background:rgba(106,51,0,0.3)}
 .row.we{background:rgba(225,225,228,0.35)}
@@ -690,7 +825,7 @@ try{var St={};try{St=JSON.parse(localStorage.getItem("uren-v1")||"{}")||{}}catch
   else if(mo===4&&(da===26||da===27))t="kd";
   if(window.__spt)t=window.__spt;
   var G={bday:["Gefeliciteerd"+(fn?", "+fn:"")+"! 🎉",["🎈","🎈","🎈","🎉","🎁"],"rise"],
-   sint:["Fijne Sinterklaastijd! 🎁",["🍪",'<svg class="svi" viewBox="0 0 40 54"><path d="M20 3C31 11 36 22 34 44H6C4 22 9 11 20 3Z" fill="#E0122E" stroke="#F5C542" stroke-width="3"/><path d="M20 13v24M12 24h16" stroke="#F5C542" stroke-width="4" stroke-linecap="round"/><rect x="4" y="42" width="32" height="9" rx="2.5" fill="#F5C542"/></svg>',"🎁",'<svg class="svi tall" viewBox="0 0 30 74"><path d="M14 72V24C14 10 27 6 28 15C29 23 20 25 19 18" fill="none" stroke="#F5C542" stroke-width="4.5" stroke-linecap="round"/><circle cx="14" cy="34" r="3.5" fill="#F5C542"/></svg>',"🍬","🍪","🍫",'<svg class="svi" viewBox="0 0 40 54"><path d="M20 3C31 11 36 22 34 44H6C4 22 9 11 20 3Z" fill="#E0122E" stroke="#F5C542" stroke-width="3"/><path d="M20 13v24M12 24h16" stroke="#F5C542" stroke-width="4" stroke-linecap="round"/><rect x="4" y="42" width="32" height="9" rx="2.5" fill="#F5C542"/></svg>'],"calm"],
+   sint:["Fijne Sinterklaastijd! 🎁",['<svg class="svi pep" viewBox="0 0 20 20"><defs><radialGradient id="pg" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#C98A4B"/><stop offset=".55" stop-color="#9A5A26"/><stop offset="1" stop-color="#6B3A14"/></radialGradient></defs><path d="M10 2.2c3.9-.2 7.6 2.6 7.8 6.9.2 4.6-3.2 8.6-7.6 8.7-4.5.1-7.9-3.3-7.9-7.6C2.3 5.8 5.8 2.4 10 2.2z" fill="url(#pg)"/><path d="M6.5 7.5c1-1.2 2.6-1.8 3.9-1.6" stroke="#E2B07A" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".8"/><circle cx="12.6" cy="11.4" r=".8" fill="#5A2F10" opacity=".7"/><circle cx="8.2" cy="12.8" r=".6" fill="#5A2F10" opacity=".6"/><circle cx="11" cy="14.6" r=".5" fill="#5A2F10" opacity=".5"/></svg>','<svg class="svi" viewBox="0 0 40 54"><path d="M20 3C31 11 36 22 34 44H6C4 22 9 11 20 3Z" fill="#E0122E" stroke="#F5C542" stroke-width="3"/><path d="M20 13v24M12 24h16" stroke="#F5C542" stroke-width="4" stroke-linecap="round"/><rect x="4" y="42" width="32" height="9" rx="2.5" fill="#F5C542"/></svg>',"🎁",'<svg class="svi tall" viewBox="0 0 30 74"><path d="M14 72V24C14 10 27 6 28 15C29 23 20 25 19 18" fill="none" stroke="#F5C542" stroke-width="4.5" stroke-linecap="round"/><circle cx="14" cy="34" r="3.5" fill="#F5C542"/></svg>',"🍬",'<svg class="svi pep" viewBox="0 0 20 20"><defs><radialGradient id="pg" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#C98A4B"/><stop offset=".55" stop-color="#9A5A26"/><stop offset="1" stop-color="#6B3A14"/></radialGradient></defs><path d="M10 2.2c3.9-.2 7.6 2.6 7.8 6.9.2 4.6-3.2 8.6-7.6 8.7-4.5.1-7.9-3.3-7.9-7.6C2.3 5.8 5.8 2.4 10 2.2z" fill="url(#pg)"/><path d="M6.5 7.5c1-1.2 2.6-1.8 3.9-1.6" stroke="#E2B07A" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".8"/><circle cx="12.6" cy="11.4" r=".8" fill="#5A2F10" opacity=".7"/><circle cx="8.2" cy="12.8" r=".6" fill="#5A2F10" opacity=".6"/><circle cx="11" cy="14.6" r=".5" fill="#5A2F10" opacity=".5"/></svg>','<svg class="svi pep" viewBox="0 0 20 20"><defs><radialGradient id="pg" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#C98A4B"/><stop offset=".55" stop-color="#9A5A26"/><stop offset="1" stop-color="#6B3A14"/></radialGradient></defs><path d="M10 2.2c3.9-.2 7.6 2.6 7.8 6.9.2 4.6-3.2 8.6-7.6 8.7-4.5.1-7.9-3.3-7.9-7.6C2.3 5.8 5.8 2.4 10 2.2z" fill="url(#pg)"/><path d="M6.5 7.5c1-1.2 2.6-1.8 3.9-1.6" stroke="#E2B07A" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".8"/><circle cx="12.6" cy="11.4" r=".8" fill="#5A2F10" opacity=".7"/><circle cx="8.2" cy="12.8" r=".6" fill="#5A2F10" opacity=".6"/><circle cx="11" cy="14.6" r=".5" fill="#5A2F10" opacity=".5"/></svg>','<svg class="svi pep" viewBox="0 0 20 20"><defs><radialGradient id="pg" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#C98A4B"/><stop offset=".55" stop-color="#9A5A26"/><stop offset="1" stop-color="#6B3A14"/></radialGradient></defs><path d="M10 2.2c3.9-.2 7.6 2.6 7.8 6.9.2 4.6-3.2 8.6-7.6 8.7-4.5.1-7.9-3.3-7.9-7.6C2.3 5.8 5.8 2.4 10 2.2z" fill="url(#pg)"/><path d="M6.5 7.5c1-1.2 2.6-1.8 3.9-1.6" stroke="#E2B07A" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".8"/><circle cx="12.6" cy="11.4" r=".8" fill="#5A2F10" opacity=".7"/><circle cx="8.2" cy="12.8" r=".6" fill="#5A2F10" opacity=".6"/><circle cx="11" cy="14.6" r=".5" fill="#5A2F10" opacity=".5"/></svg>',"🍫",'<svg class="svi pep" viewBox="0 0 20 20"><defs><radialGradient id="pg" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#C98A4B"/><stop offset=".55" stop-color="#9A5A26"/><stop offset="1" stop-color="#6B3A14"/></radialGradient></defs><path d="M10 2.2c3.9-.2 7.6 2.6 7.8 6.9.2 4.6-3.2 8.6-7.6 8.7-4.5.1-7.9-3.3-7.9-7.6C2.3 5.8 5.8 2.4 10 2.2z" fill="url(#pg)"/><path d="M6.5 7.5c1-1.2 2.6-1.8 3.9-1.6" stroke="#E2B07A" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".8"/><circle cx="12.6" cy="11.4" r=".8" fill="#5A2F10" opacity=".7"/><circle cx="8.2" cy="12.8" r=".6" fill="#5A2F10" opacity=".6"/><circle cx="11" cy="14.6" r=".5" fill="#5A2F10" opacity=".5"/></svg>','<svg class="svi" viewBox="0 0 40 54"><path d="M20 3C31 11 36 22 34 44H6C4 22 9 11 20 3Z" fill="#E0122E" stroke="#F5C542" stroke-width="3"/><path d="M20 13v24M12 24h16" stroke="#F5C542" stroke-width="4" stroke-linecap="round"/><rect x="4" y="42" width="32" height="9" rx="2.5" fill="#F5C542"/></svg>'],"calm"],
    kerst:["Fijne feestdagen! 🎄",["❄","❅","❆","❄","✦"],"snow"],
    nj:[(mo===12?"Alvast een gelukkig nieuwjaar!":"Gelukkig nieuwjaar!")+" 🥂",[],"fw"],
    pasen:["Vrolijk Pasen! 🐣",["🥚","🐣","🌷","🥚","🌼","🐰","🥚","🦋"],"rise"],
@@ -705,6 +840,7 @@ try{var St={};try{St=JSON.parse(localStorage.getItem("uren-v1")||"{}")||{}}catch
      H='<div class="moon"></div>'+H+'<div class="sleeb">'+SLEE+'</div><div class="hill h1"></div><div class="hill h2"></div><span class="tr" style="left:6%;bottom:9%;font-size:54px">🎄</span><span class="tr" style="left:24%;bottom:6%;font-size:34px">🎄</span><span class="tr" style="right:8%;bottom:8%;font-size:46px">☃️</span><span class="tr" style="right:28%;bottom:5%;font-size:30px">🎄</span><span class="tr gl" style="left:50%;bottom:3%;font-size:26px">🎁</span>'}
    if(t==="nj"){var yr=mo===12?Y+1:Y;H+='<div class="yr">'+yr+'</div><div class="flash"></div>'}
    fx.innerHTML=H;sp.insertBefore(fx,sp.firstChild)}}}catch(e){}
+var tp=document.createElement('div');tp.className='sp-tap';tp.setAttribute('aria-hidden','true');tp.innerHTML='<span class="tapc"><i></i><i></i><i></i><svg class="taph" viewBox="0 0 24 24" width="46" height="46" fill="#fff" stroke="#2B2B2D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V4.5a1.5 1.5 0 0 1 3 0V12M11 11.5v-2a1.5 1.5 0 0 1 3 0V12M14 10.5a1.5 1.5 0 0 1 3 0V12M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2 .2a6 6 0 0 1-5-2.7l-.2-.3c-.3-.5-1.4-2.4-3.3-5.7a1.5 1.5 0 0 1 .5-2 1.9 1.9 0 0 1 2.3.3L8 13"/></svg></span><span class="tapt">Tik ergens om verder te gaan</span>';sp.appendChild(tp);
 var gone=false,hide=function(){if(gone)return;gone=true;sp.classList.add("out");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},450)};sp.addEventListener("click",hide);setTimeout(hide,sp.classList.contains("th")?8000:5000)})();</script>
 <div class="mini" id="mini" aria-hidden="true"></div>
 <div class="wrap" id="app"></div>
@@ -718,7 +854,7 @@ const BOL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFcAAABXCAYAAABxyNlsAAB
 const themeOf=()=>S.theme==='light'||S.theme==='dark'?S.theme:'auto';
 function applyTheme(){const t=themeOf(),r=document.documentElement;if(t==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);
   const dk=t==='dark'||(t==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.querySelectorAll('meta[name=theme-color]').forEach(m=>{if(t==='auto'){m.setAttribute('content',m.getAttribute('media').includes('dark')?'#0F0F10':'#E6E6E8')}else m.setAttribute('content',dk?'#0F0F10':'#E6E6E8')})}
-const APP_VERSION='6.3',APP_DATE='28 november 2026';
+const APP_VERSION='6.4',APP_DATE='29 november 2026';
 // niet inzoomen: knijpen (iOS) en dubbeltikken tegenhouden
 ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
@@ -772,23 +908,34 @@ const autoOff=k=>!S.entries[k]&&!S.plans[k]&&k<tdKey()&&new Date(+k.slice(0,4),+
 function dayStat(k,os){const e=S.entries[k],td=tdKey();if(isDone(e)||autoOff(k))return'ok';if(e&&k<td)return'due';const p=S.plans[k];if(p&&!e)return k<=td?'due':'plan';if(os&&os.has(k))return'due';return''}
 function dueIn(y,m){const os=new Set(openDays(y,m)),o=[];for(let d=1;d<=daysIn(y,m);d++){const k=key(y,m,d);if(dayStat(k,os)==='due')o.push(k)}return o}
 const hasData=(y,m)=>{const pre=`${y}-${pad(m+1)}-`;return Object.keys(S.plans).some(k=>k.startsWith(pre))||Object.keys(S.entries).some(k=>k.startsWith(pre))};
+// eerstvolgende dag die nog bevestigd moet worden (oudste eerst)
+function firstDue(){const ks=Object.keys(S.entries).sort();let y=now.getFullYear(),m=now.getMonth();if(ks.length){const f=ks[0].split('-').map(Number);if(f[0]<y||(f[0]===y&&f[1]-1<m)){y=f[0];m=f[1]-1}}const ey=now.getFullYear(),em=now.getMonth();let g=0;while((y<ey||(y===ey&&m<=em))&&g++<60){const d=dueIn(y,m);if(d.length)return d[0];m++;if(m>11){m=0;y++}}return null}
+function goDue(){const cur=dueIn(Y,M),k=cur.length?cur[0]:firstDue();if(!k){toast('Alles is bevestigd');return}const [y,m]=k.split('-').map(Number);if(Y!==y||M!==m-1){Y=y;M=m-1;render()}
+  const el=document.querySelector(`[data-day="${k}"]`);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('flash')}setTimeout(()=>{if(el)el.classList.remove('flash');openDay(k)},450)}
 function dueAll(){const ks=Object.keys(S.entries).sort();let y=now.getFullYear(),m=now.getMonth();if(ks.length){const f=ks[0].split('-').map(Number);if(f[0]<y||(f[0]===y&&f[1]-1<m)){y=f[0];m=f[1]-1}}const ey=now.getFullYear(),em=now.getMonth();let n=0,g=0;while((y<ey||(y===ey&&m<=em))&&g++<60){n+=dueIn(y,m).length;m++;if(m>11){m=0;y++}}return n}
 const CHK='<svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 let mOpen=false;
 const CHEV='<svg class="chev" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const LEG=[['<span class="bdg bok">'+CHK+'</span>','Bevestigd','Je uren zijn gecontroleerd en vastgezet'],['<span class="bdg bdue">!</span>','Nog bevestigen','Controleer deze dag en bevestig hem'],['<span class="sw" style="background:var(--hol-bg);border:1px solid var(--hol)"></span>','Feestdag','Vul in als feestdag of als werkdag'],['<span class="sw" style="border:1px dashed var(--edge)"></span>','Gepland','Staat in je planning, nog niet gewerkt'],['<span class="sw" style="border:2px solid var(--accent)"></span>','Vandaag','']];
+// begroeting van de dag (maandag t/m zondag, feestdagen, verjaardag)
+const HGREET={'Nieuwjaarsdag':'Gelukkig nieuwjaar! 🎆','Goede Vrijdag':'Fijne Goede Vrijdag!','Eerste paasdag':'Vrolijk Pasen! 🐣','Tweede paasdag':'Fijne tweede paasdag! 🐣','Koningsdag':'Fijne Koningsdag! 👑','Bevrijdingsdag':'Fijne Bevrijdingsdag! 🕊️','Hemelvaartsdag':'Fijne Hemelvaartsdag!','Eerste pinksterdag':'Fijne Pinksteren! 🌸','Tweede pinksterdag':'Fijne tweede pinksterdag! 🌸','Sinterklaasavond':'Fijne pakjesavond! 🎁','Eerste kerstdag':'Fijne kerst! 🎄','Tweede kerstdag':'Fijne tweede kerstdag! 🎄','Oudejaarsdag':'Fijne oudejaarsdag! 🎇'};
+const DGREET=['Fijne zondag!','Fijne maandag! Goed begin van de week','Fijne dinsdag!','Fijne woensdag! Halverwege de week','Fijne donderdag!','Fijne vrijdag! Bijna weekend','Fijne zaterdag!'];
+function dayGreet(){const tk=tdKey(),hl=holOf(tk),md=tk.slice(5);if(S.bday&&S.bday===md)return{t:'Gefeliciteerd met je verjaardag! 🎉'};if(hl&&HGREET[hl.n])return{t:HGREET[hl.n]};return{t:DGREET[now.getDay()]}}
+// wat er vandaag speelt (planning, bevestigd, vrij)
 function helloLine(){
-  const tk=tdKey(),dw=now.getDay(),hl=holOf(tk),e=S.entries[tk],pl=S.plans[tk],fri=dw===5,we=dw===0||dw===6,da=dueAll();
+  const tk=tdKey(),dw=now.getDay(),e=S.entries[tk],pl=S.plans[tk],we=dw===0||dw===6;
   const monthHasPlan=Object.keys(S.plans).some(k=>k.startsWith(tk.slice(0,8)));
-  if(e&&isDone(e)){if(e.fd)return{t:`Fijne ${hl?hl.n.toLowerCase():'feestdag'}!`};if(e.vrij)return{t:'Geniet van je vrije dag!'};if(e.s&&e.e)return{t:`Vandaag ${e.s}–${e.e} bevestigd`,ok:1}}
-  if(hl&&hl.fd&&!pl)return{t:`Fijne ${hl.n.toLowerCase()}!`};
-  if(pl)return{t:`Vandaag gepland ${pl.s}–${pl.e}${fri?' · fijne vrijdag!':''}`};
-  if(!we&&monthHasPlan&&!e)return{t:'Geen dienst gepland. Geniet van je vrije dag!'};
-  if(da)return{t:`Nog ${da} ${da===1?'dag':'dagen'} bevestigen`,warn:1};
-  if(we)return{t:'Fijn weekend!'};
-  return fri?{t:'Fijne vrijdag!'}:null}
-function hello(){const hr=now.getHours(),g=hr<6?'Goedenacht':hr<12?'Goedemorgen':hr<18?'Goedemiddag':'Goedenavond',fn=firstName(),ln=helloLine();
-  return `<div class="hello greet"><b class="hn">${g}${fn?', '+esc(fn):''}</b>${ln?`<span class="hl${ln.warn?' warn':''}${ln.ok?' ok2':''}">${esc(ln.t)}</span>`:''}</div>`}
+  if(e&&isDone(e)){if(e.vrij)return{t:'Geniet van je vrije dag!'};if(e.s&&e.e)return{t:`Vandaag ${e.s}–${e.e} bevestigd`,ok:1};return null}
+  if(pl)return{t:`Vandaag gepland ${pl.s}–${pl.e}`};
+  if(!we&&monthHasPlan&&!e&&!holOf(tk))return{t:'Geen dienst gepland vandaag'};
+  return null}
+// statusregel onder de begroeting: wisselt tussen de dagbegroeting en wat er vandaag gepland staat
+function helloLines(){const L=[dayGreet()],ln=helloLine();if(ln)L.push(ln);return L}
+function hello(){const hr=now.getHours(),g=hr<6?'Goedenacht':hr<12?'Goedemorgen':hr<18?'Goedemiddag':'Goedenavond',fn=firstName(),L=helloLines(),ln=L[0];
+  hello.L=L;hello.i=0;
+  return `<div class="hello greet"><b class="hn">${g}${fn?', '+esc(fn):''}</b>${ln?`<span class="hl${ln.warn?' warn':''}${ln.ok?' ok2':''}" aria-live="off">${esc(ln.t)}</span>`:''}</div>`}
+setInterval(()=>{const L=hello.L;if(!L||L.length<2||document.hidden)return;const el=document.querySelector('.greet .hl');if(!el)return;
+  el.classList.add('hlout');setTimeout(()=>{hello.i=(hello.i+1)%L.length;const x=L[hello.i];el.textContent=x.t;el.className='hl'+(x.warn?' warn':'')+(x.ok?' ok2':'');el.classList.add('hlin');setTimeout(()=>el.classList.remove('hlin'),20)},350)},4500);
 const MKORT=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
 function fitMonth(){const h=document.querySelector('.hdr .mtb h1');if(!h)return;h.textContent=h.dataset.full;if(h.scrollWidth>h.clientWidth+1)h.textContent=h.dataset.short}
 window.addEventListener('resize',fitMonth);
@@ -802,7 +949,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeou
 function roundT(date){let m=date.getHours()*60+date.getMinutes();if(S.round)m=Math.round(m/15)*15;m%=1440;return`${pad(Math.floor(m/60))}:${pad(m%60)}`}
 function setEntry(k,patch){const e=Object.assign({},S.entries[k],patch);delete e.off;delete e.vrij;delete e.fd;delete e.h;delete e.hn;if(!e.s&&!e.e&&!+e.p&&!+e.t&&!e.n)delete S.entries[k];else S.entries[k]=e;save()}
 
-function updMini(){const hd=document.querySelector('.topline'),mi=$('#mini');if(!hd||!mi||!mi.classList)return;const on=hd.getBoundingClientRect().bottom<0;mi.classList.toggle('on',on);mi.setAttribute('aria-hidden',on?'false':'true');mi.querySelectorAll('button').forEach(b=>b.tabIndex=on?0:-1)}
+function updMini(){const hd=document.querySelector('.sect')||document.querySelector('.topline'),mi=$('#mini');if(!hd||!mi||!mi.classList)return;const on=hd.getBoundingClientRect().bottom<0;mi.classList.toggle('on',on);mi.setAttribute('aria-hidden',on?'false':'true');mi.querySelectorAll('button').forEach(b=>b.tabIndex=on?0:-1)}
 window.addEventListener('scroll',()=>updMini(),{passive:true});
 function render(){
   document.body.classList.toggle('nofun',!!S.noFun);
@@ -810,16 +957,19 @@ function render(){
   const todayK=key(now.getFullYear(),now.getMonth(),now.getDate()),te=S.entries[todayK]||{};
   let h=`<div class="topline"><img class="bol tl" src="${APPICON}" alt="JobTijd">${hello()}<div class="hdr-act"><button class="btn ghost hb" id="menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Menu</span></button></div></div>`;
   let todayH='';const sumH=`<section class="kpi" aria-label="Uren deze maand"><small>Uren deze maand</small><b class="ktot">${nl(r2(tt.h+tt.t))}</b><span class="sub">${hs(tt.h)} werk · ${hs(tt.t)} reis</span>${(()=>{const o=monthOver();if(!o)return'';if(!o.cnt)return `<span class="pill mut" title="Contract ${nlc(CT())} u/week">nog geen hele week</span>`;return o.v>=0?`<span class="pill plus" title="${o.cnt} afgeronde ${o.cnt===1?'week':'weken'}, contract ${nlc(CT())} u/week">${sgn(o.v)} overuren</span>`:`<span class="pill min" title="${o.cnt} afgeronde ${o.cnt===1?'week':'weken'}, contract ${nlc(CT())} u/week">${sgn(o.v)} onder contract</span>`})()}</section>`;
-  {const nd=tt.due+tt.open,mn=MAANDEN[M];const st=nd?`Nog <b>${nd} ${nd===1?'dag':'dagen'}</b> bevestigen`:(tt.n||tt.h?`Alles van ${mn} is bevestigd`:`Nog geen uren in ${mn}`);
-    todayH=`<section class="kpx" aria-label="Uren versturen"><small>Uren versturen</small><span class="st">${st}</span><button class="btn" id="export"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 12l6 6M15 12l-6 6"/></svg>Maak Excel</button></section>`}
+  {const nd=tt.due+tt.open,mn=MAANDEN[M],has=tt.n||tt.h;
+    const conf=nd?`<button type="button" class="ktile kconf" data-q="godue" aria-label="Nog ${nd} ${nd===1?'dag':'dagen'} bevestigen. Tik om naar de eerste te gaan"><small>Nog bevestigen</small><span class="krow"><b>${nd}</b><span>${nd===1?'dag':'dagen'} ›</span></span></button>`
+      :`<div class="ktile kconf ${has?'kdone':'kempty'}"><small>${has?'Bevestigd':'Nog bevestigen'}</small><span class="krow">${has?'<span class="kok" aria-hidden="true">✓</span><span>alles klaar</span>':'<span>nog geen uren</span>'}</span></div>`;
+    todayH=`<div class="kcol" aria-label="Uren versturen">${conf}<button class="ktile kexc" id="export"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 12l6 6M15 12l-6 6"/></svg><span><b>Maak Excel</b><i>van ${mn}</i></span></button></div>`}
   h+=todayH?`<div class="duo">${sumH}${todayH}</div>`:sumH;
   if(isNow){const nh=nextHol();if(nh)h+=`<div class="holnext"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>${nh.i===0?'Vandaag':'Volgende feestdag'}: ${nh.n}, ${nh.d.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'})}</span></div>`}
   let nt='';const eom=hasData(Y,M)&&lastWeek(Y,M)<=now&&now<new Date(Y,M+1,1);
-  if(tt.pend)nt+=`<div class="today"><p><strong>Te controleren</strong>${tt.pend} ${tt.pend===1?'dag':'dagen'} gepland, nog niet bevestigd${tt.attn?` · ${tt.attn} met vraag of aanpassing`:''}</p>${tt.dueAuto?`<button class="btn" data-q="confirmall">Bevestig ${tt.dueAuto}</button>`:''}</div>`;
+  if(tt.pend)nt+=`<div class="today"><p><strong>Te controleren</strong>${tt.pend} ${tt.pend===1?'dag':'dagen'} gepland, nog niet bevestigd${tt.attn?` · ${tt.attn} met vraag of aanpassing`:''}<button type="button" class="golink" data-q="godue">Naar de eerste dag<svg class="gdc" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p>${tt.dueAuto?`<button class="btn" data-q="confirmall">Bevestig ${tt.dueAuto}</button>`:''}</div>`;
   if(tt.open)nt+=`<div class="today nopl"><p><strong>Zonder planning</strong>${tt.open} ${tt.open===1?'werkdag':'werkdagen'} niet ingevuld. Vakantie of verlof? Kies Vrij, dan krijg je geen min-uren.</p><div class="nopl-b"><button class="btn" data-q="vrijall">Vrij</button><button class="btn ghost" data-q="offall">Niet gewerkt</button></div></div>`;
   const openSet=new Set(openDays());
-  if(eom)nt=`<div class="today eom"><p><strong>⏰ Einde van de maand</strong>${tt.pend||tt.open?'Bevestig eerst de dagen met een oranje uitroepteken. Daarna maak je de Excel.':'Alles is ingevuld. Maak de Excel en verstuur hem.'}</p>${tt.pend||tt.open?'':'<button class="btn" id="export2" data-q="excel">Maak Excel</button>'}</div>`+nt;
-  {const nc=(eom?1:0)+(tt.pend?1:0)+(tt.open?1:0);if(nc){const nd=tt.due+tt.open,ti=eom?'Einde van de maand':tt.pend?'Te controleren':'Zonder planning',su=nd?`${nd} ${nd===1?'dag':'dagen'} bevestigen`:'maak je Excel';
+  if(eom)nt=`<div class="today eom"><p><strong>⏰ Einde van de maand</strong>${tt.pend||tt.open?'Bevestig eerst de dagen met een oranje uitroepteken. Daarna maak je de Excel.<button type="button" class="golink" data-q="godue">Naar de eerste dag<svg class="gdc" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>':'Alles is ingevuld. Maak de Excel en verstuur hem.'}</p>${tt.pend||tt.open?'':'<button class="btn" id="export2" data-q="excel">Maak Excel</button>'}</div>`+nt;
+  const bkd=bkDue();if(bkd)nt+=`<div class="today bkrem"><p><strong>📂 Back-up</strong>${S.lastBackup?`Je laatste back-up is van ${new Date(S.lastBackup).toLocaleDateString('nl-NL',{day:'numeric',month:'long'})}. Maak een nieuwe, dan ben je je uren nooit kwijt.`:'Je hebt nog geen back-up gemaakt. Doe het even, dan ben je je uren nooit kwijt, ook niet bij een nieuwe telefoon.'}</p><div class="nopl-b"><button class="btn" data-q="bkmake">Back-up maken</button><button class="btn ghost" data-q="bklater">Later</button></div></div>`;
+  {const nc=(eom?1:0)+(tt.pend?1:0)+(tt.open?1:0)+(bkd?1:0);if(nc){const nd=tt.due+tt.open,ti=eom?'Einde van de maand':tt.pend?'Te controleren':tt.open?'Zonder planning':'Back-up',su=nd?`${nd} ${nd===1?'dag':'dagen'} bevestigen`:eom?'maak je Excel':tt.pend?`${tt.pend} ${tt.pend===1?'dag':'dagen'} nog niet bevestigd`:'tijd voor een nieuwe back-up';
     h+=`<div class="mbar${mOpen?' open':''}${eom||nd?' urg':''}"><div class="mbin"><button type="button" class="mbh" data-mbar="1" aria-expanded="${mOpen}"><span class="bell" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><em>${nc}</em></span><span class="mt"><b>Meldingen</b><i>${ti} · ${su}</i></span>${CHEV}</button><div class="mbl">${nt}</div></div></div>`}}
   const vw=S.view==='lijst'?'lijst':'blok';
   {const da=dueAll();h+=`<div class="sect"><button type="button" class="sectb" data-cal="1" aria-label="Agenda ${MAANDEN[M]} ${Y}. Tik om een andere dag of maand te kiezen${da?`. ${da} ${da===1?'dag':'dagen'} nog bevestigen`:''}"><span>Agenda · <em class="smn">${MAANDEN[M]}${Y!==now.getFullYear()?' '+Y:''}</em></span>${CHEV}${da?`<span class="cnt" aria-hidden="true">${da>99?'99+':da}</span>`:''}</button></div>`}
@@ -839,13 +989,14 @@ function render(){
     else mid=openSet.has(k)?'<span class="tag open">open</span><span class="empty">Geen planning</span>':(autoOff(k)?'<span class="empty">Niet gewerkt</span>':'<span class="empty">Geen uren</span>');
     {const hl=holOf(k);if(hl)mid=`<span class="tag ${hl.fd?'fd':'open'}">${hic(hl)?hic(hl)+' ':''}${hl.n}</span>`+mid}
     const last=d===daysIn(Y,M);const wkStart=dow===1||d===1;const ws=wkStart?weekSums(Y,M,d):null;const wkShow=ws;
-    h+=`${wkStart?`<section class="wkcard${weekState(ws)==='now'?' curwk':''}">${weekRow(ws)}`:''}<button class="row${dow===0||dow===6?' we':''}${isNow&&d===now.getDate()?' now':''}${pend?' pend':''}" data-day="${k}"><span class="d"><b>${d}</b><span>${wd}</span></span><span class="mid">${mid}</span><span class="tot">${(c.tot||c.t)?nl(r2(c.tot+c.t))+(c.t?`<small>${nl(c.tot)} + ${nl(c.t)}</small>`:''):(pend?nl(calc(pl).tot):'')}</span>${(isDone(e)||autoOff(k))?'<span class="ok" role="img" aria-label="Bevestigd"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>':(dayStat(k,openSet)==='due'?'<span class="attn" role="img" aria-label="Nog bevestigen">!</span>':'<span></span>')}</button>${(dow===0||last)?'</section>':''}`;
+    const fd=wkStart?weekFold(ws,openSet):null,wkk=ws?key(ws.mon.getFullYear(),ws.mon.getMonth(),ws.mon.getDate()):'';
+    h+=`${wkStart?`<section class="wkcard${weekState(ws)==='now'?' curwk':''}${fd?' fold'+(foldOpen.has(wkk)?' open':''):''}">${fd?foldRow(ws,fd):''}${weekRow(ws)}`:''}<button class="row${dow===0||dow===6?' we':''}${isNow&&d===now.getDate()?' now':''}${pend?' pend':''}" data-day="${k}"><span class="d"><b>${d}</b><span>${wd}</span></span><span class="mid">${mid}</span><span class="tot">${(c.tot||c.t)?nl(r2(c.tot+c.t))+(c.t?`<small>${nl(c.tot)} + ${nl(c.t)}</small>`:''):(pend?nl(calc(pl).tot):'')}</span>${(isDone(e)||autoOff(k))?'<span class="ok" role="img" aria-label="Bevestigd"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>':(dayStat(k,openSet)==='due'?'<span class="attn" role="img" aria-label="Nog bevestigen">!</span>':'<span></span>')}</button>${(dow===0||last)?'</section>':''}`;
   }
   h+='</div>'}
-  h+='<p class="hint">Je uren staan alleen op dit toestel. Tik op een dag om uren in te vullen of een geplande dag te bevestigen.</p>';
+
   $('#app').innerHTML=h;fitMonth();
-  $('#foot').innerHTML=`<svg class="fic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><b>JobTijd</b><span class="fdot">·</span><span>versie ${APP_VERSION}</span><span class="fdot">·</span><span>${APP_DATE}</span>`;
-  $('#mini').innerHTML=`<div class="mini-in"><button class="icon" data-nav="-1" aria-label="Vorige maand" tabindex="-1">‹</button><button type="button" class="mt mtb" data-cal="1" tabindex="-1" aria-label="Open de agenda"><small>Uren verwerken voor</small><b>${MAANDEN[M]} ${Y}</b></button><button class="icon" data-nav="1" aria-label="Volgende maand" tabindex="-1">›</button></div>`;
+  $('#foot').innerHTML=`<img class="flogo" src="${APPICON}" alt=""><span class="ftx"><span><b>JobTijd</b> · jouw uren, zonder gedoe</span><small>versie ${APP_VERSION} · ${APP_DATE}</small></span>`;
+  $('#mini').innerHTML=`<div class="mini-in"><img class="mlogo" src="${APPICON}" alt="JobTijd"><div class="mpill"><button class="mar" data-nav="-1" aria-label="Vorige maand" tabindex="-1">‹</button><button type="button" class="mt mtb" data-cal="1" tabindex="-1" aria-label="Open de agenda"><b>${MAANDEN[M]} ${Y}</b></button><button class="mar" data-nav="1" aria-label="Volgende maand" tabindex="-1">›</button></div><button class="icon mmenu" id="mmenu" aria-label="Menu" tabindex="-1"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>`;
   updMini();
 }
 
@@ -867,7 +1018,8 @@ function blocksHTML(os){
       const lb=`${dt.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'})}${hl?', '+hl.n:''}${sub!=='–'?`, ${sub}${/\d/.test(sub)?' uur':''}`:''}${st==='ok'?', bevestigd':st==='due'?', nog bevestigen':st==='plan'?', gepland':''}${k===td?', vandaag':''}`;
       const em=hic(hl),line=em?`<span class="hem" aria-hidden="true">${em}</span>${/\d/.test(sub)&&!(pl&&!e)?`<i>${sub}</i>`:''}`:`<i>${sub}</i>`;
       cells+=`<button type="button" class="${cl.join(' ')}${em?' hasem':''}" data-day="${k}" aria-label="${lb}"><b>${dt.getDate()}</b><span class="bln">${line}</span>${bd}</button>`}
-    h+=`<section class="wkcard${cur?' curwk':''}">${weekRow(ws)}<div class="wgrid">${WD.map(w=>`<span class="dn" aria-hidden="true">${w}</span>`).join('')}${cells}</div></section>`}
+    const fd=cur?null:weekFold(ws,os),wkk=key(ws.mon.getFullYear(),ws.mon.getMonth(),ws.mon.getDate());
+    h+=`<section class="wkcard${cur?' curwk':''}${fd?' fold'+(foldOpen.has(wkk)?' open':''):''}">${fd?foldRow(ws,fd):''}${weekRow(ws)}<div class="wgrid">${WD.map(w=>`<span class="dn" aria-hidden="true">${w}</span>`).join('')}${cells}</div></section>`}
   return h+'</div>'}
 function scrollToday(){const el=document.querySelector('.curwk')||(document.querySelector('.row.now')&&document.querySelector('.row.now').closest('.wkcard'));if(el)el.scrollIntoView({block:'start'})}
 function planCard(p,pre){
@@ -911,6 +1063,12 @@ function monthOver(){const c=CT();if(!c)return null;let sum=0,cnt=0;const first=
     if(s.th.getUTCMonth()!==M||s.th.getUTCFullYear()!==Y)continue;
     if(weekState(s)!=='past'||!s.n)continue;sum+=s.w+s.t-goal(s);cnt++}
   return{v:r2(sum),cnt}}
+// afgeronde of lege weken in het verleden: inklappen tot één regel
+const foldOpen=new Set();
+function weekFold(ws,os){if(S.fold===false||weekState(ws)!=='past')return null;const ks=[];for(let i=0;i<7;i++){const d=addD(ws.mon,i);if(d.getMonth()===M&&d.getFullYear()===Y)ks.push(key(d.getFullYear(),d.getMonth(),d.getDate()))}
+  if(!ks.length||ks.some(k=>dayStat(k,os)==='due'))return null;return ks.some(k=>S.entries[k]||S.plans[k])?'klaar':'leeg'}
+function foldRow(s,type){const f=x=>x.toLocaleDateString('nl-NL',{day:'numeric',month:'short'}).replace('.',''),wk=key(s.mon.getFullYear(),s.mon.getMonth(),s.mon.getDate()),tot=r2(s.w+s.t);
+  return `<button type="button" class="fold-h" data-fold="${wk}" aria-expanded="${foldOpen.has(wk)}"><span class="fl"><b>Week ${s.wk}</b><i>${f(s.mon)} – ${f(s.sun)}</i></span><span class="fr">${type==='klaar'?`<b>${nl(tot)} u</b><span class="fok" aria-label="Alles bevestigd">✓</span>`:'<i>Geen uren</i>'}${CHEV}</span></button>`}
 function weekRow(s){
   const f=x=>x.toLocaleDateString('nl-NL',{day:'numeric',month:'short'}).replace('.',''),has=s.w>0||s.t>0;
   return `<div class="week${has?'':' leeg'}"><span class="wl"><b>Week ${s.wk}${weekState(s)==='now'?' <em class="nowtag">deze week</em>':''}</b><i>${f(s.mon)} – ${f(s.sun)}</i></span>${has?`<span class="wc"><small>Totaal</small>${nl(r2(s.w+s.t))} u${s.t?`<i>${nl(s.w)} werk + ${nl(s.t)} reis</i>`:''}${overBadge(s)}</span>`:`<span class="wn">${s.v?'Geen gewerkte uren':'Geen uren ingevuld'}${overBadge(s)}</span>`}</div>`}
@@ -1061,10 +1219,10 @@ const INTRO=[
 ];
 function openIntro(i,fromSettings,dir){
   const s=INTRO[i],last=i===INTRO.length-1;
-  const inner=`<div class="intro-body${dir?' sl-'+dir:''}">${s.img?`<div class="intro-brand"><img src="${APPICON}" alt=""><b>JobTijd</b><small>JobTrans urenregistratie</small></div>`:s.demo?'':`<div class="intro-ic ${s.cls||''}">${s.ic}</div>`}<h2>${s.t}</h2><p>${s.p}</p>${s.demo?`<div class="idemo" aria-hidden="true"><div class="idsect">Agenda · <em>${MAANDEN[now.getMonth()]}</em></div><div class="wgrid">${['ma','di','wo','do','vr','za','zo'].map(w=>`<span class="dn">${w}</span>`).join('')}<span class="bl s-ok"><b>1</b><i>8,5</i><span class="bdg bok">${CHK}</span></span><span class="bl s-ok"><b>2</b><i>8,5</i><span class="bdg bok">${CHK}</span></span><span class="bl s-due"><b>3</b><i>8,5</i><span class="bdg bdue">!</span></span><span class="bl today"><b>4</b><i>–</i></span><span class="bl s-plan"><b>5</b><i>7,5</i></span><span class="bl we hol hasem"><b>6</b><span class="bln"><span class="hem">👑</span></span></span><span class="bl we"><b>7</b><i>–</i></span></div><div class="idswipe">‹ veeg ›</div></div>`:''}${s.leg?`<ul class="lgl">${LEG.map(l=>`<li>${l[0]}<span><b>${l[1]}</b></span></li>`).join('')}</ul>`:''}</div><div class="dots" aria-label="Scherm ${i+1} van ${INTRO.length}">${INTRO.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>${(()=>{const mode=i===0?'r':last?'l':'b';const txt=i===0?'Veeg of tik op de pijl voor meer':last?'Veeg terug om opnieuw te lezen':'Veeg verder of terug';return `<p class="hint swh"><span class="swi sw-${mode}">${mode!=='r'?'<svg class="swl" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>':''}<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V4.5a1.5 1.5 0 0 1 3 0V12M11 11.5v-2a1.5 1.5 0 0 1 3 0V12M14 10.5a1.5 1.5 0 0 1 3 0V12M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2 .2a6 6 0 0 1-5-2.7l-.2-.3c-.3-.5-1.4-2.4-3.3-5.7a1.5 1.5 0 0 1 .5-2 1.9 1.9 0 0 1 2.3.3L8 13"/></svg>${mode!=='l'?'<svg class="swr" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>':''}</span><span>${txt}</span></p>`})()}${i>0?'<button type="button" class="inav prev" id="i-prev" aria-label="Vorige uitleg">‹</button>':''}${!last?`<button type="button" class="inav next${i===0?' pulse':''}" id="i-fwd" aria-label="Volgende uitleg">›</button>`:''}<div class="actions"><button class="btn ghost" id="i-skip">${fromSettings?'Sluiten':'Naar instellen'}</button><button class="btn" id="i-next">${last?(fromSettings?'Klaar':'Instellen'):'Volgende'}</button></div>`;
+  const inner=`<div class="intro-body${dir?' sl-'+dir:''}">${s.img?`<div class="intro-brand"><img src="${APPICON}" alt=""><b>JobTijd</b><small>JobTrans urenregistratie</small></div>`:s.demo?'':`<div class="intro-ic ${s.cls||''}">${s.ic}</div>`}<h2>${s.t}</h2><p>${s.p}</p>${s.demo?`<div class="idemo" aria-hidden="true"><div class="idsect">Agenda · <em>${MAANDEN[now.getMonth()]}</em></div><div class="wgrid">${['ma','di','wo','do','vr','za','zo'].map(w=>`<span class="dn">${w}</span>`).join('')}<span class="bl s-ok"><b>1</b><i>8,5</i><span class="bdg bok">${CHK}</span></span><span class="bl s-ok"><b>2</b><i>8,5</i><span class="bdg bok">${CHK}</span></span><span class="bl s-due"><b>3</b><i>8,5</i><span class="bdg bdue">!</span></span><span class="bl today"><b>4</b><i>–</i></span><span class="bl s-plan"><b>5</b><i>7,5</i></span><span class="bl we hol hasem"><b>6</b><span class="bln"><span class="hem">👑</span></span></span><span class="bl we"><b>7</b><i>–</i></span></div><div class="idswipe">‹ veeg ›</div></div>`:''}${s.leg?`<ul class="lgl">${LEG.map(l=>`<li>${l[0]}<span><b>${l[1]}</b></span></li>`).join('')}</ul>`:''}</div><div class="dots" aria-label="Scherm ${i+1} van ${INTRO.length}">${INTRO.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>${(()=>{const mode=i===0?'r':last?'l':'b';const txt=i===0?'Veeg of tik op de pijl voor meer':last?'Veeg terug om opnieuw te lezen':'Veeg verder of terug';return `<p class="hint swh"><span class="swi sw-${mode}">${mode!=='r'?'<svg class="swl" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>':''}<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V4.5a1.5 1.5 0 0 1 3 0V12M11 11.5v-2a1.5 1.5 0 0 1 3 0V12M14 10.5a1.5 1.5 0 0 1 3 0V12M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2 .2a6 6 0 0 1-5-2.7l-.2-.3c-.3-.5-1.4-2.4-3.3-5.7a1.5 1.5 0 0 1 .5-2 1.9 1.9 0 0 1 2.3.3L8 13"/></svg>${mode!=='l'?'<svg class="swr" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>':''}</span><span>${txt}</span></p>`})()}${i>0?'<button type="button" class="inav prev" id="i-prev" aria-label="Vorige uitleg">‹</button>':''}${!last?`<button type="button" class="inav next${i===0?' pulse':''}" id="i-fwd" aria-label="Volgende uitleg">›</button>`:''}<div class="actions"><button class="btn ghost" id="i-skip">${fromSettings?'Sluiten':'Naar instellen'}</button><button class="btn" id="i-next">${last?(fromSettings?'Klaar':'Instellen'):'Volgende'}</button></div>${fromSettings?'':'<button type="button" class="rslink" id="i-rst"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z M12 17v-6M9.5 13.5L12 11l2.5 2.5"/></svg>Ik heb al een back-up</button>'}`;
   let sh=document.querySelector('#layer .sheet.intro:not(.setup)');
   if(!sh){
-    $('#layer').innerHTML=`<div class="veil"><div class="sheet welcome intro" role="dialog" aria-label="Uitleg">${inner}</div></div>`;
+    $('#layer').innerHTML=`<div class="veil pop"><div class="sheet welcome intro" role="dialog" aria-label="Uitleg">${inner}</div></div>`;
     sh=document.querySelector('#layer .sheet.intro:not(.setup)');
     // vegen: links = volgende, rechts = vorige
     let x0=null,y0=0;
@@ -1076,9 +1234,10 @@ function openIntro(i,fromSettings,dir){
     const onKey=ev=>{if(!document.body.contains(sh)){document.removeEventListener('keydown',onKey);return}if(ev.key==='ArrowRight')sh._go(1);else if(ev.key==='ArrowLeft')sh._go(-1)};
     document.addEventListener('keydown',onKey);
   }else sh.innerHTML=inner;
-  const end=()=>{if(fromSettings){$('#layer').innerHTML=''}else openSetup(0)};
+  const end=()=>{if(fromSettings){if(window.DEMO)$('#layer').innerHTML='';else openMenu()}else openSetup(0)};
   sh._go=d=>{const n=i+d;if(n<0||n>=INTRO.length)return;openIntro(n,fromSettings,d>0?'l':'r')};
   $('#i-skip').onclick=end;
+  {const r=$('#i-rst');if(r)r.onclick=()=>restoreStart(()=>openIntro(i,fromSettings))}
   $('#i-next').onclick=()=>last?end():openIntro(i+1,fromSettings,'l');
   {const a=$('#i-prev'),b=$('#i-fwd');if(a)a.onclick=()=>sh._go(-1);if(b)b.onclick=()=>sh._go(1)}
 }
@@ -1091,8 +1250,8 @@ function openWelcome(step){
     1:`<h2>Welkom</h2><p class="hint">Stap 1 van 2</p><label>Je voor- en achternaam<input type="text" id="w-name" autocomplete="name" value="${esc(S.name||'')}"></label><p class="hint">Je naam komt bovenaan in de Excel van je uren.</p><button class="btn" id="w-next">Volgende</button>`,
     2:`<h2>Je planning</h2><p class="hint">Stap 2 van 2</p><p>Plak hier de link naar je planning uit Altus. Houd het vak ingedrukt en kies <b>Plak</b>. Weet je niet waar je de link vindt? Vraag het aan je planner.</p><label>Link naar je planning<input type="text" id="w-feed" inputmode="url" autocapitalize="off" autocorrect="off" value="${esc(S.feed||'')}" placeholder="https://jobtrans.altus.nl/…/….ics"></label><button class="btn" id="w-go">Planning ophalen</button><button type="button" class="link muted" id="w-later">Later doen</button>`
   };
-  $('#layer').innerHTML=`<div class="veil"><div class="sheet welcome" role="dialog" aria-label="Welkom">${st[step]}</div></div>`;
-  const done=msg=>{S.onboarded=true;save();$('#layer').innerHTML='';render();toast(msg)};
+  $('#layer').innerHTML=`<div class="veil pop"><div class="sheet welcome" role="dialog" aria-label="Welkom">${st[step]}</div></div>`;
+  const done=msg=>{S.onboarded=true;S.lastVer=APP_VERSION;save();$('#layer').innerHTML='';render();toast(msg)};
   if(step===0)$('#w-skip').onclick=()=>openIntro(0);
   if(step===1)$('#w-next').onclick=()=>{const n=$('#w-name').value.trim();if(!n){toast('Vul je naam in');return}S.name=n;save();openWelcome(2)};
   if(step===2){
@@ -1120,8 +1279,8 @@ const SETUP=[
   {id:'fun',ic:SIC('<rect x="7" y="10" width="34" height="31" rx="5"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M24 24l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4-3.9-3.8 5.4-.8z" stroke-width="2.5"/>'),t:'Feestdagen en je verjaardag',p:'Hoeveel uur telt een vrije feestdag voor je? En wil je op je verjaardag een kleine verrassing?',
    f:()=>`<label>Standaard uren voor een feestdag<input type="text" id="u-fh" inputmode="decimal" value="${String(FDH()).replace('.',',')}"></label><label>Je verjaardag (mag je leeg laten)<span class="grid"><select id="u-bd" aria-label="Dag"><option value="">Dag</option>${Array.from({length:31},(_,i)=>`<option value="${pad(i+1)}" ${S.bday&&S.bday.slice(3)===pad(i+1)?'selected':''}>${i+1}</option>`).join('')}</select><select id="u-bm" aria-label="Maand"><option value="">Maand</option>${MAANDEN.map((x,i)=>`<option value="${pad(i+1)}" ${S.bday&&S.bday.slice(0,2)===pad(i+1)?'selected':''}>${x}</option>`).join('')}</select></span></label><label class="toggle">Animaties bij verjaardag en feestdagen<input type="checkbox" id="u-fun" ${S.noFun?'':'checked'} style="width:24px;height:24px"></label>`,
    ok:()=>{const fv=$('#u-fh').value.trim().replace(',','.'),fh=fv===''?8:parseFloat(fv);if(!(fh>=0.5&&fh<=24)){toast('Vul bij feestdag een aantal uren tussen 0,5 en 24 in');return false}const d=$('#u-bd').value,m=$('#u-bm').value;if(!!d!==!!m){toast('Kies bij je verjaardag zowel een dag als een maand, of laat allebei leeg');return false}if(d&&+d>daysIn(2024,+m-1)){toast('Die datum bestaat niet. Controleer je verjaardag');return false}S.fdh=fh;S.bday=d?`${m}-${d}`:'';S.noFun=!$('#u-fun').checked;return true}},
-  {id:'look',ic:SIC('<path d="M33 30a13 13 0 0 1-15-19 14 14 0 1 0 19 15 13 13 0 0 1-4 4z"/><path d="M36 8v6M33 11h6M41 19v4M39 21h4"/>'),t:'Hoe wil je de app zien?',p:'Kies hoe de app eruitziet en hoe je dagen in de agenda staan. Je kunt dit later altijd aanpassen via het menu.',
-   f:()=>`<label>Weergave van de app<span class="seg" role="group" aria-label="Weergave van de app">${[['light','Licht'],['dark','Donker'],['auto','Automatisch']].map(([v,l])=>`<button type="button" data-uth="${v}" aria-pressed="${themeOf()===v}" class="${themeOf()===v?'on':''}">${l}</button>`).join('')}</span></label><label>Weergave van de dagen<span class="seg" role="group" aria-label="Weergave van de dagen">${[['blok','Blokjes'],['lijst','Lijst']].map(([v,l])=>`<button type="button" data-uvw="${v}" aria-pressed="${(S.view==='lijst'?'lijst':'blok')===v}" class="${(S.view==='lijst'?'lijst':'blok')===v?'on':''}">${l}</button>`).join('')}</span></label><p class="hint">Automatisch volgt de instelling van je telefoon.</p>`,
+  {id:'look',ic:SIC('<path d="M33 30a13 13 0 0 1-15-19 14 14 0 1 0 19 15 13 13 0 0 1-4 4z"/><path d="M36 8v6M33 11h6M41 19v4M39 21h4"/>'),t:'Hoe wil je de app zien?',p:'Kies hoe de app eruitziet, hoe je dagen in de agenda staan en of afgeronde weken worden ingeklapt. Je kunt dit later altijd aanpassen via het menu.',
+   f:()=>`<label>Weergave van de app<span class="seg" role="group" aria-label="Weergave van de app">${[['light','Licht'],['dark','Donker'],['auto','Automatisch']].map(([v,l])=>`<button type="button" data-uth="${v}" aria-pressed="${themeOf()===v}" class="${themeOf()===v?'on':''}">${l}</button>`).join('')}</span></label><p class="hint" style="margin-top:-4px">Automatisch volgt de instelling van je telefoon.</p><label>Weergave van de dagen<span class="seg" role="group" aria-label="Weergave van de dagen">${[['blok','Blokjes'],['lijst','Lijst']].map(([v,l])=>`<button type="button" data-uvw="${v}" aria-pressed="${(S.view==='lijst'?'lijst':'blok')===v}" class="${(S.view==='lijst'?'lijst':'blok')===v?'on':''}">${l}</button>`).join('')}</span></label><label>Afgeronde weken<span class="seg" role="group" aria-label="Afgeronde weken">${[['in','Inklappen'],['open','Altijd open']].map(([v,l])=>`<button type="button" data-ufo="${v}" aria-pressed="${(S.fold===false?'open':'in')===v}" class="${(S.fold===false?'open':'in')===v?'on':''}">${l}</button>`).join('')}</span></label>`,
    ok:()=>true},
   {id:'plan',ic:SIC('<path d="M21 27a8 8 0 0 0 12 1l6-6a8 8 0 0 0-11-11l-3 3"/><path d="M27 21a8 8 0 0 0-12-1l-6 6a8 8 0 0 0 11 11l3-3"/>'),t:'Koppel je planning',p:'Plak hier de link naar je planning uit Altus: houd het vak ingedrukt en kies Plak. Weet je niet waar je de link vindt? Vraag het aan je planner.',
    f:()=>`<label>Link naar je planning<input type="text" id="u-feed" inputmode="url" autocapitalize="off" autocorrect="off" value="${esc(S.feed||'')}" placeholder="https://jobtrans.altus.nl/…/….ics"></label><p class="hint" id="u-fst">${S.feedAt?`Laatst opgehaald: ${fmtAt(S.feedAt)}`:'Je kunt dit ook later doen via Menu → Planning.'}</p>`,
@@ -1131,13 +1290,15 @@ const SETUP=[
 function openSetup(i,fromMenu){
   const st=SETUP[i],last=i===SETUP.length-1;
   {const tt=$('#toast');if(tt){tt.hidden=true;clearTimeout(toast.k)}}
-  $('#layer').innerHTML=`<div class="veil"><div class="sheet welcome intro setup" role="dialog" aria-label="Instellen"><div class="intro-body"><p class="hint stepn">${last?'Klaar':`Instellen · stap ${i+1} van ${SETUP.length-1}`}</p><div class="intro-ic ${st.cls||''}">${st.ic}</div><h2>${st.t}</h2><p>${st.p}</p>${st.f()?`<div class="sf">${st.f()}</div>`:''}</div><div class="dots" aria-hidden="true">${SETUP.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><div class="actions">${last?'':`<button class="btn ghost" id="u-back">Terug</button>`}<button class="btn" id="u-next">${last?'Aan de slag':'Volgende'}</button></div></div></div>`;
+  $('#layer').innerHTML=`<div class="veil pop"><div class="sheet welcome intro setup" role="dialog" aria-label="Instellen"><div class="intro-body"><p class="hint stepn">${last?'Klaar':`Instellen · stap ${i+1} van ${SETUP.length-1}`}</p><div class="intro-ic ${st.cls||''}">${st.ic}</div><h2>${st.t}</h2><p>${st.p}</p>${st.f()?`<div class="sf">${st.f()}</div>`:''}</div><div class="dots" aria-hidden="true">${SETUP.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><div class="actions">${last?'':`<button class="btn ghost" id="u-back">Terug</button>`}<button class="btn" id="u-next">${last?'Aan de slag':'Volgende'}</button></div>${fromMenu||last?'':`<div class="rsrow"><button type="button" class="rslink" id="u-rst"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z M12 17v-6M9.5 13.5L12 11l2.5 2.5"/></svg>Ik heb al een back-up</button><button type="button" class="rslink mut" id="u-later">Later instellen</button></div>`}</div></div>`;
   const first=document.querySelector('.setup .sf input:not([type=checkbox]),.setup .sf select');if(first&&!last&&st.id!=='calc')setTimeout(()=>{try{first.focus({preventScroll:true})}catch(e){}},250);
-  const finish=()=>{S.onboarded=true;save();$('#layer').innerHTML='';render();toast(fromMenu?'Instellingen opgeslagen':'Klaar! Tik op een dag om je uren te bevestigen of in te vullen.')};
+  const finish=()=>{S.onboarded=true;S.lastVer=APP_VERSION;save();render();if(fromMenu){openSettings();toast('Instellingen opgeslagen')}else{$('#layer').innerHTML='';toast('Klaar! Tik op een dag om je uren te bevestigen of in te vullen.')}};
   const b=$('#u-back');if(b)b.onclick=()=>{if(i>0)openSetup(i-1,fromMenu);else if(fromMenu)openSettings();else openIntro(INTRO.length-1,false)};
+  {const r=$('#u-rst');if(r)r.onclick=()=>restoreStart(()=>openSetup(i,fromMenu));const l=$('#u-later');if(l)l.onclick=()=>{S.onboarded=true;S.lastVer=APP_VERSION;save();$('#layer').innerHTML='';render();toast('Je kunt alles later instellen via Menu → Instellingen')}}
   $('#u-next').onclick=async()=>{if(last)return finish();const r=await st.ok();if(r===false)return;save();openSetup(i+1,fromMenu)};
   document.querySelectorAll('[data-uth]').forEach(b=>b.onclick=()=>{S.theme=b.dataset.uth;save();applyTheme();document.querySelectorAll('[data-uth]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))})});
   document.querySelectorAll('[data-uvw]').forEach(b=>b.onclick=()=>{S.view=b.dataset.uvw;save();document.querySelectorAll('[data-uvw]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))})});
+  document.querySelectorAll('[data-ufo]').forEach(b=>b.onclick=()=>{S.fold=b.dataset.ufo!=='open';save();document.querySelectorAll('[data-ufo]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))})});
   document.querySelectorAll('.setup .sf input').forEach(el=>el.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();$('#u-next').click()}}));
 }
 const fmtAt=t=>t?new Date(t).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'nog niet';
@@ -1176,20 +1337,22 @@ function openMenu(){
   </div>
   <b class="lkh">App</b><div class="mlist">
   ${it('m-set',`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/></svg>`,'Instellingen','Over jou, contract, reistijd en weergave')}
-  ${it('m-bk',`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,'Back-up','Uren bewaren of terugzetten')}
+  ${it('m-bk',`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z M12 17v-6M9.5 13.5L12 11l2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,'Back-up','Uren bewaren of terugzetten')}
   </div>
   <b class="lkh">Hulp</b><div class="mlist">
   ${it('m-help',`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,'Help en ondersteuning','Veelgestelde vragen, idee of probleem melden')}
   ${it('m-intro',`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>`,'Uitleg bekijken','De korte uitleg van de app')}
+  ${it('m-news',`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>`,'Wat is er nieuw','De laatste verbeteringen in de app')}
   </div>
-  <b class="lkh">Snelkoppelingen</b><div class="slk"><a class="sl" href="https://jobtrans.altus.nl/" target="_blank" rel="noopener"><span class="mi-ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3M13 14h3M8 17h3"/></svg></span><span class="mi-t"><b>Altus</b><small>Planning</small></span><span class="sl-x" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a><a class="sl" href="https://nmbrs.payroll.nmbrs.com/" target="_blank" rel="noopener"><span class="mi-ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="mi-t"><b>Nmbrs</b><small>Uren en loon</small></span><span class="sl-x" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a></div><p class="hint slh">Opent in je browser, waar je inlogt met je eigen gegevens.</p>
-  <p class="ver">JobTijd · versie ${APP_VERSION} · ${APP_DATE}</p><p class="made">Bedacht en gebouwd door <b>Jelle Rotensen</b></p></div></div>`;
+  <b class="lkh">Snelkoppelingen</b><div class="slk"><a class="sl" href="https://jobtrans.altus.nl/" target="_blank" rel="noopener"><span class="mi-ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3M13 14h3M8 17h3"/></svg></span><span class="mi-t"><b>Altus</b><small>Planning</small></span><span class="sl-x" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a><a class="sl" href="https://nmbrs.payroll.nmbrs.com/" target="_blank" rel="noopener"><span class="mi-ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="mi-t"><b>Nmbrs</b><small>Uren en loon</small></span><span class="sl-x" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a></div><p class="hint slh"><span aria-hidden="true">↗</span> Opent in je browser. Je logt daar in met je eigen gegevens.</p>
+  <div class="mfoot"><img class="mflogo" src="${APPICON}" alt=""><b class="mfname">JobTijd</b><span class="mfslog">jouw uren, zonder gedoe</span><span class="mfver">versie ${APP_VERSION} · ${APP_DATE}</span><span class="mfmade">Bedacht en gebouwd door <b>Jelle Rotensen</b></span></div></div></div>`;
   const close=()=>{$('#layer').innerHTML=''};
   $('#mx').onclick=close;$('#veil').onclick=ev=>{if(ev.target.id==='veil')close()};
   $('#m-plan').onclick=openPlan;
   const r=$('#m-ref');if(r&&r.onclick!==undefined)r.onclick=()=>{close();refreshPlan(false)};
   $('#m-help').onclick=()=>openHelp('');
   $('#m-intro').onclick=()=>openIntro(0,true);
+  $('#m-news').onclick=()=>openNews(true);
   $('#m-set').onclick=openSettings;
   $('#m-bk').onclick=openBackup;
   $('#m-arch').onclick=openArchive;
@@ -1271,32 +1434,103 @@ function openSettings(){
     tog('sr',S.round,'Tijden afronden op kwartieren','Bijvoorbeeld 08:07 wordt 08:00')+tog('sd',S.deduct,'Standaard 1 uur reistijd aftrekken','Het eerste uur reistijd telt niet mee'))+
   grp('<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/>','Weergave','Wijzigingen zie je meteen',
     `<label>Licht of donker<span class="seg" role="group" aria-label="Licht of donker">${[['light','Licht'],['dark','Donker'],['auto','Automatisch']].map(([v,l])=>`<button type="button" data-sth="${v}" aria-pressed="${themeOf()===v}" class="${themeOf()===v?'on':''}">${l}</button>`).join('')}</span></label><p class="hint">Automatisch volgt je telefoon, ook als die 's avonds vanzelf donker wordt.</p>
-    <label>Weergave van de dagen<span class="seg" role="group" aria-label="Weergave van de dagen">${[['blok','Blokjes'],['lijst','Lijst']].map(([v,l])=>`<button type="button" data-svw="${v}" aria-pressed="${(S.view==='lijst'?'lijst':'blok')===v}" class="${(S.view==='lijst'?'lijst':'blok')===v?'on':''}">${l}</button>`).join('')}</span></label>
+    <label>Weergave van de dagen<span class="seg" role="group" aria-label="Weergave van de dagen">${[['blok','Blokjes'],['lijst','Lijst']].map(([v,l])=>`<button type="button" data-svw="${v}" aria-pressed="${(S.view==='lijst'?'lijst':'blok')===v}" class="${(S.view==='lijst'?'lijst':'blok')===v?'on':''}">${l}</button>`).join('')}</span></label><label>Afgeronde weken<span class="seg" role="group" aria-label="Afgeronde weken">${[['in','Inklappen'],['open','Altijd open']].map(([v,l])=>`<button type="button" data-sfo="${v}" aria-pressed="${(S.fold===false?'open':'in')===v}" class="${(S.fold===false?'open':'in')===v?'on':''}">${l}</button>`).join('')}</span></label><p class="hint">Weken die voorbij zijn en helemaal bevestigd, worden één regel. Tik erop om ze te openen.</p>
     <label>Animaties<span class="seg" role="group" aria-label="Animaties">${[['aan','Aan'],['uit','Uit']].map(([v,l])=>`<button type="button" data-san="${v}" aria-pressed="${(S.noFun?'uit':'aan')===v}" class="${(S.noFun?'uit':'aan')===v?'on':''}">${l}</button>`).join('')}</span></label><p class="hint">Een verrassing op je verjaardag, met kerst, oud en nieuw en Pasen.</p>`)+
   `<button class="btn" id="sok">Opslaan</button><button type="button" class="btn ghost" id="sstep">Stap voor stap instellen</button>`);
   wireBack();
   $('#sstep').onclick=()=>openSetup(0,true);
   const segw=(attr,fn)=>document.querySelectorAll(`[${attr}]`).forEach(b=>b.onclick=()=>{fn(b.getAttribute(attr));document.querySelectorAll(`[${attr}]`).forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))})});
-  segw('data-sth',v=>{S.theme=v;save();applyTheme()});segw('data-svw',v=>{S.view=v;save();render()});segw('data-san',v=>{S.noFun=v==='uit';save()});
+  segw('data-sth',v=>{S.theme=v;save();applyTheme()});segw('data-svw',v=>{S.view=v;save();render()});segw('data-san',v=>{S.noFun=v==='uit';save()});segw('data-sfo',v=>{S.fold=v!=='open';save();render()});
   $('#sok').onclick=()=>{const m=$('#sm').value.trim();if(m&&!okMail(m)){toast('Controleer het e-mailadres: er ontbreekt iets');return}const cv=$('#sc').value.trim().replace(',','.'),cn=cv===''?0:parseFloat(cv);if(cv!==''&&!(cn>0&&cn<=80)){toast('Vul de contracturen in als getal, bijvoorbeeld 40');return}const cd=parseInt($('#scd').value,10);if(!(cd>=1&&cd<=7)){toast('Vul bij werkdagen een getal van 1 tot 7 in');return}const fv=$('#sfh').value.trim().replace(',','.'),fn2=fv===''?8:parseFloat(fv);if(!(fn2>=0.5&&fn2<=24)){toast('Vul bij feestdag een aantal uren tussen 0,5 en 24 in');return}const bdd=$('#sbd').value,bdm=$('#sbm').value;if(!!bdd!==!!bdm){toast('Kies bij je verjaardag zowel een dag als een maand');return}if(bdd&&+bdd>daysIn(2024,+bdm-1)){toast('Die datum bestaat niet. Controleer je verjaardag');return}S.fdh=fn2;S.bday=bdd?`${bdm}-${bdd}`:'';S.cdays=cd;S.contract=cn||0;S.mailTo=m;S.name=$('#sn').value.trim();S.round=$('#sr').checked;S.deduct=$('#sd').checked;save();$('#layer').innerHTML='';render();toast('Instellingen opgeslagen')};
 }
 function openBackup(){
   $('#layer').innerHTML=sheetBack('Back-up',`<p class="hint">Bewaar al je uren, instellingen en het Excel-archief in een bestand. Daarmee zet je ze terug op een nieuw toestel. In het bestand staat ook je planning-link: deel het niet met anderen.</p>
-  <div class="sgrp"><div class="sgh"><span class="mi-ic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg></span><span><b>Back-up maken</b><small>Een bestand met al je uren en instellingen</small></span></div><button class="btn" id="bsave">Bewaar op je telefoon</button><p class="hint" id="bsh">${/Android/i.test(navigator.userAgent)?'Het bestand komt in je map Downloads.':'Kies in het volgende scherm <b>Bewaar in Bestanden</b> en daarna een map, bijvoorbeeld Op mijn iPhone of iCloud Drive.'}</p><button class="btn ghost" id="bshare">Versturen of delen</button><p class="hint">Bijvoorbeeld naar je eigen mail, zodat je hem ook op een andere plek hebt.</p></div><label class="btn ghost filebtn">Back-up terugzetten<input type="file" id="bimp" accept=".json,application/json"></label>
+  <button type="button" class="hlpbtn" id="bhelp"><span class="mi-ic" aria-hidden="true">📋</span><span><b>Hoe werkt het?</b><small>Stap voor stap uitleg voor jouw telefoon</small></span><span class="mi-ch" aria-hidden="true">›</span></button>
+  <div class="sgrp"><div class="sgh"><span class="mi-ic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z M12 17v-6M9.5 13.5L12 11l2.5 2.5"/></svg></span><span><b>Back-up maken</b><small>Een bestand met al je uren en instellingen</small></span></div><button class="btn" id="bsave">Bewaar op je telefoon</button><p class="hint" id="bsh">${/Android/i.test(navigator.userAgent)?'Het bestand komt in je map Downloads.':'Kies in het volgende scherm <b>Bewaar in Bestanden</b> en daarna een map, bijvoorbeeld Op mijn iPhone of iCloud Drive.'}</p><button class="btn ghost" id="bshare">Versturen of delen</button><p class="hint">Bijvoorbeeld naar je eigen mail, zodat je hem ook op een andere plek hebt.</p></div><label class="btn ghost filebtn">Back-up terugzetten<input type="file" id="bimp" accept=".json,application/json"></label>
   <div id="bconf" class="note" hidden><b>Let op:</b> dit vervangt alle uren en instellingen op dit toestel door die uit de back-up.<div class="actions" style="margin-top:10px"><button class="btn ghost" id="bno">Annuleer</button><button class="btn" id="byes">Terugzetten</button></div></div>`);
   wireBack();
+  $('#bhelp').onclick=()=>openBackupHelp();
   const mk=()=>{const d=new Date(),name=`JobTijd-backup-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.json`,blob=new Blob([JSON.stringify(Object.assign({},S,{archief:archGet()}))],{type:'application/json'});return{name,blob,file:new File([blob],name,{type:'application/json'})}};
   const dl=b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b.blob);a.download=b.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},8000)};
   const canSh=f=>{try{return !!(navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){return false}};
   const isAnd=/Android/i.test(navigator.userAgent);
   // bewaren: Android direct naar Downloads; iPhone via het deelmenu met 'Bewaar in Bestanden'
-  $('#bsave').onclick=()=>{const b=mk();if(!isAnd&&canSh(b.file)){navigator.share({files:[b.file]}).then(()=>{S.lastBackup=Date.now();save();toast('Back-up bewaard')}).catch(e=>{if(e&&e.name==='AbortError')return;dl(b);toast('Back-up gedownload')});return}dl(b);S.lastBackup=Date.now();save();toast(isAnd?'Back-up staat in je map Downloads':'Back-up gedownload')};
-  $('#bshare').onclick=()=>{const b=mk();if(canSh(b.file)){navigator.share({files:[b.file],title:'JobTijd back-up'}).then(()=>{S.lastBackup=Date.now();save();toast('Back-up gedeeld')}).catch(e=>{if(e&&e.name==='AbortError')return;dl(b)});return}dl(b);toast('Delen kan hier niet. De back-up is gedownload.')};
+  $('#bsave').onclick=()=>{const b=mk();if(!isAnd&&canSh(b.file)){navigator.share({files:[b.file]}).then(()=>{S.lastBackup=Date.now();save();render();toast('Back-up bewaard')}).catch(e=>{if(e&&e.name==='AbortError')return;dl(b);toast('Back-up gedownload')});return}dl(b);S.lastBackup=Date.now();save();render();toast(isAnd?'Back-up staat in je map Downloads':'Back-up gedownload')};
+  $('#bshare').onclick=()=>{const b=mk();if(canSh(b.file)){navigator.share({files:[b.file],title:'JobTijd back-up'}).then(()=>{S.lastBackup=Date.now();save();render();toast('Back-up gedeeld')}).catch(e=>{if(e&&e.name==='AbortError')return;dl(b)});return}dl(b);toast('Delen kan hier niet. De back-up is gedownload.')};
   let pending=null;
   $('#bimp').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d||typeof d.entries!=='object')throw 0;pending=d;$('#bconf').hidden=false}catch(e){toast('Dit is geen geldig back-upbestand')}ev.target.value=''};
   $('#bno').onclick=()=>{pending=null;$('#bconf').hidden=true};
-  $('#byes').onclick=()=>{if(!pending)return;if(pending.archief){const a=Object.assign(archGet(),pending.archief);archPut(a)}const p2=Object.assign({},pending);delete p2.archief;S=Object.assign({name:'',round:true,deduct:true,entries:{},plans:{},feed:''},p2);S.tUnit=S.tUnit||'h';S.onboarded=true;save();$('#layer').innerHTML='';render();toast('Back-up teruggezet')};
+  $('#byes').onclick=()=>{if(!pending)return;applyBackup(pending)};
 }
+function applyBackup(d){if(d.archief){const a=Object.assign(archGet(),d.archief);archPut(a)}const p2=Object.assign({},d);delete p2.archief;S=Object.assign({name:'',round:true,deduct:true,entries:{},plans:{},feed:''},p2);S.tUnit=S.tUnit||'h';S.onboarded=true;S.lastVer=APP_VERSION;save();$('#layer').innerHTML='';render();toast('Back-up teruggezet. Welkom terug'+(firstName()?', '+firstName():'')+'!')}
+// back-up terugzetten vanuit de uitleg of het instellen (eerste keer openen)
+function restoreStart(back){const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';inp.style.display='none';document.body.appendChild(inp);
+  inp.onchange=async()=>{const f=inp.files[0];inp.remove();if(!f)return;let d;try{d=JSON.parse(await f.text());if(!d||typeof d.entries!=='object')throw 0}catch(e){toast('Dit is geen geldig back-upbestand');return}
+    const nd=Object.keys(d.entries||{}).length,nm=(d.name||'').trim();
+    $('#layer').innerHTML=`<div class="veil pop" id="veil"><div class="sheet rstsheet" role="dialog" aria-modal="true" aria-label="Back-up terugzetten"><div class="rsic" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z M12 17v-6M9.5 13.5L12 11l2.5 2.5"/></svg></div><h2>Back-up gevonden</h2><dl class="rsdl">${nm?`<dt>Naam</dt><dd>${esc(nm)}</dd>`:''}<dt>Dagen met uren</dt><dd>${nd}</dd>${d.feed?'<dt>Planning</dt><dd>gekoppeld</dd>':''}<dt>Bestand</dt><dd>${esc(f.name)}</dd></dl><p class="hint">Je uren en instellingen komen terug op deze telefoon. Instellen hoeft dan niet meer.</p><div class="actions"><button class="btn ghost" id="rs-no">Annuleer</button><button class="btn" id="rs-yes">Terugzetten</button></div></div></div>`;
+    $('#rs-no').onclick=()=>back();$('#rs-yes').onclick=()=>applyBackup(d)};
+  inp.click()}
+
+// ---- stap-voor-stap uitleg back-up (iPhone / Android) ----
+const BKHELP={
+ ios:[
+  {t:'Back-up maken',ic:'💾',s:[
+   'Open JobTijd vanaf je beginscherm.',
+   'Tik rechtsboven op <b>Menu</b> en daarna op <b>Back-up</b>.',
+   'Tik op de oranje knop <b>Bewaar op je telefoon</b>.',
+   'Onderin schuift een menu omhoog. Veeg dat menu iets omhoog en tik op <b>Bewaar in Bestanden</b> (het blauwe mapje).',
+   'Kies waar je hem bewaart. Tik op <b>iCloud Drive</b>: dan staat je back-up ook veilig als je telefoon kapot of kwijt is. Heb je geen iCloud? Kies dan <b>Op mijn iPhone</b>.',
+   'Tik rechtsboven op <b>Bewaar</b>. Je ziet de melding <b>Back-up bewaard</b>. Klaar!']},
+  {t:'Extra veilig: mail hem naar jezelf',ic:'✉️',s:[
+   'Ga weer naar <b>Menu → Back-up</b>.',
+   'Tik op <b>Versturen of delen</b>.',
+   'Tik in het menu op <b>Mail</b> (of je eigen mail-app, bijvoorbeeld Outlook of Gmail).',
+   'Vul bij <b>Aan</b> je eigen e-mailadres in en tik op het blauwe pijltje om te versturen.']},
+  {t:'Waar staat mijn back-up?',ic:'🔎',s:[
+   'Open de app <b>Bestanden</b> (het blauwe mapje op je iPhone).',
+   'Tik onderin op <b>Blader</b> en kies de plek die je had gekozen, bijvoorbeeld <b>iCloud Drive</b>.',
+   'Je back-up heet <b>JobTijd-backup-</b> met de datum erachter, bijvoorbeeld <b>JobTijd-backup-2026-11-29.json</b>.']},
+  {t:'Terugzetten op een nieuwe iPhone',ic:'📲',s:[
+   'Zorg dat de back-up op je nieuwe iPhone staat. Gebruik je iCloud Drive met dezelfde Apple ID, dan staat hij er vanzelf. Heb je hem gemaild? Open dan die mail, houd de bijlage ingedrukt en kies <b>Bewaar in Bestanden</b>.',
+   'Open in <b>Safari</b> de link van JobTijd. Tik onderin op <b>Deel</b> (het vierkantje met pijltje) en kies <b>Zet op beginscherm</b>. Tik op <b>Voeg toe</b>.',
+   'Open JobTijd vanaf je beginscherm.',
+   'Tik in de uitleg op <b>Ik heb al een back-up</b>. Zie je de uitleg niet? Ga dan naar <b>Menu → Back-up → Back-up terugzetten</b>.',
+   'Vraagt je iPhone wat je wilt kiezen? Tik op <b>Kies bestand</b> of <b>Blader</b>. Ga naar de plek waar je back-up staat (bijvoorbeeld <b>iCloud Drive</b>) en tik op het bestand. Heb je er meer, kies dan die met de nieuwste datum.',
+   'Controleer je naam en het aantal dagen, en tik op <b>Terugzetten</b>. Al je uren en instellingen staan er weer.']}
+ ],
+ and:[
+  {t:'Back-up maken',ic:'💾',s:[
+   'Open JobTijd vanaf je beginscherm.',
+   'Tik rechtsboven op <b>Menu</b> en daarna op <b>Back-up</b>.',
+   'Tik op de oranje knop <b>Bewaar op je telefoon</b>.',
+   'Vraagt je telefoon of je het bestand wilt downloaden? Tik dan op <b>Downloaden</b>.',
+   'Je ziet de melding <b>Back-up staat in je map Downloads</b>. Klaar!']},
+  {t:'Extra veilig: mail hem naar jezelf',ic:'✉️',s:[
+   'Ga weer naar <b>Menu → Back-up</b>.',
+   'Tik op <b>Versturen of delen</b>.',
+   'Kies <b>Gmail</b> (of je eigen mail-app). Je kunt ook <b>Drive</b> kiezen om hem in Google Drive te bewaren.',
+   'Vul bij <b>Aan</b> je eigen e-mailadres in en tik op het pijltje om te versturen.']},
+  {t:'Waar staat mijn back-up?',ic:'🔎',s:[
+   'Open de app <b>Bestanden</b>. Op een Samsung heet die <b>Mijn bestanden</b>.',
+   'Tik op <b>Downloads</b>.',
+   'Je back-up heet <b>JobTijd-backup-</b> met de datum erachter, bijvoorbeeld <b>JobTijd-backup-2026-11-29.json</b>.']},
+  {t:'Terugzetten op een nieuwe telefoon',ic:'📲',s:[
+   'Zorg dat de back-up op je nieuwe telefoon staat. Heb je hem gemaild? Open die mail en tik bij de bijlage op het <b>download-pijltje</b>. Staat hij in Google Drive? Tik bij het bestand op de <b>drie puntjes</b> en kies <b>Downloaden</b>.',
+   'Open in <b>Chrome</b> de link van JobTijd. Tik rechtsboven op de <b>drie puntjes</b> (⋮) en kies <b>App installeren</b> of <b>Toevoegen aan startscherm</b>.',
+   'Open JobTijd vanaf je beginscherm.',
+   'Tik in de uitleg op <b>Ik heb al een back-up</b>. Zie je de uitleg niet? Ga dan naar <b>Menu → Back-up → Back-up terugzetten</b>.',
+   'Je bestanden openen. Tik zo nodig linksboven op de <b>drie streepjes</b> (☰) en kies <b>Downloads</b>. Tik op je back-up. Heb je er meer, kies dan die met de nieuwste datum.',
+   'Controleer je naam en het aantal dagen, en tik op <b>Terugzetten</b>. Al je uren en instellingen staan er weer.']}
+ ]
+};
+function openBackupHelp(os){os=os||(/Android/i.test(navigator.userAgent)?'and':'ios');
+  $('#layer').innerHTML=sheetBack('Uitleg back-up',`<span class="seg bkos" role="group" aria-label="Kies je telefoon">${[['ios','iPhone'],['and','Android']].map(([v,l])=>`<button type="button" data-bos="${v}" aria-pressed="${os===v}" class="${os===v?'on':''}">${l}</button>`).join('')}</span>
+  <p class="hint">${os==='ios'?'Uitleg voor een iPhone.':'Uitleg voor een Android-telefoon, zoals Samsung, Google Pixel of Motorola. De namen van knoppen kunnen per merk iets verschillen.'}</p>
+  ${BKHELP[os].map(g=>`<section class="bkg"><h3><span aria-hidden="true">${g.ic}</span>${g.t}</h3><ol class="bks">${g.s.map(x=>`<li>${x}</li>`).join('')}</ol></section>`).join('')}
+  <div class="note"><b>Tips</b><ul class="bktips"><li>Maak elke maand een back-up, bijvoorbeeld meteen nadat je je Excel hebt verstuurd.</li><li>In de back-up staat ook de link naar je planning. Stuur hem daarom alleen naar jezelf, niet naar anderen.</li></ul></div>
+  <button class="btn" id="bh-ok">Naar de back-up</button>`);
+  $('#mback').onclick=openBackup;$('#mback').setAttribute('aria-label','Terug naar back-up');$('#bh-ok').onclick=openBackup;
+  document.querySelectorAll('[data-bos]').forEach(b=>b.onclick=()=>{openBackupHelp(b.dataset.bos);const sh=document.querySelector('#layer .sheet');if(sh)sh.scrollTop=0})}
 const FAQ=[
  ['Hoe bevestig ik een dag?','Tik op de dag in de lijst. Kijk of start, eind, pauze en reistijd kloppen en pas ze aan waar nodig. Tik daarna op Bevestig. De dag krijgt een groen vinkje.','bevestigen goedkeuren afronden vinkje'],
  ['Wat betekenen Gepland, Controleer, Pauze? en Open?','Gepland: de planning staat klaar, controleer en bevestig. Controleer: één aaneengesloten blok of een korte tussentijd, kijk je uren en pauze zelf na. Pauze?: er zit meer dan 30 minuten tussen twee blokken, kies Pauze rekenen of Zelf gewerkt. Open: een werkdag zonder dienst in je planning.','labels kleur geel betekenis'],
@@ -1344,19 +1578,23 @@ function openHelp(q){
 }
 
 document.addEventListener('click',ev=>{
-  if(Date.now()-swipeAt<450)return;const t=ev.target.closest('[data-nav],[data-day],[data-mbar],[data-q],[data-cal],[data-view],#set,#plan,#export,#rfr,#menu');if(!t)return;
+  if(Date.now()-swipeAt<450)return;const t=ev.target.closest('[data-nav],[data-day],[data-mbar],[data-fold],[data-q],[data-cal],[data-view],#set,#plan,#export,#rfr,#menu,#mmenu');if(!t)return;
   if(t.dataset.nav){M+=+t.dataset.nav;if(M<0){M=11;Y--}if(M>11){M=0;Y++}render()}
+  else if(t.dataset.fold){const w=t.dataset.fold,o=!foldOpen.has(w);if(o)foldOpen.add(w);else foldOpen.delete(w);t.closest('.wkcard').classList.toggle('open',o);t.setAttribute('aria-expanded',o)}
   else if(t.dataset.mbar){mOpen=!mOpen;const b=t.closest('.mbar');b.classList.toggle('open',mOpen);t.setAttribute('aria-expanded',mOpen)}
   else if(t.dataset.q==='excel'){$('#export').click()}
   else if(t.dataset.day)openDay(t.dataset.day);
   else if(t.dataset.cal)openCal();
   else if(t.dataset.view){S.view=t.dataset.view;save();render();if(Y===now.getFullYear()&&M===now.getMonth())scrollToday()}
   else if(t.dataset.q==='confirmall'){const td=key(now.getFullYear(),now.getMonth(),now.getDate());let c=0;for(const k in S.plans)if(k<=td&&!S.entries[k]&&S.plans[k].auto&&!S.plans[k].q){setEntry(k,{s:S.plans[k].s,e:S.plans[k].e,p:S.plans[k].p});c++}render();toast(`${c} ${c===1?'dag':'dagen'} bevestigd`)}
+  else if(t.dataset.q==='godue'){goDue()}
+  else if(t.dataset.q==='bkmake'){openBackup()}
+  else if(t.dataset.q==='bklater'){S.bkSnooze=Date.now()+7*864e5;save();render();toast('Oké, over een week herinner ik je er weer aan')}
   else if(t.dataset.q==='vrijall'){const ks=openDays();ks.forEach(k=>{S.entries[k]={vrij:true,s:'',e:'',p:0,t:0,n:''}});save();render();toast(`${ks.length} ${ks.length===1?'dag':'dagen'} als vrij opgeslagen${CT()?` · telt als ${hh(CT()/CD())} per dag`:''}`)}
   else if(t.dataset.q==='offall'){const ks=openDays();ks.forEach(k=>{S.entries[k]={off:true,s:'',e:'',p:0,t:0,n:''}});save();render();toast(`${ks.length} ${ks.length===1?'dag':'dagen'} als niet gewerkt bevestigd`)}
   else if(t.dataset.q){const k=key(now.getFullYear(),now.getMonth(),now.getDate());setEntry(k,t.dataset.q==='start'?{s:roundT(new Date())}:{e:roundT(new Date())});render();toast(t.dataset.q==='start'?'Gestart':'Gestopt')}
   else if(t.id==='set')openSettings();
-  else if(t.id==='menu')openMenu();
+  else if(t.id==='menu'||t.id==='mmenu')openMenu();
   else if(t.id==='plan')openPlan();
   else if(t.id==='rfr')refreshPlan(false);
   else if(t.id==='export')exportXlsx();
@@ -1477,6 +1715,19 @@ function celebDue(){
   if(mo===0&&d<=7&&seen.nj!==y)return'nj';
   const E=easter(y);if(t0>=addD(E,-4)&&t0<=addD(E,1)&&seen.pasen!==y)return'pasen';
   return null}
+// ---- wat is er nieuw (één keer na een update) ----
+const NEWS=[
+ {v:'6.4',items:[['📂','Heb je een nieuwe telefoon? Zet je back-up nu meteen terug bij de eerste keer openen, zonder eerst alles in te stellen.'],['⏭️','Instellen kun je overslaan met <b>Later instellen</b>.'],['🎯','De uitleg en het instellen staan mooi in het midden van het scherm.'],['🗂️','Een nieuw teken voor <b>Back-up</b> in het menu.'],['📋','Bij <b>Back-up</b> staat nu een duidelijke uitleg, stap voor stap, voor iPhone en Android.'],['⏰','Is je laatste back-up meer dan een maand oud? Dan krijg je een seintje in de meldingen.'],['👋','Onder je naam staat nu een begroeting van de dag, zoals <b>Fijne maandag!</b> of <b>Fijne kerst!</b>'],['👉','Tik op <b>Nog … dagen bevestigen</b> en de eerste dag die nog open staat gaat meteen open.'],['📦','Weken die klaar zijn worden één regel, zodat je minder hoeft te scrollen. Liever alles open? Kies <b>Altijd open</b> bij Instellingen → Weergave.'],['🧭','Scrol je naar beneden, dan blijven het logo, de maand en het menu bovenin staan. Veeg over die balk om van maand te wisselen.'],['👆','Geen zin om te wachten bij het opstartscherm of een feestanimatie? <b>Tik ergens</b> en je gaat meteen verder.']]},
+ {v:'6.3',items:[['🟧','<b>Vandaag</b> valt meer op in de agenda.'],['🕒','Open een dag en zie je planning als tijdlijn, met plaats en duur per activiteit.'],['🔔','Alle meldingen in één <b>meldingenbalk</b>. Aan het eind van de maand krijg je één keer per dag een seintje.'],['🎄','Feestelijke opstartschermen en nog mooiere animaties met kerst en oud en nieuw.']]}
+];
+const vnum=v=>String(v||'0').split('.').map(Number).reduce((a,x,i)=>a+x/Math.pow(100,i),0);
+function newsDue(){return S.onboarded&&S.lastVer!==APP_VERSION}
+function openNews(all){const since=all?0:vnum(S.lastVer||'6.2'),list=NEWS.filter(n=>all?NEWS.indexOf(n)<2:vnum(n.v)>since);
+  S.lastVer=APP_VERSION;save();
+  $('#layer').innerHTML=`<div class="veil pop" id="veil"><div class="sheet newsheet" role="dialog" aria-modal="true" aria-label="Wat is er nieuw"><div class="nwic" aria-hidden="true">✨</div><h2>Wat is er nieuw?</h2><p class="hint">JobTijd is bijgewerkt naar versie ${APP_VERSION}</p>${list.map((n,j)=>`${j?`<b class="nwv">Ook nieuw in versie ${n.v}</b>`:''}<ul class="nwl">${n.items.map(([ic,t])=>`<li><span aria-hidden="true">${ic}</span><span>${t}</span></li>`).join('')}</ul>`).join('')}<button type="button" class="btn" id="nwok">Top, verder</button></div></div>`;
+  const cl=()=>{$('#layer').innerHTML=''};$('#nwok').onclick=cl;$('#veil').onclick=ev=>{if(ev.target.id==='veil')cl()}}
+// back-up: herinnering als de laatste back-up meer dan een maand oud is
+function bkDue(){const n=Date.now();return Object.keys(S.entries||{}).length>=5&&n-(S.lastBackup||0)>30*864e5&&!(S.bkSnooze>n)}
 // einde van de maand: één keer per dag een melding, alleen met de knop Begrepen
 function eomPop(){const td=tdKey(),y=now.getFullYear(),m=now.getMonth();if(S.eomSeen===td||!hasData(y,m)||lastWeek(y,m)>now||$('#layer').innerHTML)return;
   if(Y!==y||M!==m)return;const tt=monthTotals(),nd=tt.due+tt.open;S.eomSeen=td;save();
@@ -1498,9 +1749,10 @@ function celebrate(type){
   }[type];
   if(!C)return;
   const old=$('#cele');if(old)old.remove();
-  const root=document.createElement('div');root.className='cele '+C.cls;root.id='cele';root.style.background=C.bg;
+  const root=document.createElement('div');root.className='cele '+C.cls+' ty-'+type;root.id='cele';root.style.background=C.bg;
   root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label',C.label);
-  root.innerHTML=`<canvas aria-hidden="true"></canvas><div class="cele-card" tabindex="-1" style="${C.card};--cd:${C.delay}s">${C.html}<button type="button" class="btn" id="cok">Dank je</button></div>`;
+  root.innerHTML=`<canvas aria-hidden="true"></canvas><div class="cele-card" tabindex="-1" style="${C.card};--cd:${C.delay}s">${C.html}<button type="button" class="btn" id="cok">Dank je</button></div><div class="sp-tap ce-tap" aria-hidden="true" style="--cd:${C.delay}s"><span class="tapc"><i></i><i></i><i></i><svg class="taph" viewBox="0 0 24 24" width="46" height="46" fill="#fff" stroke="#2B2B2D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V4.5a1.5 1.5 0 0 1 3 0V12M11 11.5v-2a1.5 1.5 0 0 1 3 0V12M14 10.5a1.5 1.5 0 0 1 3 0V12M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2 .2a6 6 0 0 1-5-2.7l-.2-.3c-.3-.5-1.4-2.4-3.3-5.7a1.5 1.5 0 0 1 .5-2 1.9 1.9 0 0 1 2.3.3L8 13"/></svg></span><span class="tapt">Tik ergens om verder te gaan</span></div>`;
+  root.addEventListener('click',ev=>{if(ev.target.closest('.cele-card'))return;const cc=root.querySelector('.cele-card'),tp=root.querySelector('.ce-tap');if(cc){cc.style.setProperty('--cd','0s');cc.style.animation='none';void cc.offsetWidth;cc.style.animation='';root.classList.remove('over')}if(tp)tp.remove()});
   document.body.appendChild(root);
   if(type==='bday')setTimeout(()=>root.classList.remove('over'),3200);
   const cv=root.querySelector('canvas'),c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1),W=root.clientWidth,H=root.clientHeight;
@@ -1666,6 +1918,11 @@ function scenePasen(c,W,H){
 applyTheme();
 render();
 const autoRef=()=>{if(window.STANDALONE&&S.feed&&(!S.feedAt||Date.now()-S.feedAt>3*3600e3))refreshPlan(true)};
+// ---- vegen over de balk bovenin ----
+(function(){let x0=null,y0=0;const mi=$('#mini');if(!mi)return;
+  mi.addEventListener('touchstart',ev=>{if(ev.touches.length!==1){x0=null;return}x0=ev.touches[0].clientX;y0=ev.touches[0].clientY},{passive:true});
+  mi.addEventListener('touchend',ev=>{if(x0===null)return;const t=ev.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;swipeAt=Date.now();
+    const d=dx<0?1:-1;M+=d;if(M<0){M=11;Y--}if(M>11){M=0;Y++}render();const b=document.querySelector('#mini .mpill b');if(b)b.classList.add('flash')},{passive:true})})();
 // ---- maand wisselen door te vegen over de agenda of de maandregel ----
 let swipeAt=0;
 (function(){let x0=null,y0=0,ok=false;const app=$('#app');
@@ -1694,7 +1951,7 @@ let swipeAt=0;
   new MutationObserver(chk).observe($('#layer'),{childList:true});new MutationObserver(chk).observe(document.body,{childList:true});
 })();
 try{history.scrollRestoration='manual'}catch(e){}scrollTo(0,0);
-if(window.STANDALONE&&!S.onboarded&&!(S.name&&S.feed))openWelcome();else{autoRef();if(celebDue())celebAuto();else eomPop()}
+if(window.STANDALONE&&!S.onboarded&&!(S.name&&S.feed))openWelcome();else{autoRef();if(newsDue())openNews();else if(celebDue())celebAuto();else eomPop()}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')autoRef()});
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
