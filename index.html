@@ -975,7 +975,7 @@ const BOL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFcAAABXCAYAAABxyNlsAAB
 const themeOf=()=>S.theme==='light'||S.theme==='dark'?S.theme:'auto';
 function applyTheme(){const t=themeOf(),r=document.documentElement;if(t==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);
   const dk=t==='dark'||(t==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.querySelectorAll('meta[name=theme-color]').forEach(m=>{if(t==='auto'){m.setAttribute('content',m.getAttribute('media').includes('dark')?'#0F0F10':'#E6E6E8')}else m.setAttribute('content',dk?'#0F0F10':'#E6E6E8')})}
-const APP_VERSION='6.5',APP_DATE='2 december 2026';
+const APP_VERSION='6.6',APP_DATE='2 december 2026';
 // niet inzoomen: knijpen (iOS) en dubbeltikken tegenhouden
 ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
@@ -1562,7 +1562,7 @@ function openArchive(){
 const okMail=m=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m);
 function mailInfo(fileName){const per=fileName.replace(/^Urenregistratie_/,'').replace(/\.xlsx$/,'').replace(/_/g,' ');
   const subject=`Urenregistratie ${per}${S.name?' – '+S.name:''}`;
-  const body=`Hallo,\n\nIn de bijlage stuur ik mijn urenregistratie van ${per.toLowerCase()}.\n\nMet vriendelijke groet,\n${S.name||''}`;
+  const body=`Beste lezer,\n\nHierbij ontvang je de gewerkte uren van de maand: ${per.toLowerCase()}\n\nMet vriendelijke groet,\n${S.name||''}`;
   return{subject,body}}
 function mailHref(to,fileName){const m=mailInfo(fileName);return `mailto:${encodeURIComponent(to||'').replace(/%40/g,'@')}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`}
 function openSettings(){
@@ -1874,6 +1874,7 @@ function celebDue(){
   return null}
 // ---- wat is er nieuw (één keer na een update) ----
 const NEWS=[
+ {v:'6.6',items:[['📨','De mail met je uren heeft een nieuwe tekst: <b>Beste lezer, hierbij ontvang je de gewerkte uren van de maand</b>.']]},
  {v:'6.5',items:[['🤒','Nieuw bij een dag: <b>Ziek</b>. Telt als je contracturen, dus geen min-uren.'],['🗂️','Een dag bewerken is duidelijker: kies bovenaan <b>Gewerkt, Vrij, Ziek of Niet gewerkt</b>. Bij een vrije dag hoef je geen uren meer in te vullen.'],['👆','<b>Snel bevestigen:</b> houd een geplande dag even ingedrukt en hij is bevestigd.'],['🔄','Is je planning veranderd? Dan zie je dat in de meldingen, met de oude en nieuwe tijd.'],['↕️','Wijken je uren af van je planning, dan zie je dat in de agenda en bij de dag.'],['📊','Nieuw in het menu: het <b>Jaaroverzicht</b>, met je uren, overuren, vrije dagen en wanneer je ongeveer met pensioen kunt.'],['🎉','Een feestdag telt vanzelf als je contracturen gedeeld door je werkdagen.'],['🟢','Haal je je contracturen, dan worden je totalen groen.'],['📨','<b>Uren versturen met één tik:</b> je Excel gaat direct naar je planner, en jij krijgt een kopie. Je eigen adres vul je in bij Instellingen.'],['📝','Werkuren en reistijd staan nu onder elkaar bovenin.'],['ℹ️','Tik op de balk onderaan voor het verhaal achter JobTijd.'],['⚙️','Instellen gaat nu in 6 stappen, met voorbeeldjes bij de weergave.'],['🔒','De app is nog veiliger gemaakt, en lettertypen en de Excel-functie komen nu van onze eigen site in plaats van Google.']]},
  {v:'6.4',items:[['📂','Heb je een nieuwe telefoon? Zet je back-up nu meteen terug bij de eerste keer openen, zonder eerst alles in te stellen.'],['⏭️','Instellen kun je overslaan met <b>Later instellen</b>.'],['🎯','De uitleg en het instellen staan mooi in het midden van het scherm.'],['🗂️','Een nieuw teken voor <b>Back-up</b> in het menu.'],['📋','Bij <b>Back-up</b> staat nu een duidelijke uitleg, stap voor stap, voor iPhone en Android.'],['⏰','Is je laatste back-up meer dan een maand oud? Dan krijg je een seintje in de meldingen.'],['👋','Onder je naam staat nu een begroeting van de dag, zoals <b>Fijne maandag!</b> of <b>Fijne kerst!</b>'],['👉','Tik op <b>Nog … dagen bevestigen</b> en de eerste dag die nog open staat gaat meteen open.'],['📦','Weken die klaar zijn worden één regel, zodat je minder hoeft te scrollen. Liever alles open? Kies <b>Altijd open</b> bij Instellingen → Weergave.'],['🧭','Scrol je naar beneden, dan blijven het logo, de maand en het menu bovenin staan. Veeg over die balk om van maand te wisselen.'],['👆','Geen zin om te wachten bij het opstartscherm of een feestanimatie? <b>Tik ergens</b> en je gaat meteen verder.']]},
  {v:'6.3',items:[['🟧','<b>Vandaag</b> valt meer op in de agenda.'],['🕒','Open een dag en zie je planning als tijdlijn, met plaats en duur per activiteit.'],['🔔','Alle meldingen in één <b>meldingenbalk</b>. Aan het eind van de maand krijg je één keer per dag een seintje.'],['🎄','Feestelijke opstartschermen en nog mooiere animaties met kerst en oud en nieuw.']]}
