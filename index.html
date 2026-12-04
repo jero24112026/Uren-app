@@ -1087,7 +1087,10 @@ function calc(e){ // alles in decimale uren, zoals in je Excel (15 min = 0,25)
 const daysIn=(y,m)=>new Date(y,m+1,0).getDate();
 const isWd=(y,m,d)=>{const w=new Date(y,m,d).getDay();return w>0&&w<6};
 const tdKey=()=>key(now.getFullYear(),now.getMonth(),now.getDate());
-function openDays(y=Y,m=M){const pre=`${y}-${pad(m+1)}-`;if(!Object.keys(S.plans).some(k=>k.startsWith(pre)))return[];const td=tdKey(),o=[];for(let d=1;d<=daysIn(y,m);d++){const k=key(y,m,d);if(k<=td&&!S.plans[k]&&!S.entries[k]&&isWd(y,m,d))o.push(k)}return o}
+// een dag telt pas als 'nog bevestigen' als hij voorbij is: vandaag pas na het einde van je dienst (zonder planning: na 17:00)
+function pastDue(k){const td=tdKey();if(k<td)return true;if(k>td)return false;const p=S.plans[k],e=p&&p.e?mins(p.e):null,s=p&&p.s?mins(p.s):null,n=new Date(),nm=n.getHours()*60+n.getMinutes();
+  let end=e===null?17*60:e;if(s!==null&&e!==null&&e<s)end=24*60;return nm>=end}
+function openDays(y=Y,m=M){const pre=`${y}-${pad(m+1)}-`;if(!Object.keys(S.plans).some(k=>k.startsWith(pre)))return[];const td=tdKey(),o=[];for(let d=1;d<=daysIn(y,m);d++){const k=key(y,m,d);if(pastDue(k)&&!S.plans[k]&&!S.entries[k]&&isWd(y,m,d))o.push(k)}return o}
 // ---- feestdagen (rekent elk jaar zelf Pasen, Hemelvaart en Pinksteren uit) ----
 function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
 const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
@@ -1104,14 +1107,14 @@ function nextHol(){const t0=new Date(now.getFullYear(),now.getMonth(),now.getDat
 // status per dag: ok = bevestigd, due = nog bevestigen, plan = gepland (toekomst)
 // zaterdag zonder planning en zonder uren telt vanzelf als 'niet gewerkt' zodra hij voorbij is
 const autoOff=k=>!S.entries[k]&&!S.plans[k]&&k<tdKey()&&new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10)).getDay()===6;
-function dayStat(k,os){const e=S.entries[k],td=tdKey();if(isDone(e)||autoOff(k))return'ok';if(e&&k<td)return'due';const p=S.plans[k];if(p&&!e)return k<=td?'due':'plan';if(os&&os.has(k))return'due';return''}
+function dayStat(k,os){const e=S.entries[k],td=tdKey();if(isDone(e)||autoOff(k))return'ok';if(e&&k<td)return'due';const p=S.plans[k];if(p&&!e)return pastDue(k)?'due':'plan';if(os&&os.has(k))return'due';return''}
 function dueIn(y,m){const os=new Set(openDays(y,m)),o=[];for(let d=1;d<=daysIn(y,m);d++){const k=key(y,m,d);if(dayStat(k,os)==='due')o.push(k)}return o}
 const hasData=(y,m)=>{const pre=`${y}-${pad(m+1)}-`;return Object.keys(S.plans).some(k=>k.startsWith(pre))||Object.keys(S.entries).some(k=>k.startsWith(pre))};
 // eerstvolgende dag die nog bevestigd moet worden (oudste eerst)
 function firstDue(){const ks=Object.keys(S.entries).sort();let y=now.getFullYear(),m=now.getMonth();if(ks.length){const f=ks[0].split('-').map(Number);if(f[0]<y||(f[0]===y&&f[1]-1<m)){y=f[0];m=f[1]-1}}const ey=now.getFullYear(),em=now.getMonth();let g=0;while((y<ey||(y===ey&&m<=em))&&g++<60){const d=dueIn(y,m);if(d.length)return d[0];m++;if(m>11){m=0;y++}}return null}
 function goDue(){const cur=dueIn(Y,M),k=cur.length?cur[0]:firstDue();if(!k){toast('Alles is bevestigd');return}const [y,m]=k.split('-').map(Number);if(Y!==y||M!==m-1){Y=y;M=m-1;render()}
   const el=document.querySelector(`[data-day="${k}"]`);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('flash')}setTimeout(()=>{if(el)el.classList.remove('flash');openDay(k)},450)}
-function dueOther(){const td=tdKey(),cur=`${Y}-${pad(M+1)}`,ms=new Set();for(const k in S.plans)if(k<=td&&!S.entries[k]&&k.slice(0,7)!==cur&&(!S.planFrom||k>=S.planFrom))ms.add(k.slice(0,7));const a=[...ms];return a.length===1?MAANDEN[+a[0].slice(5,7)-1]:'andere maanden'}
+function dueOther(){const td=tdKey(),cur=`${Y}-${pad(M+1)}`,ms=new Set();for(const k in S.plans)if(pastDue(k)&&!S.entries[k]&&k.slice(0,7)!==cur&&(!S.planFrom||k>=S.planFrom))ms.add(k.slice(0,7));const a=[...ms];return a.length===1?MAANDEN[+a[0].slice(5,7)-1]:'andere maanden'}
 function dueAll(){const ks=Object.keys(S.entries).sort();let y=now.getFullYear(),m=now.getMonth();if(ks.length){const f=ks[0].split('-').map(Number);if(f[0]<y||(f[0]===y&&f[1]-1<m)){y=f[0];m=f[1]-1}}const ey=now.getFullYear(),em=now.getMonth();let n=0,g=0;while((y<ey||(y===ey&&m<=em))&&g++<60){n+=dueIn(y,m).length;m++;if(m>11){m=0;y++}}return n}
 const CHK='<svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 let mOpen=false;
@@ -1146,7 +1149,7 @@ function lastWeek(y,m){let d=daysIn(y,m),n=0;while(d>1){if(isWd(y,m,d))n++;if(n=
 function monthBtn(){const da=dueAll();return `<button type="button" class="mt mtb" data-cal="1" aria-label="${MAANDEN[M]} ${Y}. Open de agenda${da?`. ${da} ${da===1?'dag':'dagen'} nog bevestigen`:''}"><h1 data-full="${MAANDEN[M]} ${Y}" data-short="${MKORT[M]} ${Y}">${MAANDEN[M]} ${Y}</h1>${CHEV}${da?`<span class="cnt" aria-hidden="true">${da>99?'99+':da}</span>`:''}</button>`}
 // afwijking van de planning (alleen bij bevestigde gewerkte dagen)
 function devOf(k){const e=S.entries[k],p=S.plans[k];if(!e||!p||!e.s||!e.e||e.off||e.vrij||e.ziek||e.fd)return null;const d=r2(calc(e).tot-calc(p).tot);if(Math.abs(d)<0.01)return null;return{d,ps:p.s,pe:p.e}}
-function monthTotals(){let h=0,t=0,n=0,pl=0,pend=0,due=0,dueAuto=0,attn=0;const td=tdKey();for(let d=1;d<=daysIn(Y,M);d++){const k=key(Y,M,d),e=S.entries[k],p=S.plans[k];if(p)pl+=calc(p).tot;if(!e&&p){pend++;if(k<=td){due++;if(!p.auto||p.q)attn++;if(p.auto&&!p.q)dueAuto++}}if(!e)continue;const c=calc(e);h+=c.tot;t+=c.t;if(c.tot>0)n++}return{h:r2(h),t:r2(t),n,pl:r2(pl),pend,due,dueAuto,attn,open:openDays().length}}
+function monthTotals(){let h=0,t=0,n=0,pl=0,pend=0,due=0,dueAuto=0,attn=0;const td=tdKey();for(let d=1;d<=daysIn(Y,M);d++){const k=key(Y,M,d),e=S.entries[k],p=S.plans[k];if(p)pl+=calc(p).tot;if(!e&&p){pend++;if(pastDue(k)){due++;if(!p.auto||p.q)attn++;if(p.auto&&!p.q)dueAuto++}}if(!e)continue;const c=calc(e);h+=c.tot;t+=c.t;if(c.tot>0)n++}return{h:r2(h),t:r2(t),n,pl:r2(pl),pend,due,dueAuto,attn,open:openDays().length}}
 function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>t.hidden=true,3200)}
 function roundT(date){let m=date.getHours()*60+date.getMinutes();if(S.round)m=Math.round(m/15)*15;m%=1440;return`${pad(Math.floor(m/60))}:${pad(m%60)}`}
 function setEntry(k,patch){const e=Object.assign({},S.entries[k],patch);delete e.off;delete e.vrij;delete e.ziek;delete e.fd;delete e.h;delete e.hn;if(!e.s&&!e.e&&!+e.p&&!+e.t&&!e.n)delete S.entries[k];else S.entries[k]=e;save()}
@@ -1655,7 +1658,7 @@ async function postW(pad,body){const r=await fetch(window.PROXY.replace(/\/?$/,'
 const errTxt=e=>{const m=String(e&&e.message||'').slice(0,140);return m&&!/fetch|network|load/i.test(m)?m:'Geen verbinding. Heb je internet?'};
 // ---- 1. teller op het app-icoon: gewerkte dagen die nog bevestigd moeten worden ----
 function badgeCount(){const td=tdKey(),d=new Date(now.getFullYear(),now.getMonth()-1,1),from=key(d.getFullYear(),d.getMonth(),1);let n=0;
-  for(const k in S.plans)if(k<=td&&k>=from&&(!S.planFrom||k>=S.planFrom)&&!S.entries[k])n++;return n}
+  for(const k in S.plans)if(pastDue(k)&&k>=from&&(!S.planFrom||k>=S.planFrom)&&!S.entries[k])n++;return n}
 function setBadge(){try{if(!('setAppBadge' in navigator))return;const n=badgeCount();(n?navigator.setAppBadge(n):navigator.clearAppBadge()).catch(()=>{})}catch(e){}}
 // ---- 2. herinnering: uren van vorige maand nog niet verstuurd ----
 function prevMonth(){const d=new Date(now.getFullYear(),now.getMonth()-1,1);return{y:d.getFullYear(),m:d.getMonth()}}
@@ -1899,7 +1902,7 @@ document.addEventListener('click',ev=>{
   else if(t.dataset.day)openDay(t.dataset.day);
   else if(t.dataset.cal)openCal();
   else if(t.dataset.view){S.view=t.dataset.view;save();render();if(Y===now.getFullYear()&&M===now.getMonth())scrollToday()}
-  else if(t.dataset.q==='confirmall'){const td=key(now.getFullYear(),now.getMonth(),now.getDate());let c=0;for(const k in S.plans)if(k<=td&&!S.entries[k]&&S.plans[k].auto&&!S.plans[k].q){setEntry(k,{s:S.plans[k].s,e:S.plans[k].e,p:S.plans[k].p});c++}render();toast(`${c} ${c===1?'dag':'dagen'} bevestigd`)}
+  else if(t.dataset.q==='confirmall'){const td=key(now.getFullYear(),now.getMonth(),now.getDate());let c=0;for(const k in S.plans)if(pastDue(k)&&!S.entries[k]&&S.plans[k].auto&&!S.plans[k].q){setEntry(k,{s:S.plans[k].s,e:S.plans[k].e,p:S.plans[k].p});c++}render();toast(`${c} ${c===1?'dag':'dagen'} bevestigd`)}
   else if(t.dataset.q==='pcseen'){S.planChg={};save();render();toast('Oké, gezien')}
   else if(t.dataset.q==='godue'||t.dataset.q==='dueother'){goDue()}
   else if(t.dataset.q==='bkmake'){openBackup()}
@@ -2034,7 +2037,7 @@ function celebDue(){
   return null}
 // ---- wat is er nieuw (één keer na een update) ----
 const NEWS=[
- {v:'6.9',items:[['🌤️','Het <b>opstartscherm</b> laat het weer van dat moment zien: zon, wolken, regen, sneeuw of een sterrenhemel.'],['✅','Klopt de planning? Tik in je dag op <b>Direct bevestigen</b>.'],['📊','<b>Deze week</b> toont een balkje: hoeveel uur je al hebt van je contract. Komende weken tonen je geplande uren.'],['🔴','Op het <b>app-icoon</b> zie je hoeveel dagen je nog moet bevestigen.'],['📨','Een herinnering als je de uren van <b>vorige maand</b> nog niet hebt verstuurd.'],['✉️','<b>Back-up naar je mail</b>: met één tik in Menu → Back-up.'],['💬','Een bericht via Help en ondersteuning gaat nu <b>rechtstreeks</b> naar Jelle.'],['🏆','In december: <b>jouw jaar in cijfers</b>, met leuke feiten over transport. En een felicitatie bij elke 500 uur.'],['📅','Bij Planning kies je <b>vanaf welke datum</b> je planning wordt gebruikt.'],['🧭','Terugvegen in het menu gaat <b>een stap terug</b>. Het menu sluit je met het kruisje.'],['🎨','Een rustiger hoofdscherm en <b>duidelijkere koppen</b> bij Instellingen, met Opslaan altijd in beeld.']]},
+ {v:'6.9',items:[['🌤️','Het <b>opstartscherm</b> laat het weer van dat moment zien: zon, wolken, regen, sneeuw of een sterrenhemel.'],['✅','Klopt de planning? Tik in je dag op <b>Direct bevestigen</b>.'],['⏰','Vandaag telt pas als <b>nog bevestigen</b> na het einde van je dienst.'],['📊','<b>Deze week</b> toont een balkje: hoeveel uur je al hebt van je contract. Komende weken tonen je geplande uren.'],['🔴','Op het <b>app-icoon</b> zie je hoeveel dagen je nog moet bevestigen.'],['📨','Een herinnering als je de uren van <b>vorige maand</b> nog niet hebt verstuurd.'],['✉️','<b>Back-up naar je mail</b>: met één tik in Menu → Back-up.'],['💬','Een bericht via Help en ondersteuning gaat nu <b>rechtstreeks</b> naar Jelle.'],['🏆','In december: <b>jouw jaar in cijfers</b>, met leuke feiten over transport. En een felicitatie bij elke 500 uur.'],['📅','Bij Planning kies je <b>vanaf welke datum</b> je planning wordt gebruikt.'],['🧭','Terugvegen in het menu gaat <b>een stap terug</b>. Het menu sluit je met het kruisje.'],['🎨','Een rustiger hoofdscherm en <b>duidelijkere koppen</b> bij Instellingen, met Opslaan altijd in beeld.']]},
  {v:'6.8',items:[['🔔','De melding <b>Te controleren</b> telt nu alleen dagen tot en met vandaag. Dagen die nog moeten komen, tellen niet meer mee.']]},
  {v:'6.7',items:[['🧭','Het <b>menu</b> is overzichtelijker ingedeeld: Mijn uren, Planning, Instellingen en gegevens, en Hulp.'],['🕒','Bij het opstarten <b>draaien de wijzers</b> van het klokje in het logo.']]},
  {v:'6.6',items:[['📨','De mail met je uren heeft een nieuwe tekst: <b>Beste lezer, hierbij ontvang je de gewerkte uren van de maand</b>.']]},
@@ -2316,6 +2319,8 @@ function scenePasen(c,W,H){
 applyTheme();
 render();
 const autoRef=()=>{if(window.STANDALONE&&S.feed&&(!S.feedAt||Date.now()-S.feedAt>3*3600e3))refreshPlan(true)};
+// na het einde van je dienst de meldingen bijwerken, ook als de app open blijft staan
+let dueSig='';setInterval(()=>{if(document.visibilityState!=='visible'||$('#layer').firstElementChild)return;const g=monthTotals().due+'/'+badgeCount();if(dueSig&&g!==dueSig)render();dueSig=g},60000);
 // weer voor het volgende opstartscherm, op de achtergrond (hooguit eens per uur)
 const autoWeer=()=>{if(!window.STANDALONE||!window.PROXY||S.noFun)return;let w=null;try{w=JSON.parse(localStorage.getItem('jt-weer')||'null')}catch(e){}if(w&&Date.now()-w.at<3600e3)return;
   fetch(window.PROXY+'weer',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j.c==='number')try{localStorage.setItem('jt-weer',JSON.stringify({c:j.c,d:j.d,t:j.t,at:Date.now()}))}catch(e){}}).catch(()=>{})};
@@ -2366,7 +2371,7 @@ let swipeAt=0;
 })();
 try{history.scrollRestoration='manual'}catch(e){}scrollTo(0,0);
 if(window.STANDALONE&&!S.onboarded&&!(S.name&&S.feed))openWelcome();else{autoRef();setTimeout(autoWeer,4000);if(newsDue())openNews();else if(celebDue())celebAuto();else if(prevDue())prevPop();else if(mijlDue())mijlPop();else if(jaarDue())jaarPop();else eomPop()}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){autoRef();autoWeer()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){autoRef();autoWeer();if(!$('#layer').firstElementChild)render()}});
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
