@@ -76,6 +76,18 @@ textarea{resize:vertical;min-height:70px}
 .actions{display:flex;gap:8px}.actions .btn{flex:1}
 .toggle{flex-direction:row;align-items:center;justify-content:space-between;text-transform:none;letter-spacing:0;font-size:15px;color:var(--fg)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(68px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:30;max-width:90%;text-align:center}
+.toast.terr,.toast.tinfo{display:flex;align-items:flex-start;gap:10px;text-align:left;padding:12px 16px 14px 12px;width:max-content;max-width:min(92%,420px);overflow:hidden;cursor:pointer;line-height:1.35;font-weight:600;animation:tIn .3s cubic-bezier(.2,1.3,.4,1) both}
+.toast[hidden]{display:none!important}
+.toast.terr{background:#FFF;color:#1A1A1A;border:2px solid #D7001A;box-shadow:0 8px 28px rgba(215,0,26,.28);animation:tIn .3s cubic-bezier(.2,1.3,.4,1) both,tPuls 1.1s ease-in-out .3s 4}
+.toast.tinfo{background:#FFF;color:#1A1A1A;border:2px solid #F07800;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.toast .tic{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#FFF;font:800 14px/1 system-ui;margin-top:-1px}
+.toast.terr .tic{background:#D7001A}.toast.tinfo .tic{background:#F07800;font-style:italic;font-family:Georgia,serif}
+.toast .tbar{position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:left;animation-name:tBar;animation-timing-function:linear;animation-fill-mode:both}
+.toast.terr .tbar{background:#D7001A}.toast.tinfo .tbar{background:#F07800}
+@keyframes tIn{from{opacity:0;transform:translate(-50%,14px) scale(.96)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes tPuls{0%,100%{box-shadow:0 8px 28px rgba(215,0,26,.28),0 0 0 0 rgba(215,0,26,.55)}50%{box-shadow:0 8px 28px rgba(215,0,26,.28),0 0 0 7px rgba(215,0,26,0)}}
+@keyframes tBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.toast.terr,.toast.tinfo{animation:none}}
 .hint{color:var(--muted);font-size:13px;margin:0}
 @media (prefers-reduced-motion:no-preference){.sheet{animation:up .18s ease-out}@keyframes up{from{transform:translateY(24px);opacity:.6}}}
 .row.pend .mid,.row.pend .tot{color:var(--muted)}
@@ -363,7 +375,7 @@ label small,label .hint,label i,label em{font-weight:400}
 @keyframes rotw{0%,20%{transform:rotate(-90deg)}45%,100%{transform:rotate(0)}}
 @media (prefers-reduced-motion:reduce){.rotic{animation:none}}
 .gapn a.btn,.eompop a.btn{text-decoration:none;display:flex;justify-content:center;align-items:center}
-.syncp{position:fixed;left:50%;bottom:calc(68px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:9px;padding:10px 18px 10px 12px;border-radius:999px;background:var(--fg);color:var(--bg);box-shadow:0 10px 28px rgba(0,0,0,.25);font:600 15px var(--font);white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,24px) scale(.85)}
+.syncp{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:9px;padding:10px 18px 10px 12px;border-radius:999px;background:var(--fg);color:var(--bg);box-shadow:0 10px 28px rgba(0,0,0,.25);font:600 15px var(--font);white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,24px) scale(.85)}
 .syncp.on{animation:spPop .45s cubic-bezier(.2,.9,.3,1.35) forwards}.syncp.off{animation:spFade .7s ease forwards}
 .syncp .spi{width:28px;height:28px;border-radius:8px;background:#fff}
 .syncp .spcal{flex:none;color:var(--ok)}.syncp .spv{stroke-dasharray:12;stroke-dashoffset:12;animation:spTick .5s .35s ease forwards}@keyframes spTick{to{stroke-dashoffset:0}}
@@ -463,6 +475,19 @@ a.alhgo{text-decoration:none;display:flex;justify-content:center;align-items:cen
 @keyframes dlDraw{to{stroke-dashoffset:0}}@keyframes dlPop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}@keyframes dlFade{to{opacity:1}}
 @keyframes dlTruck{from{transform:translateX(-260px);opacity:0}60%{opacity:1}to{transform:none;opacity:1}}@keyframes dlRoll{from{transform:rotate(-540deg)}to{transform:none}}
 @keyframes dlSpin{to{transform:rotate(360deg)}}
+.hudv{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(0,0,0,.18);pointer-events:none;animation:hudBg .25s ease both}
+.hudv.off{animation:hudOut .45s ease forwards}
+.hud{box-sizing:border-box;min-width:168px;max-width:min(270px,82vw);padding:22px 14px 18px;border-radius:24px;display:grid;justify-items:center;gap:12px;text-align:center;font:600 15px/1.25 var(--font);color:var(--fg);background:color-mix(in srgb,var(--surface) 72%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border:1px solid color-mix(in srgb,var(--fg) 10%,transparent);box-shadow:0 18px 48px rgba(0,0,0,.25);animation:hudIn .35s cubic-bezier(.2,.9,.3,1.25) both}
+.hudv.herr{pointer-events:auto;cursor:pointer;background:rgba(0,0,0,.28)}
+.herr .hud{position:relative;overflow:hidden;max-width:min(300px,86vw);padding-bottom:20px;animation:hudIn .35s cubic-bezier(.2,.9,.3,1.25) both,hudShake .4s .75s ease-in-out}
+.herr .hudc,.herr .hudt{stroke:#D7001A}.herr .hudt.h2{animation-delay:.75s}
+.hudx{font-weight:500;font-size:12px;opacity:.6;margin-top:-4px}
+.hudb{position:absolute;left:0;bottom:0;height:4px;width:100%;background:#D7001A;transform-origin:left;animation:tBar linear both}
+@keyframes hudShake{0%,100%{transform:none}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.hudk{width:64px;height:64px}.hud span{overflow-wrap:anywhere}.hudc{stroke:var(--ok);stroke-dasharray:1;stroke-dashoffset:1;animation:dlDraw .45s .15s ease-out forwards}.hudt{stroke:var(--ok);stroke-dasharray:1;stroke-dashoffset:1;animation:dlDraw .35s .55s ease-out forwards}
+@keyframes hudBg{from{background:rgba(0,0,0,0)}}@keyframes hudIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}@keyframes hudOut{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){.hudv,.hud,.hudc,.hudt{animation:none!important;stroke-dashoffset:0}}
+.tstep[hidden]{display:none}
 /* jaar in cijfers en mijlpaal */
 .jyear{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:16px;overflow-y:auto;background:linear-gradient(160deg,#D7001A 0%,#F07800 100%);animation:spin .4s ease-out both}
 .jyear .jc{background:var(--surface);color:var(--fg);border-radius:24px;padding:20px 16px;max-width:440px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3);display:grid;gap:12px;margin:auto}
@@ -698,6 +723,15 @@ a.alhgo{text-decoration:none;display:flex;justify-content:center;align-items:cen
 .stog b{display:block;font-weight:600}
 .stog small{display:block;color:var(--muted);font-size:12.5px}
 .stog input{width:24px;height:24px;flex:none}
+input.yn,.stog input.yn{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:66px!important;height:32px!important;min-height:0;margin:0;padding:0;flex:none;border:0;border-radius:16px;background:#8E8E93;position:relative;cursor:pointer;transition:background .2s ease}
+input.yn::before{content:'Nee';position:absolute;right:9px;top:50%;transform:translateY(-50%);font:700 12.5px/1 var(--font);color:#fff}
+input.yn:checked::before{content:'Ja';right:auto;left:12px}
+html[lang=en] input.yn::before{content:'No'}html[lang=en] input.yn:checked::before{content:'Yes';left:9px}
+input.yn::after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:transform .2s cubic-bezier(.3,1.3,.5,1)}
+input.yn:checked{background:var(--ok)}
+input.yn:checked::after{transform:translateX(34px)}
+input.yn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){input.yn,input.yn::after{transition:none}}
 /* weekkop in huisstijl-oranje; rode rand alleen bij de huidige week */
 .week{background:color-mix(in srgb,var(--action) 13%,var(--surface))!important;border-left:4px solid transparent!important}
 .week.leeg{background:color-mix(in srgb,var(--line) 45%,transparent)!important}
@@ -1246,7 +1280,7 @@ function dueIn(y,m){const os=new Set(openDays(y,m)),o=[];for(let d=1;d<=daysIn(y
 const hasData=(y,m)=>{const pre=`${y}-${pad(m+1)}-`;return Object.keys(S.plans).some(k=>k.startsWith(pre))||Object.keys(S.entries).some(k=>k.startsWith(pre))};
 // eerstvolgende dag die nog bevestigd moet worden (oudste eerst)
 function firstDue(){const ks=Object.keys(S.entries).sort();let y=now.getFullYear(),m=now.getMonth();if(ks.length){const f=ks[0].split('-').map(Number);if(f[0]<y||(f[0]===y&&f[1]-1<m)){y=f[0];m=f[1]-1}}const ey=now.getFullYear(),em=now.getMonth();let g=0;while((y<ey||(y===ey&&m<=em))&&g++<60){const d=dueIn(y,m);if(d.length)return d[0];m++;if(m>11){m=0;y++}}return null}
-function goDue(){const cur=dueIn(Y,M),k=cur.length?cur[0]:firstDue();if(!k){toast('Alles is bevestigd');return}const [y,m]=k.split('-').map(Number);if(Y!==y||M!==m-1){Y=y;M=m-1;render()}
+function goDue(){const cur=dueIn(Y,M),k=cur.length?cur[0]:firstDue();if(!k){okPill('Alles is bevestigd');return}const [y,m]=k.split('-').map(Number);if(Y!==y||M!==m-1){Y=y;M=m-1;render()}
   const el=document.querySelector(`[data-day="${k}"]`);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('flash')}setTimeout(()=>{if(el)el.classList.remove('flash');openDay(k)},450)}
 function dueOther(){const td=tdKey(),cur=`${Y}-${pad(M+1)}`,ms=new Set();for(const k in S.plans)if(pastDue(k)&&!S.entries[k]&&k.slice(0,7)!==cur&&(!S.planFrom||k>=S.planFrom))ms.add(k.slice(0,7));const a=[...ms];return a.length===1?MAANDEN[+a[0].slice(5,7)-1]:'andere maanden'}
 function dueAll(){const ks=Object.keys(S.entries).sort();let y=now.getFullYear(),m=now.getMonth();if(ks.length){const f=ks[0].split('-').map(Number);if(f[0]<y||(f[0]===y&&f[1]-1<m)){y=f[0];m=f[1]-1}}const ey=now.getFullYear(),em=now.getMonth();let n=0,g=0;while((y<ey||(y===ey&&m<=em))&&g++<60){n+=dueIn(y,m).length;m++;if(m>11){m=0;y++}}return n}
@@ -1284,7 +1318,14 @@ function monthBtn(){const da=dueAll();return `<button type="button" class="mt mt
 // afwijking van de planning (alleen bij bevestigde gewerkte dagen)
 function devOf(k){const e=S.entries[k],p=S.plans[k];if(!e||!p||!e.s||!e.e||e.off||e.vrij||e.ziek||e.fd)return null;const d=r2(calc(e).tot-calc(p).tot);if(Math.abs(d)<0.01)return null;return{d,ps:p.s,pe:p.e}}
 function monthTotals(){let h=0,t=0,n=0,pl=0,pend=0,due=0,dueAuto=0,attn=0;const td=tdKey();for(let d=1;d<=daysIn(Y,M);d++){const k=key(Y,M,d),e=S.entries[k],p=S.plans[k];if(p)pl+=calc(p).tot;if(!e&&p){pend++;if(pastDue(k)){due++;if(!p.auto||p.q)attn++;if(p.auto&&!p.q)dueAuto++}}if(!e)continue;const c=calc(e);h+=c.tot;t+=c.t;if(c.tot>0)n++}return{h:r2(h),t:r2(t),n,pl:r2(pl),pend,due,dueAuto,attn,open:openDays().length}}
-function toast(m){const t=$('#toast');t.textContent=typeof tr==='function'?tr(m):m;t.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>t.hidden=true,3200)}
+function toast(m,kind){const t=$('#toast');const txt=typeof tr==='function'?tr(m):String(m);
+  const info=kind==='info'||(kind!=='err'&&/^(Tip|Klaar|Even geen verbinding|Je hebt nu geen internet|Je kunt alles later|Je mail-app opent|Je krijgt deze herinnering|Gestart|Gestopt|Delen kan hier niet)/.test(String(m)));
+  if(!info){syncPill('err',String(m));return}
+  if(kind==='info')buzz('info');
+  const ms=Math.max(info?4000:5500,(info?1800:2500)+txt.length*65);
+  t.className='toast '+(info?'tinfo':'terr');t.setAttribute('role',info?'status':'alert');
+  t.innerHTML=`<span class="tic" aria-hidden="true">${info?'i':'!'}</span><span class="ttx">${esc(txt)}</span><i class="tbar" style="animation-duration:${ms}ms"></i>`;
+  t.hidden=false;t.onclick=()=>{clearTimeout(toast.k);t.hidden=true};clearTimeout(toast.k);toast.k=setTimeout(()=>t.hidden=true,ms)}
 function roundT(date){let m=date.getHours()*60+date.getMinutes();if(S.round)m=Math.round(m/15)*15;m%=1440;return`${pad(Math.floor(m/60))}:${pad(m%60)}`}
 function setEntry(k,patch){const e=Object.assign({},S.entries[k],patch);delete e.off;delete e.vrij;delete e.ziek;delete e.fd;delete e.h;delete e.hn;if(!e.s&&!e.e&&!+e.p&&!+e.t&&!e.n)delete S.entries[k];else S.entries[k]=e;save()}
 
@@ -1435,7 +1476,7 @@ function openDay(k){
   <div class="grid"><label>Starttijd<input type="time" id="fs" value="${e.s}"></label><label>Eindtijd<input type="time" id="fe" value="${e.e}"></label></div>
   <div class="tfld"><span class="tlab">Pauze</span><div class="tstep" id="pst"><button type="button" class="ts-b" id="pmin" aria-label="Kwartier minder pauze">−</button><div class="ts-v" aria-live="polite"><b id="psv">0</b><span id="pss">minuten</span></div><button type="button" class="ts-b" id="pplus" aria-label="Kwartier meer pauze">+</button></div><label class="toggle tman"><span>Afwijkende pauze zelf invullen</span><input type="checkbox" id="fpm" style="width:24px;height:24px"></label><label class="tmanf" id="fpw" hidden>Pauze in minuten, bijvoorbeeld 20<input type="number" id="fp" inputmode="numeric" min="0" step="5" value="${e.p||0}"></label></div>
   <div class="tfld"><span class="tlab">Reistijd</span><div class="tstep" id="tst"><button type="button" class="ts-b" id="tmin" aria-label="Kwartier minder">−</button><div class="ts-v" aria-live="polite"><b id="tsv">0</b><span id="tss">uur</span></div><button type="button" class="ts-b" id="tplus" aria-label="Kwartier meer">+</button></div><p class="hint tth" id="fth"></p><label class="toggle tman"><span>Afwijkende tijd zelf invullen</span><input type="checkbox" id="ftm" style="width:24px;height:24px"></label><label class="tmanf" id="ftw" hidden>Reistijd in uren, bijvoorbeeld 1,4<input type="text" id="ft" inputmode="decimal" placeholder="0" value="${+e.t?String(e.t).replace('.',','):''}"></label></div>
-  <label class="toggle"><span>1 uur reistijd aftrekken</span><input type="checkbox" id="fd" ${(e.d!==undefined?e.d:S.deduct)?'checked':''} style="width:24px;height:24px"></label>
+  <label class="toggle"><span>1 uur reistijd aftrekken</span><input type="checkbox" class="yn" id="fd" ${(e.d!==undefined?e.d:S.deduct)?'checked':''}></label>
   <div class="sum2"><div><span>Werkuren</span><span id="fw"></span></div><div><span>Reistijd (gerekend)</span><span id="fr"></span></div><div class="grand"><span>Totaal</span><span id="fsum"></span></div></div>
   </div>
   <div class="dm-p" data-p="vrij"><div class="dmexp vrijx"><b>🌴 Vrij, vakantie of verlof</b><p>${CT()?`Telt als ${hh(CT()/CD())} voor je contract (${nlc(CT())} u verdeeld over ${CD()} werkdagen), dus <b>geen min-uren</b>.`:'Telt niet als min-uren bij je overuren.'}</p>${(()=>{const ev=vrij?S.entries[k]:{},src=ev.src==='tvt'?'tvt':'verlof',part=+ev.h>0,y0=+k.slice(0,4),V=verlofTot(),vd=V?verlofOver(y0):null,T=tvtYear(y0);
@@ -1457,13 +1498,13 @@ function openDay(k){
   {const cur=()=>Math.max(0,parseInt($('#fp').value,10)||0),put=m=>{$('#fp').value=Math.max(0,m);upd()};
     $('#pplus').onclick=()=>put(Math.floor(cur()/15)*15+15);
     $('#pmin').onclick=()=>put(Math.ceil(cur()/15)*15-15);
-    const p0=cur(),odd=p0%15!==0;$('#fpm').checked=odd;$('#fpw').hidden=!odd;
-    $('#fpm').onchange=()=>{$('#fpw').hidden=!$('#fpm').checked;if($('#fpm').checked)$('#fp').focus()}}
+    const p0=cur(),odd=p0%15!==0,man=on=>{$('#fpm').checked=on;$('#fpw').hidden=!on;$('#pst').hidden=on};man(odd);
+    $('#fpm').onchange=()=>{man($('#fpm').checked);if($('#fpm').checked)$('#fp').focus();upd()}}
   {const cur=()=>Math.max(0,parseFloat(String($('#ft').value).replace(',','.'))||0),put=t=>{$('#ft').value=t?String(Math.round(t*100)/100).replace('.',','):'';upd()};
     $('#tplus').onclick=()=>{const t=cur();put(t<1?1:Math.floor(t*4+1e-9)/4+0.25)};
     $('#tmin').onclick=()=>{const t=cur();put(t<=1?0:Math.ceil(t*4-1e-9)/4-0.25)};
-    const t0=cur(),odd=t0>0&&(t0<1||Math.abs(t0*4-Math.round(t0*4))>1e-6);$('#ftm').checked=odd;$('#ftw').hidden=!odd;
-    $('#ftm').onchange=()=>{$('#ftw').hidden=!$('#ftm').checked;if($('#ftm').checked)$('#ft').focus()}}
+    const t0=cur(),odd=t0>0&&(t0<1||Math.abs(t0*4-Math.round(t0*4))>1e-6),man=on=>{$('#ftm').checked=on;$('#ftw').hidden=!on;$('#tst').hidden=on;(on?$('#ftw'):$('#tst')).after($('#fth'))};man(odd);
+    $('#ftm').onchange=()=>{man($('#ftm').checked);if($('#ftm').checked)$('#ft').focus();upd()}}
   const close=()=>{$('#layer').innerHTML='';render()};
   const commit=()=>{const v=read();delete S.entries[k];if(!v.s&&!v.e&&!v.t){save();return}setEntry(k,v)};
   const mkVrij=(kk,n,x)=>{S.entries[kk]=Object.assign({vrij:true,s:'',e:'',p:0,t:0,n:n||''},x||{})};
@@ -1487,13 +1528,13 @@ function openDay(k){
   if(pre){const pn=document.querySelector('#layer .note.pc');if(pn){const qb=document.createElement('button');qb.type='button';qb.className='btn pcok';qb.textContent='Direct bevestigen';qb.onclick=()=>$('#fok').click();pn.appendChild(qb)}}
   $('#fok').onclick=()=>{const n=$('#fn').value.trim();
     if(mode==='werk'){commit();close();return}
-    if(mode==='off'){S.entries[k]={off:true,s:'',e:'',p:0,t:0,n};save();close();toast('Opgeslagen als niet gewerkt');return}
+    if(mode==='off'){S.entries[k]={off:true,s:'',e:'',p:0,t:0,n};save();close();okPill('Opgeslagen als niet gewerkt');return}
     if(mode==='ziek'){S.entries[k]={ziek:true,s:'',e:'',p:0,t:0,n};save();close();return}
-    if(mode==='fd'){S.entries[k]={fd:true,h:fh,hn:hl.n,s:'',e:'',p:0,t:0,n};save();close();toast(`${hl.n} opgeslagen als feestdag (${hh(fh)})`);return}
+    if(mode==='fd'){S.entries[k]={fd:true,h:fh,hn:hl.n,s:'',e:'',p:0,t:0,n};save();close();okPill(`${hl.n} opgeslagen als feestdag (${hh(fh)})`);return}
     const vsrc=tvtOn()&&$('#vsr [aria-pressed=true]')&&$('#vsr [aria-pressed=true]').dataset.src==='tvt'?{src:'tvt'}:{},vdeel=$('#vam [aria-pressed=true]').dataset.am==='deel',vhh=vdeel?Math.max(0,parseFloat(String($('#vh').value).replace(',','.'))||0):0;
     if(vdeel&&!(vhh>0&&vhh<24)){toast('Vul in hoeveel uur je vrij was');$('#vh').focus();return}
     mkVrij(k,n,Object.assign({},vsrc,vdeel?{h:r2(vhh)}:{}));let cnt=1,skip=0;const vdays=[k];if($('#fv7').getAttribute('aria-pressed')==='true'){const dw=(dt.getDay()+6)%7;for(let i=0;i<5;i++){const x=new Date(y,m-1,d-dw+i),kk=key(x.getFullYear(),x.getMonth(),x.getDate()),ex=S.entries[kk];if(kk===k)continue;if(worked(ex)){skip++;continue}mkVrij(kk,ex&&ex.n||'',vsrc);vdays.push(kk);cnt++}}
-    save();close();toast(cnt>1?`${cnt} dagen als vrij opgeslagen${skip?` · ${skip} met gewerkte uren overgeslagen`:''}`:'Vrije dag opgeslagen');
+    save();close();okPill(cnt>1?`${cnt} dagen als vrij opgeslagen${skip?` · ${skip} met gewerkte uren overgeslagen`:''}`:'Vrije dag opgeslagen');
     {const fut=vdays.filter(x=>x>tdKey()).sort();if(fut.length&&!S.noNmbrs)setTimeout(()=>nmbrsPop(fut,vsrc.src==='tvt'),350)}};
   setMode(mode);
   $('#fcan').onclick=close;
@@ -1591,25 +1632,42 @@ function importIcs(txt,quiet){
   Object.assign(S.plans,pl);save();if(!quiet)$('#layer').innerHTML='';render();if(!quiet)syncPill('ok');return ks.length;
 }
 // zichtbaar seintje dat de app je planning bijwerkt (bezig → geüpdatet)
-function okPill(txt){let el=$('#okp');if(!el){el=document.createElement('div');el.id='okp';el.className='syncp glass';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.appendChild(el)}
-  clearTimeout(okPill.k);el.innerHTML=`<b class="spok" aria-hidden="true">✓</b><span>${esc(txt)}</span>`;el.className='syncp glass';void el.offsetWidth;el.classList.add('on');okPill.k=setTimeout(()=>el.classList.replace('on','off'),2200)}
-function syncPill(st){let el=$('#syncp');if(!el){el=document.createElement('div');el.id='syncp';el.className='syncp glass';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.appendChild(el)}
-  clearTimeout(syncPill.k);if(!st){el.className='syncp glass';return}
-  el.innerHTML=`<svg class="spcal" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path class="spv" d="M8.5 15.5l2.4 2.4 4.6-4.8"/></svg><span>Planning is geüpdatet</span>`;
-  el.className='syncp glass';void el.offsetWidth;el.classList.add('on');syncPill.k=setTimeout(()=>{el.classList.replace('on','off')},2600)}
+function okPill(txt){syncPill('ok',txt)}
+// kort trillen bij een rood kruis of een melding die aandacht vraagt. Android: Vibration API. iPhone (iOS 18+): haptische tik via een verborgen schakelaar.
+function buzz(kind){if(S.noVib)return;const err=kind==='err';
+  try{if(navigator.vibrate&&navigator.vibrate(err?[70,60,70]:[45]))return}catch(e){}
+  try{let l=document.getElementById('hapt');if(!l){l=document.createElement('label');l.id='hapt';l.setAttribute('aria-hidden','true');l.style.cssText='position:fixed;left:-200px;top:0;opacity:0;pointer-events:none';l.innerHTML='<input type="checkbox" switch tabindex="-1">';document.body.appendChild(l)}
+    l.click();if(err)setTimeout(()=>l.click(),130)}catch(e){}}
+function syncPill(st,txt){let el=$('#hudp');if(!st){if(el)el.remove();return}
+  if(el)el.remove();const er=st==='err';const t=tr(txt||'Planning is geüpdatet');
+  const ms=er?Math.max(4500,2500+t.length*65):1700+Math.max(0,String(txt||'').length-25)*30;
+  el=document.createElement('div');el.id='hudp';el.className='hudv'+(er?' herr':'');el.setAttribute('role',er?'alert':'status');el.setAttribute('aria-live',er?'assertive':'polite');
+  const ic=er?'<path class="hudt" d="M18 18l16 16" fill="none" stroke-width="4" stroke-linecap="round" pathLength="1"/><path class="hudt h2" d="M34 18L18 34" fill="none" stroke-width="4" stroke-linecap="round" pathLength="1"/>'
+    :'<path class="hudt" d="M15 27.5l7.5 7.5 15-16" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>';
+  el.innerHTML=`<div class="hud"><svg class="hudk" viewBox="0 0 52 52" aria-hidden="true"><circle class="hudc" cx="26" cy="26" r="23" fill="none" stroke-width="3.5" pathLength="1"/>${ic}</svg><span>${esc(t)}</span>${er?`<small class="hudx">${esc(tr('Tik om te sluiten'))}</small><i class="hudb" style="animation-duration:${ms}ms"></i>`:''}</div>`;
+  const close=()=>{clearTimeout(syncPill.k);el.classList.add('off');setTimeout(()=>el.remove(),450)};
+  if(er){el.onclick=close;buzz('err')}document.body.appendChild(el);clearTimeout(syncPill.k);syncPill.k=setTimeout(close,ms)}
 async function refreshPlan(auto){
   if(!window.STANDALONE||!S.feed||refreshPlan.busy)return false;
   refreshPlan.busy=true;const rb=$('#rfr');if(rb)rb.classList.add('spin');
   try{
     const link=S.feed.trim().replace(/^webcal:/i,'https:');
     const viaProxy=window.PROXY&&!/\.workers\.dev/i.test(link);
-    const r=await fetch(viaProxy?window.PROXY+'?url='+encodeURIComponent(link):link,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);
+    const ac=window.AbortController?new AbortController():null;const tmo=setTimeout(()=>ac&&ac.abort(),20000);
+    let r;try{r=await fetch(viaProxy?window.PROXY+'?url='+encodeURIComponent(link):link,{cache:'no-store',signal:ac?ac.signal:undefined})}catch(e){const x=new Error('netwerk');x.tmp=1;throw x}finally{clearTimeout(tmo)}
+    if(!r.ok){const x=new Error('HTTP '+r.status);x.tmp=r.status>=500||r.status===429||r.status===408;throw x}
     const txt=await r.text();if(!txt.includes('BEGIN:VCALENDAR'))throw new Error('geen agenda');
     const n=importIcs(txt,true);if(!n)throw new Error('leeg');
-    S.feedAt=Date.now();S.feedErr='';save();render();syncPill('ok');return true;
+    S.feedAt=Date.now();S.feedErr='';refreshPlan.n=0;clearTimeout(refreshPlan.rt);save();render();syncPill('ok');return true;
   }catch(e){
-    syncPill(null);const first=!S.feedErr;S.feedErr=String(e&&e.message||e);save();
-    if(!auto||first)toast('Planning ophalen lukte niet. Kijk bij Menu → Planning koppelen of je link klopt.');
+    syncPill(null);const tmp=!!(e&&e.tmp)||!navigator.onLine,werkte=!!S.feedAt;
+    if(tmp&&werkte){
+      // tijdelijk probleem en de link werkte eerder: geen alarm, rustig later opnieuw proberen
+      if(!auto)toast(navigator.onLine?'Even geen verbinding met de planning. Je link is in orde; de app probeert het zo vanzelf opnieuw.':'Je hebt nu geen internet. Zodra je weer online bent, haalt de app je planning vanzelf op.','info');
+      clearTimeout(refreshPlan.rt);if((refreshPlan.n=(refreshPlan.n||0)+1)<=3)refreshPlan.rt=setTimeout(()=>refreshPlan(true),[30,90,300][refreshPlan.n-1]*1000);
+      return false}
+    const first=!S.feedErr;S.feedErr=String(e&&e.message||e);save();
+    if(!auto||first)toast(tmp?'Planning ophalen lukte niet: er is nu geen verbinding met de server. Probeer het straks opnieuw.':'Planning ophalen lukte niet. Kijk bij Menu → Planning koppelen of je link klopt.');
     return false;
   }finally{refreshPlan.busy=false;const b=$('#rfr');if(b)b.classList.remove('spin')}
 }
@@ -1632,8 +1690,8 @@ const INTRO=[
 
 // ---- taal: Engels voor de uitleg, het instellen en de meldingen ----
 const TR_EN={"Naar instellen": "Go to setup", "Volgende": "Next", "Instellen": "Set up", "Sluiten": "Close", "Klaar": "Done", "Ik heb al een back-up": "I already have a backup", "Veeg of tik op de pijl voor meer": "Swipe or tap the arrow for more", "Veeg terug om opnieuw te lezen": "Swipe back to read again", "Veeg verder of terug": "Swipe forward or back", "Vorige uitleg": "Previous", "Volgende uitleg": "Next", "Kies een stap": "Choose a step", "JobTrans urenregistratie": "JobTrans hours registration", "Bevestigd": "Confirmed", "Nog bevestigen": "To confirm", "Feestdag": "Public holiday", "Gepland": "Scheduled", "Vandaag": "Today", "‹ veeg ›": "‹ swipe ›", "Voorlezen": "Read aloud", "Voorlezen uit": "Stop reading aloud", "Terug": "Back", "Later instellen": "Set up later", "Over jou": "About you", "Voor- en achternaam": "First and last name", "Je verjaardag (mag je leeg laten)": "Your birthday (optional)", "Dag": "Day", "Maand": "Month", "Geboortejaar (mag je leeg laten)": "Year of birth (optional)", "Naar wie stuur je je uren?": "Who do you send your hours to?", "E-mailadres (mag je ook later invullen)": "Email address (you can add it later)", "Je eigen e-mailadres (voor een kopie)": "Your own email address (for a copy)", "Je contracturen": "Your contract hours", "Uren per week": "Hours per week", "Werkdagen per week": "Workdays per week", "Een vrije dag telt als je contracturen gedeeld door je werkdagen.": "A day off counts as your contract hours divided by your workdays.", "Rekenen met tijd": "Calculating time", "Tijden afronden op kwartieren": "Round times to quarter hours", "Standaard 1 uur reistijd aftrekken": "Deduct 1 hour of travel time by default", "Hoe wil je de app zien?": "How would you like the app to look?", "Weergave van de app": "App appearance", "Licht": "Light", "Donker": "Dark", "Automatisch": "Automatic", "Automatisch volgt de instelling van je telefoon.": "Automatic follows your phone setting.", "Weergave van de dagen": "How days are shown", "Blokjes": "Blocks", "Lijst": "List", "Afgeronde weken": "Completed weeks", "Inklappen": "Collapse", "Altijd open": "Always open", "Animaties": "Animations", "Aan": "On", "Uit": "Off", "Koppel je planning": "Link your schedule", "Link naar je planning": "Link to your schedule", "Waar vind ik de link in Altus?": "Where do I find the link in Altus?", "Planning gebruiken vanaf": "Use schedule from", "Vanaf vandaag": "From today", "Deze maand": "This month", "Datum": "Date", "Alles": "All", "Eerste dag": "First day", "Alle diensten die in Altus staan, ook van lang geleden.": "All shifts in Altus, including ones from long ago.", "Je kunt dit ook later doen via Menu → Planning koppelen.": "You can also do this later via Menu → Planning koppelen.", "Alles staat klaar!": "All set!", "Je naam komt bovenaan in de Excel van je uren. Op je verjaardag krijg je een kleine verrassing.": "Your name appears at the top of your hours Excel. On your birthday you get a little surprise.", "Aan het eind van de maand verstuur je je Excel met één tik naar je planner of leidinggevende. Je krijgt zelf een kopie.": "At the end of the month you send your Excel to your planner or manager with one tap. You get a copy yourself.", "Hiermee laat de app per week en per maand je overuren zien. Laat leeg als je geen overuren wilt zien.": "The app uses this to show your overtime per week and per month. Leave empty if you don't want to see overtime.", "Hoe moet de app met je tijden en reistijd omgaan? Twijfel je, laat het dan zo staan.": "How should the app handle your times and travel time? Not sure? Leave it as it is.", "Kies hoe de app eruitziet, hoe je dagen in de agenda staan, of afgeronde weken worden ingeklapt en of je feestanimaties wilt zien. Je kunt dit later altijd aanpassen via het menu.": "Choose how the app looks, how your days are shown, whether completed weeks are collapsed and whether you want celebration animations. You can always change this later in the menu.", "Plak hier de link naar je planning uit Altus: houd het vak ingedrukt en kies Plak. Weet je niet waar je de link vindt? Tik hieronder op de uitleg.": "Paste the link to your Altus schedule here: press and hold the field and choose Paste. Not sure where to find the link? Tap the guide below.", "Je kunt deze instellingen altijd aanpassen via Menu → Instellingen. Tik na je werkdag op een dag om je uren te bevestigen.": "You can always change these settings via Menu → Instellingen. After your workday, tap a day to confirm your hours.", "Ophalen…": "Fetching…", "bijv. 40": "e.g. 40", "bijv. 1985": "e.g. 1985", "naam@jobtrans.nl": "name@jobtrans.nl", "jouw@adres.nl": "you@address.nl", "Vul je naam in": "Please enter your name", "Kies bij je verjaardag zowel een dag als een maand, of laat allebei leeg": "For your birthday choose both a day and a month, or leave both empty", "Die datum bestaat niet. Controleer je verjaardag": "That date doesn't exist. Check your birthday", "Vul een geboortejaar in tussen 1940 en 2010, of laat het leeg": "Enter a year of birth between 1940 and 2010, or leave it empty", "Controleer het e-mailadres van je planner: er ontbreekt iets": "Check your planner's email address: something is missing", "Controleer je eigen e-mailadres: er ontbreekt iets": "Check your own email address: something is missing", "Vul de contracturen in als getal, bijvoorbeeld 40": "Enter your contract hours as a number, e.g. 40", "Vul bij werkdagen een getal van 1 tot 7 in": "Enter a number from 1 to 7 for workdays", "Klaar! Tik op een dag om je uren te bevestigen of in te vullen.": "Done! Tap a day to confirm or enter your hours.", "Je kunt alles later instellen via Menu → Instellingen": "You can set everything up later via Menu → Instellingen", "Instellingen opgeslagen": "Settings saved", "Link uit Altus": "Link from Altus", "Zo vind je de link naar je planning. Het werkt hetzelfde op iPhone en Android.": "This is how to find the link to your schedule. It works the same on iPhone and Android.", "Inloggen bij Altus": "Log in to Altus", "De link kopiëren": "Copy the link", "Plakken in JobTijd": "Paste into JobTijd", "Goed om te weten": "Good to know", "Open Altus ↗": "Open Altus ↗", "Meldingen": "Notifications", "Te controleren": "To check", "Naar de eerste dag": "Go to the first day", "Zonder planning": "No schedule", "Vrij": "Day off", "Niet gewerkt": "Not worked", "⏰ Einde van de maand": "⏰ End of the month", "Maak Excel": "Make Excel", "🔄 Planning gewijzigd": "🔄 Schedule changed", "vervallen": "cancelled", "nieuw": "new", "Gezien": "Seen", "🗓️ Nog geen planning": "🗓️ No schedule yet", "📂 Back-up": "📂 Backup", "Back-up maken": "Make a backup", "Later": "Later", "Planning gewijzigd": "Schedule changed", "Einde van de maand": "End of the month", "Nog geen planning": "No schedule yet", "Back-up": "Backup", "maak je Excel": "make your Excel", "tijd voor een nieuwe back-up": "time for a new backup", "Alles is ingevuld. Maak de Excel en verstuur hem.": "Everything is filled in. Make the Excel and send it.", "Bevestig eerst de dagen met een oranje uitroepteken. Daarna maak je de Excel.": "First confirm the days with an orange exclamation mark. Then make the Excel.", "Er is 1 dienst veranderd.": "1 shift has changed.", "Begrepen": "Got it", "Het is bijna het einde van de maand": "It's almost the end of the month", "Alles is bevestigd. Maak je Excel en verstuur hem naar je leidinggevende.": "Everything is confirmed. Make your Excel and send it to your manager.", "Nu versturen": "Send now", "Later herinneren": "Remind me later", "Mijlpaal bereikt!": "Milestone reached!", "Dank je": "Thanks", "Open Nmbrs ↗": "Open Nmbrs ↗", "Dit niet meer vragen": "Don't ask again", "Planning is geüpdatet": "Schedule updated", "Oké, gezien": "OK, seen", "Draai je telefoon rechtop": "Turn your phone upright", "JobTijd werkt het fijnst als je je telefoon rechtop houdt.": "JobTijd works best with your phone upright.", "Toch liggend gebruiken": "Use landscape anyway", "Nog geen planning voor deze dagen": "No schedule yet for these days", "Nog geen planning voor deze dag": "No schedule yet for this day"};
-Object.assign(TR_EN,{'Per dag een regel met je tijden en totaal. Handig om alles precies te zien.':'One line per day with your times and total. Handy for seeing everything exactly.','Een hele week in één oogopslag. Tik op een blokje om die dag te openen.':'A whole week at a glance. Tap a block to open that day.','Totaal':'Total','Elke week staat':'Every week is','helemaal open':'fully open','met al zijn dagen, ook als hij al klaar is. Je ziet alles meteen, maar scrolt wat meer.':'with all its days, even when it\'s done. You see everything at once, but scroll a bit more.','Weken die voorbij en helemaal bevestigd zijn, worden één regel. Tik erop om ze te openen. Zo scrol je minder.':'Weeks that are over and fully confirmed become one line. Tap to open them. Less scrolling.','Geen feestanimaties. Het opstartscherm blijft wit.':'No celebration animations. The start screen stays plain.','Een verrassing op je verjaardag, en feestelijke animaties met kerst, oud en nieuw en Pasen.':'A surprise on your birthday, and festive animations at Christmas, New Year and Easter.','Aan de slag':'Let\'s go',januari:'January',februari:'February',maart:'March',april:'April',mei:'May',juni:'June',juli:'July',augustus:'August',september:'September',oktober:'October',november:'November',december:'December'});
-const TR_RX=[["^Instellen · stap (\\d+) van (\\d+)$", "Setup · step $1 of $2"], ["^Stap (\\d+) van (\\d+)$", "Step $1 of $2"], ["^Stap (\\d+)(, nu)?$", "Step $1"], ["^(\\d+) dagen? gepland, nog niet bevestigd$", "$1 scheduled, not confirmed yet"], ["^ · (\\d+) met vraag of aanpassing$", " · $1 with a question or change"], ["^Bevestig (\\d+)$", "Confirm $1"], ["^(\\d+) werkdagen? niet ingevuld\\. Vakantie of verlof\\? Kies Vrij, dan krijg je geen min-uren\\.$", "$1 workday(s) not filled in. Holiday or leave? Choose Day off, so you won't get minus hours."], ["^Er zijn (\\d+) diensten veranderd\\.$", "$1 shifts have changed."], ["^en nog (\\d+) meer$", "and $1 more"], ["^Voor (.+) staat nog niets in je planning\\. Neem dit op tijd zelf op met de planning\\.$", "Nothing is scheduled yet for $1. Please raise this with planning in good time."], ["^(\\d+) dienste?n? veranderd$", "$1 shift(s) changed"], ["^(\\d+) dagen? bevestigen$", "$1 to confirm"], ["^(\\d+) dagen? nog niet bevestigd$", "$1 not confirmed yet"], ["^(\\d+) werkdagen? vooruit$", "$1 workday(s) ahead"], ["^Je hebt nog (\\d+) dagen? om te bevestigen\\.", "You still have $1 day(s) to confirm."], ["^Je uren van (\\w+) zijn nog niet verstuurd$", "Your hours for $1 haven't been sent yet"], ["^De maand is voorbij\\. Bevestig de laatste dagen en verstuur je Excel naar de planning, dan is het geregeld\\.$", "The month is over. Confirm the last days and send your Excel to planning, and you're done."], ["^Vraag je (verlof|tijd voor tijd) ook aan in Nmbrs$", "Also request your leave in Nmbrs"], ["^Diensten vóór (.+) worden niet ingeladen\\. Zo hoef je oude dagen niet te bevestigen\\.$", "Shifts before $1 are not loaded, so you don't have to confirm old days."]].map(([a,b])=>[new RegExp(a),b]);
+Object.assign(TR_EN,{'Trillen bij meldingen':'Vibrate on alerts','Je telefoon trilt kort bij een rood kruis of een melding die aandacht vraagt':'Your phone vibrates briefly on a red cross or an alert that needs attention','Even geen verbinding met de planning. Je link is in orde; de app probeert het zo vanzelf opnieuw.':'No connection to the planning right now. Your link is fine; the app will try again by itself shortly.','Je hebt nu geen internet. Zodra je weer online bent, haalt de app je planning vanzelf op.':'You have no internet right now. As soon as you are back online, the app fetches your planning by itself.','Planning ophalen lukte niet: er is nu geen verbinding met de server. Probeer het straks opnieuw.':'Fetching the planning failed: no connection to the server right now. Please try again later.','Tik om te sluiten':'Tap to close','Back-up bewaard':'Backup saved','Back-up gedeeld':'Backup shared','Back-up gedownload':'Backup downloaded','Back-up staat in je map Downloads':'Backup is in your Downloads folder','Verstuurd! Bedankt voor je bericht.':'Sent! Thanks for your message.','Correctie opgeslagen':'Correction saved','Correctie ongedaan gemaakt':'Correction undone','Opgeslagen als niet gewerkt':'Saved as not worked','Alles is bevestigd':'Everything is confirmed','Vrije dag opgeslagen':'Day off saved','Oké, over een week herinner ik je er weer aan':'OK, I\'ll remind you again in a week','Per dag een regel met je tijden en totaal. Handig om alles precies te zien.':'One line per day with your times and total. Handy for seeing everything exactly.','Een hele week in één oogopslag. Tik op een blokje om die dag te openen.':'A whole week at a glance. Tap a block to open that day.','Totaal':'Total','Elke week staat':'Every week is','helemaal open':'fully open','met al zijn dagen, ook als hij al klaar is. Je ziet alles meteen, maar scrolt wat meer.':'with all its days, even when it\'s done. You see everything at once, but scroll a bit more.','Weken die voorbij en helemaal bevestigd zijn, worden één regel. Tik erop om ze te openen. Zo scrol je minder.':'Weeks that are over and fully confirmed become one line. Tap to open them. Less scrolling.','Geen feestanimaties. Het opstartscherm blijft wit.':'No celebration animations. The start screen stays plain.','Een verrassing op je verjaardag, en feestelijke animaties met kerst, oud en nieuw en Pasen.':'A surprise on your birthday, and festive animations at Christmas, New Year and Easter.','Aan de slag':'Let\'s go',januari:'January',februari:'February',maart:'March',april:'April',mei:'May',juni:'June',juli:'July',augustus:'August',september:'September',oktober:'October',november:'November',december:'December'});
+const TR_RX=[["^Verstuurd naar (\\S+?)(\\. Je krijgt een kopie\\.)?$","Sent to $1. You'll get a copy."],["^Back-up verstuurd naar (\\S+)$","Backup sent to $1"],["^Back-up teruggezet\\. Welkom terug(.*)$","Backup restored. Welcome back$1"],["^(\\d+) dagen? bevestigd$","$1 day(s) confirmed"],["^(\\d+) dagen als vrij opgeslagen(.*)$","$1 days saved as off"],["^Instellen · stap (\\d+) van (\\d+)$", "Setup · step $1 of $2"], ["^Stap (\\d+) van (\\d+)$", "Step $1 of $2"], ["^Stap (\\d+)(, nu)?$", "Step $1"], ["^(\\d+) dagen? gepland, nog niet bevestigd$", "$1 scheduled, not confirmed yet"], ["^ · (\\d+) met vraag of aanpassing$", " · $1 with a question or change"], ["^Bevestig (\\d+)$", "Confirm $1"], ["^(\\d+) werkdagen? niet ingevuld\\. Vakantie of verlof\\? Kies Vrij, dan krijg je geen min-uren\\.$", "$1 workday(s) not filled in. Holiday or leave? Choose Day off, so you won't get minus hours."], ["^Er zijn (\\d+) diensten veranderd\\.$", "$1 shifts have changed."], ["^en nog (\\d+) meer$", "and $1 more"], ["^Voor (.+) staat nog niets in je planning\\. Neem dit op tijd zelf op met de planning\\.$", "Nothing is scheduled yet for $1. Please raise this with planning in good time."], ["^(\\d+) dienste?n? veranderd$", "$1 shift(s) changed"], ["^(\\d+) dagen? bevestigen$", "$1 to confirm"], ["^(\\d+) dagen? nog niet bevestigd$", "$1 not confirmed yet"], ["^(\\d+) werkdagen? vooruit$", "$1 workday(s) ahead"], ["^Je hebt nog (\\d+) dagen? om te bevestigen\\.", "You still have $1 day(s) to confirm."], ["^Je uren van (\\w+) zijn nog niet verstuurd$", "Your hours for $1 haven't been sent yet"], ["^De maand is voorbij\\. Bevestig de laatste dagen en verstuur je Excel naar de planning, dan is het geregeld\\.$", "The month is over. Confirm the last days and send your Excel to planning, and you're done."], ["^Vraag je (verlof|tijd voor tijd) ook aan in Nmbrs$", "Also request your leave in Nmbrs"], ["^Diensten vóór (.+) worden niet ingeladen\\. Zo hoef je oude dagen niet te bevestigen\\.$", "Shifts before $1 are not loaded, so you don't have to confirm old days."]].map(([a,b])=>[new RegExp(a),b]);
 function tr(t){if(S.lang!=='en'||!t)return t;const m=String(t).match(/^(\s*)([\s\S]*?)(\s*)$/),k=m[2];if(TR_EN[k]!==undefined)return m[1]+TR_EN[k]+m[3];for(const[r,b]of TR_RX)if(r.test(k))return m[1]+k.replace(r,b).replace(/\b(januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)\b/g,x=>TR_EN[x]||x)+m[3];return t}
 function trDom(root){if(S.lang!=='en'||!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(!n.nodeValue.trim())continue;const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}
   root.querySelectorAll('[aria-label],[placeholder],[title]').forEach(el=>['aria-label','placeholder','title'].forEach(a=>{const v=el.getAttribute(a);if(v){const t=tr(v);if(t!==v)el.setAttribute(a,t)}}))}
@@ -1738,7 +1796,7 @@ const SETUP=[
    f:()=>`<div class="grid"><label>Uren per week<input type="text" id="u-ct" inputmode="decimal" placeholder="bijv. 40" value="${S.contract?String(S.contract).replace('.',','):''}"></label><label>Werkdagen per week<input type="number" id="u-cd" inputmode="numeric" min="1" max="7" value="${CD()}"></label></div><p class="hint">Een vrije dag telt als je contracturen gedeeld door je werkdagen.</p>`,
    ok:()=>{const cv=$('#u-ct').value.trim().replace(',','.'),cn=cv===''?0:parseFloat(cv);if(cv!==''&&!(cn>0&&cn<=80)){toast('Vul de contracturen in als getal, bijvoorbeeld 40');return false}const cd=parseInt($('#u-cd').value,10);if(!(cd>=1&&cd<=7)){toast('Vul bij werkdagen een getal van 1 tot 7 in');return false}S.contract=cn||0;S.cdays=cd;return true}},
   {id:'calc',ic:SIC('<rect x="10" y="6" width="28" height="36" rx="4"/><path d="M16 14h16M16 23h3M23 23h3M30 23h2M16 30h3M23 30h3M30 30h2M16 36h3M23 36h3"/>'),t:'Rekenen met tijd',p:'Hoe moet de app met je tijden en reistijd omgaan? Twijfel je, laat het dan zo staan.',
-   f:()=>`<label class="toggle">Tijden afronden op kwartieren<input type="checkbox" id="u-rd" ${S.round?'checked':''} style="width:24px;height:24px"></label><label class="toggle">Standaard 1 uur reistijd aftrekken<input type="checkbox" id="u-dd" ${S.deduct?'checked':''} style="width:24px;height:24px"></label>`,
+   f:()=>`<label class="toggle">Tijden afronden op kwartieren<input type="checkbox" id="u-rd" ${S.round?'checked':''} style="width:24px;height:24px"></label><label class="toggle">Standaard 1 uur reistijd aftrekken<input type="checkbox" class="yn" id="u-dd" ${S.deduct?'checked':''}></label>`,
    ok:()=>{S.round=$('#u-rd').checked;S.deduct=$('#u-dd').checked;return true}},
   {id:'look',ic:SIC('<path d="M33 30a13 13 0 0 1-15-19 14 14 0 1 0 19 15 13 13 0 0 1-4 4z"/><path d="M36 8v6M33 11h6M41 19v4M39 21h4"/>'),t:'Hoe wil je de app zien?',p:'Kies hoe de app eruitziet, hoe je dagen in de agenda staan, of afgeronde weken worden ingeklapt en of je feestanimaties wilt zien. Je kunt dit later altijd aanpassen via het menu.',
    f:()=>`<label>Weergave van de app<span class="seg" role="group" aria-label="Weergave van de app">${[['light','Licht'],['dark','Donker'],['auto','Automatisch']].map(([v,l])=>`<button type="button" data-uth="${v}" aria-pressed="${themeOf()===v}" class="${themeOf()===v?'on':''}">${l}</button>`).join('')}</span></label><p class="hint" style="margin-top:-4px">Automatisch volgt de instelling van je telefoon.</p><label>Weergave van de dagen<span class="seg" role="group" aria-label="Weergave van de dagen">${[['blok','Blokjes'],['lijst','Lijst']].map(([v,l])=>`<button type="button" data-uvw="${v}" aria-pressed="${(S.view==='lijst'?'lijst':'blok')===v}" class="${(S.view==='lijst'?'lijst':'blok')===v?'on':''}">${l}</button>`).join('')}</span></label><div class="wvpv" id="pv-uvw">${wvPrev('dag')}</div><label>Afgeronde weken<span class="seg" role="group" aria-label="Afgeronde weken">${[['in','Inklappen'],['open','Altijd open']].map(([v,l])=>`<button type="button" data-ufo="${v}" aria-pressed="${(S.fold===false?'open':'in')===v}" class="${(S.fold===false?'open':'in')===v?'on':''}">${l}</button>`).join('')}</span></label><div class="wvpv" id="pv-ufo">${wvPrev('fold')}</div><label>Animaties<span class="seg" role="group" aria-label="Animaties">${[['aan','Aan'],['uit','Uit']].map(([v,l])=>`<button type="button" data-uan="${v}" aria-pressed="${(S.noFun?'uit':'aan')===v}" class="${(S.noFun?'uit':'aan')===v?'on':''}">${l}</button>`).join('')}</span></label><div class="wvpv" id="pv-uan">${wvPrev('ani')}</div>`,
@@ -1756,7 +1814,7 @@ function openSetup(i,fromMenu){
   if($('#pfd'))pfWire();
   {const ah=document.querySelector('#layer [data-alh]');if(ah)ah.onclick=()=>openAltusHelp(()=>openSetup(i,fromMenu))}
   const first=document.querySelector('.setup .sf input:not([type=checkbox]),.setup .sf select');if(first&&!last&&st.id!=='calc')setTimeout(()=>{try{first.focus({preventScroll:true})}catch(e){}},250);
-  const finish=()=>{S.onboarded=true;S.lastVer=APP_VERSION;save();render();if(fromMenu){openSettings();toast('Instellingen opgeslagen')}else{$('#layer').innerHTML='';toast('Klaar! Tik op een dag om je uren te bevestigen of in te vullen.')}};
+  const finish=()=>{S.onboarded=true;S.lastVer=APP_VERSION;save();render();if(fromMenu){openSettings();okPill('Instellingen opgeslagen')}else{$('#layer').innerHTML='';toast('Klaar! Tik op een dag om je uren te bevestigen of in te vullen.')}};
   const b=$('#u-back');if(b)b.onclick=()=>{if(i>0)openSetup(i-1,fromMenu);else if(fromMenu)openSettings();else openIntro(INTRO.length-1,false)};
   {const r=$('#u-rst');if(r)r.onclick=()=>restoreStart(()=>openSetup(i,fromMenu));const l=$('#u-later');if(l)l.onclick=()=>{S.onboarded=true;S.lastVer=APP_VERSION;save();$('#layer').innerHTML='';render();toast('Je kunt alles later instellen via Menu → Instellingen')}}
   $('#u-next').onclick=async()=>{if(last)return finish();const r=await st.ok();if(r===false)return;save();openSetup(i+1,fromMenu)};
@@ -1852,7 +1910,7 @@ function openSupport(){
     const dev=/iPhone|iPad/i.test(navigator.userAgent)?'iPhone/iPad':/Android/i.test(navigator.userAgent)?'Android':'Overig';
     const body=`${txt}\n\n---\nOnderwerp: ${lab}\nNaam: ${S.name||'(niet ingevuld)'}\nJobTijd versie ${APP_VERSION} (${APP_DATE})\nToestel: ${dev}`;
     if(canPost()){const g=$('#sugo');g.disabled=true;g.textContent='Bezig met versturen…';
-      postW('bericht',{from:S.myMail||'',name:S.name||'',type:lab,text:body}).then(()=>{toast('Verstuurd! Bedankt voor je bericht.');openHelp('')}).catch(e=>{g.disabled=false;g.textContent='Opnieuw proberen';toast('Versturen lukte niet: '+errTxt(e))});return}
+      postW('bericht',{from:S.myMail||'',name:S.name||'',type:lab,text:body}).then(()=>{okPill('Verstuurd! Bedankt voor je bericht.');openHelp('')}).catch(e=>{g.disabled=false;g.textContent='Opnieuw proberen';toast('Versturen lukte niet: '+errTxt(e))});return}
     const href=`mailto:${SUP_MAIL}?subject=${encodeURIComponent(`JobTijd: ${lab}${S.name?' – '+S.name:''}`)}&body=${encodeURIComponent(body)}`;
     const a=document.createElement('a');a.href=href;document.body.appendChild(a);a.click();a.remove();
     toast('Je mail-app opent met je bericht. Tik daar op Verzenden.');
@@ -1887,7 +1945,7 @@ function setBadge(){try{if(!('setAppBadge' in navigator))return;const n=badgeCou
 function prevMonth(){const d=new Date(now.getFullYear(),now.getMonth()-1,1);return{y:d.getFullYear(),m:d.getMonth()}}
 function prevDue(){if(now.getDate()>5)return false;const{y,m}=prevMonth(),td=tdKey();if(S.prevSeen===td||!hasData(y,m))return false;
   if(archGet()[`${y}-${pad(m+1)}`])return false;const f=`Urenregistratie_${MAANDEN[m][0].toUpperCase()+MAANDEN[m].slice(1)}_${y}.xlsx`;return !(S.lastSent&&S.lastSent.f===f)}
-function prevPop(){const{y,m}=prevMonth();S.prevSeen=tdKey();save();
+function prevPop(){const{y,m}=prevMonth();S.prevSeen=tdKey();save();buzz('info');
   $('#layer').innerHTML=`<div class="veil pop" id="veil"><div class="sheet eompop" role="dialog" aria-modal="true" aria-label="Uren nog niet verstuurd"><div class="eic" aria-hidden="true">📨</div><h2>Je uren van ${MAANDEN[m]} zijn nog niet verstuurd</h2><p>De maand is voorbij. Bevestig de laatste dagen en verstuur je Excel naar de planning, dan is het geregeld.</p><button type="button" class="btn" id="pvgo">Nu versturen</button><button type="button" class="link muted" id="pvlat">Later herinneren</button></div></div>`;
   const cl=()=>{$('#layer').innerHTML=''};$('#pvlat').onclick=cl;$('#veil').onclick=ev=>{if(ev.target.id==='veil')cl()};
   $('#pvgo').onclick=()=>{cl();Y=y;M=m;render();const tt=monthTotals();if(tt.due){scrollTo({top:0});toast(`Bevestig eerst ${tt.due===1?'de laatste dag':'de laatste '+tt.due+' dagen'} bij het oranje uitroepteken. Tik daarna op Maak Excel.`)}else exportXlsx()}}
@@ -1954,7 +2012,7 @@ function mailInfo(fileName){const per=fileName.replace(/^Urenregistratie_/,'').r
 function mailHref(to,fileName){const m=mailInfo(fileName);return `mailto:${encodeURIComponent(to||'').replace(/%40/g,'@')}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`}
 function openSettings(){
   const grp=(ic,t,sub,body)=>`<section class="sgrp"><div class="sgh"><span class="mi-ic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></span><span><b>${t}</b><small>${sub}</small></span></div>${body}</section>`;
-  const tog=(id,on,t,sub)=>`<label class="stog"><span><b>${t}</b><small>${sub}</small></span><input type="checkbox" id="${id}" ${on?'checked':''}></label>`;
+  const tog=(id,on,t,sub,yn)=>`<label class="stog"><span><b>${t}</b><small>${sub}</small></span><input type="checkbox"${yn?' class="yn"':''} id="${id}" ${on?'checked':''}></label>`;
   $('#layer').innerHTML=sheetBack('Instellingen',
   grp('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>','Over jou','Komt in je Excel',
     `<label>Voor- en achternaam<input type="text" id="sn" autocomplete="name" value="${esc(S.name||'')}"></label>
@@ -1966,7 +2024,7 @@ function openSettings(){
     <p class="hint">Laat de uren leeg als je geen overuren wilt zien. Een vrije dag telt als je uren gedeeld door je werkdagen.</p>
     `)+
   grp('<path d="M5 17h14l-1.5-6h-11z"/><circle cx="8" cy="18" r="2"/><circle cx="16" cy="18" r="2"/><path d="M8 11l1-4h6l1 4"/>','Tijd en reistijd','Hoe de app met je tijden rekent',
-    tog('sr',S.round,'Tijden afronden op kwartieren','Bijvoorbeeld 08:07 wordt 08:00')+tog('sd',S.deduct,'Standaard 1 uur reistijd aftrekken','Het eerste uur reistijd telt niet mee')+tog('snm',!S.noNmbrs,'Herinnering voor Nmbrs','Zet je een dag in de toekomst op vrij? Dan krijg je een seintje om het ook in Nmbrs aan te vragen'))+
+    tog('sr',S.round,'Tijden afronden op kwartieren','Bijvoorbeeld 08:07 wordt 08:00')+tog('sd',S.deduct,'Standaard 1 uur reistijd aftrekken','Het eerste uur reistijd telt niet mee',1)+tog('svb',!S.noVib,'Trillen bij meldingen','Je telefoon trilt kort bij een rood kruis of een melding die aandacht vraagt')+tog('snm',!S.noNmbrs,'Herinnering voor Nmbrs','Zet je een dag in de toekomst op vrij? Dan krijg je een seintje om het ook in Nmbrs aan te vragen'))+
   grp('<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/>','Weergave','Wijzigingen zie je meteen',
     `<label>Licht of donker<span class="seg" role="group" aria-label="Licht of donker">${[['light','Licht'],['dark','Donker'],['auto','Automatisch']].map(([v,l])=>`<button type="button" data-sth="${v}" aria-pressed="${themeOf()===v}" class="${themeOf()===v?'on':''}">${l}</button>`).join('')}</span></label><p class="hint">Automatisch volgt je telefoon, ook als die 's avonds vanzelf donker wordt.</p>
     <label>Weergave van de dagen<span class="seg" role="group" aria-label="Weergave van de dagen">${[['blok','Blokjes'],['lijst','Lijst']].map(([v,l])=>`<button type="button" data-svw="${v}" aria-pressed="${(S.view==='lijst'?'lijst':'blok')===v}" class="${(S.view==='lijst'?'lijst':'blok')===v?'on':''}">${l}</button>`).join('')}</span></label><div class="wvpv" id="pv-svw">${wvPrev('dag')}</div><label>Afgeronde weken<span class="seg" role="group" aria-label="Afgeronde weken">${[['in','Inklappen'],['open','Altijd open']].map(([v,l])=>`<button type="button" data-sfo="${v}" aria-pressed="${(S.fold===false?'open':'in')===v}" class="${(S.fold===false?'open':'in')===v?'on':''}">${l}</button>`).join('')}</span></label><div class="wvpv" id="pv-sfo">${wvPrev('fold')}</div>
@@ -1977,7 +2035,7 @@ function openSettings(){
   $('#scan').onclick=()=>{$('#layer').innerHTML='';render()};
   const segw=(attr,fn)=>document.querySelectorAll(`[${attr}]`).forEach(b=>b.onclick=()=>{fn(b.getAttribute(attr));document.querySelectorAll(`[${attr}]`).forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))})});
   segw('data-sth',v=>{S.theme=v;save();applyTheme()});segw('data-svw',v=>{S.view=v;save();render();wvUpd()});segw('data-san',v=>{S.noFun=v==='uit';save();wvUpd()});segw('data-sfo',v=>{S.fold=v!=='open';save();render();wvUpd()});segw('data-sln',v=>{setLang(v);const sc=document.querySelector('#layer .sheet'),t=sc?sc.scrollTop:0;render();openSettings();const sc2=document.querySelector('#layer .sheet');if(sc2)sc2.scrollTop=t});
-  $('#sok').onclick=()=>{const m=$('#sm').value.trim(),my=$('#smy').value.trim();if(m&&!okMail(m)){toast('Controleer het e-mailadres: er ontbreekt iets');return}if(my&&!okMail(my)){toast('Controleer je eigen e-mailadres: er ontbreekt iets');return}S.myMail=my;const cv=$('#sc').value.trim().replace(',','.'),cn=cv===''?0:parseFloat(cv);if(cv!==''&&!(cn>0&&cn<=80)){toast('Vul de contracturen in als getal, bijvoorbeeld 40');return}const cd=parseInt($('#scd').value,10);if(!(cd>=1&&cd<=7)){toast('Vul bij werkdagen een getal van 1 tot 7 in');return}const bdd=$('#sbd').value,bdm=$('#sbm').value;if(!!bdd!==!!bdm){toast('Kies bij je verjaardag zowel een dag als een maand');return}if(bdd&&+bdd>daysIn(2024,+bdm-1)){toast('Die datum bestaat niet. Controleer je verjaardag');return}const by=$('#sby').value.trim();if(by&&!(+by>=1940&&+by<=2010)){toast('Vul een geboortejaar in tussen 1940 en 2010, of laat het leeg');return}S.byear=by?+by:'';S.bday=bdd?`${bdm}-${bdd}`:'';S.cdays=cd;S.contract=cn||0;S.mailTo=m;S.name=$('#sn').value.trim();S.round=$('#sr').checked;S.deduct=$('#sd').checked;S.noNmbrs=!$('#snm').checked;save();$('#layer').innerHTML='';render();toast('Instellingen opgeslagen')};
+  $('#sok').onclick=()=>{const m=$('#sm').value.trim(),my=$('#smy').value.trim();if(m&&!okMail(m)){toast('Controleer het e-mailadres: er ontbreekt iets');return}if(my&&!okMail(my)){toast('Controleer je eigen e-mailadres: er ontbreekt iets');return}S.myMail=my;const cv=$('#sc').value.trim().replace(',','.'),cn=cv===''?0:parseFloat(cv);if(cv!==''&&!(cn>0&&cn<=80)){toast('Vul de contracturen in als getal, bijvoorbeeld 40');return}const cd=parseInt($('#scd').value,10);if(!(cd>=1&&cd<=7)){toast('Vul bij werkdagen een getal van 1 tot 7 in');return}const bdd=$('#sbd').value,bdm=$('#sbm').value;if(!!bdd!==!!bdm){toast('Kies bij je verjaardag zowel een dag als een maand');return}if(bdd&&+bdd>daysIn(2024,+bdm-1)){toast('Die datum bestaat niet. Controleer je verjaardag');return}const by=$('#sby').value.trim();if(by&&!(+by>=1940&&+by<=2010)){toast('Vul een geboortejaar in tussen 1940 en 2010, of laat het leeg');return}S.byear=by?+by:'';S.bday=bdd?`${bdm}-${bdd}`:'';S.cdays=cd;S.contract=cn||0;S.mailTo=m;S.name=$('#sn').value.trim();S.round=$('#sr').checked;S.deduct=$('#sd').checked;S.noNmbrs=!$('#snm').checked;S.noVib=!$('#svb').checked;save();$('#layer').innerHTML='';render();okPill('Instellingen opgeslagen')};
 }
 function openBackup(){
   $('#layer').innerHTML=sheetBack('Back-up',`<p class="hint">Bewaar al je uren, instellingen en het Excel-archief in een bestand. Daarmee zet je ze terug op een nieuw toestel. In het bestand staat ook je planning-link: deel het niet met anderen.</p>
@@ -1991,21 +2049,21 @@ function openBackup(){
     if(!okMail(to)){st('Vul je e-mailadres goed in.',1);$('#bmto').focus();return}
     if(to!==(S.myMail||'')){S.myMail=to;save()}
     bm.disabled=true;bm.textContent='Bezig met versturen…';st('');
-    try{const b=mk();await postW('backup',{to,name:S.name||'',filename:b.name,file:await b64(b.blob)});S.lastBackup=Date.now();save();render();bm.textContent='Verstuurd ✓';toast(`Back-up verstuurd naar ${to}`)}
+    try{const b=mk();await postW('backup',{to,name:S.name||'',filename:b.name,file:await b64(b.blob)});S.lastBackup=Date.now();save();render();bm.textContent='Verstuurd ✓';okPill(`Back-up verstuurd naar ${to}`)}
     catch(e){bm.disabled=false;bm.textContent='Opnieuw proberen';st(`Versturen lukte niet: ${esc(errTxt(e))}<br>Je kunt de back-up ook hieronder op je telefoon bewaren.`,1)}};
   const mk=()=>{const d=new Date(),name=`JobTijd-backup-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.json`,blob=new Blob([JSON.stringify(Object.assign({},S,{archief:archGet()}))],{type:'application/json'});return{name,blob,file:new File([blob],name,{type:'application/json'})}};
   const dl=b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b.blob);a.download=b.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},8000)};
   const canSh=f=>{try{return !!(navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){return false}};
   const isAnd=/Android/i.test(navigator.userAgent);
   // bewaren: Android direct naar Downloads; iPhone via het deelmenu met 'Bewaar in Bestanden'
-  $('#bsave').onclick=()=>{const b=mk();if(!isAnd&&canSh(b.file)){navigator.share({files:[b.file]}).then(()=>{S.lastBackup=Date.now();save();render();toast('Back-up bewaard')}).catch(e=>{if(e&&e.name==='AbortError')return;dl(b);toast('Back-up gedownload')});return}dl(b);S.lastBackup=Date.now();save();render();toast(isAnd?'Back-up staat in je map Downloads':'Back-up gedownload')};
-  $('#bshare').onclick=()=>{const b=mk();if(canSh(b.file)){navigator.share({files:[b.file],title:'JobTijd back-up'}).then(()=>{S.lastBackup=Date.now();save();render();toast('Back-up gedeeld')}).catch(e=>{if(e&&e.name==='AbortError')return;dl(b)});return}dl(b);toast('Delen kan hier niet. De back-up is gedownload.')};
+  $('#bsave').onclick=()=>{const b=mk();if(!isAnd&&canSh(b.file)){navigator.share({files:[b.file]}).then(()=>{S.lastBackup=Date.now();save();render();okPill('Back-up bewaard')}).catch(e=>{if(e&&e.name==='AbortError')return;dl(b);okPill('Back-up gedownload')});return}dl(b);S.lastBackup=Date.now();save();render();okPill(isAnd?'Back-up staat in je map Downloads':'Back-up gedownload')};
+  $('#bshare').onclick=()=>{const b=mk();if(canSh(b.file)){navigator.share({files:[b.file],title:'JobTijd back-up'}).then(()=>{S.lastBackup=Date.now();save();render();okPill('Back-up gedeeld')}).catch(e=>{if(e&&e.name==='AbortError')return;dl(b)});return}dl(b);toast('Delen kan hier niet. De back-up is gedownload.')};
   let pending=null;
   $('#bimp').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d||typeof d.entries!=='object')throw 0;pending=d;$('#bconf').hidden=false}catch(e){toast('Dit is geen geldig back-upbestand')}ev.target.value=''};
   $('#bno').onclick=()=>{pending=null;$('#bconf').hidden=true};
   $('#byes').onclick=()=>{if(!pending)return;applyBackup(pending)};
 }
-function applyBackup(d){d=JSON.parse(JSON.stringify(d),(k,v)=>k==='__proto__'||k==='constructor'||k==='prototype'?undefined:v);if(d.archief){const a=Object.assign(archGet(),d.archief);archPut(a)}const p2=Object.assign({},d);delete p2.archief;S=Object.assign({name:'',round:true,deduct:true,entries:{},plans:{},feed:''},p2);S.tUnit=S.tUnit||'h';S.onboarded=true;S.lastVer=APP_VERSION;vSnap=undefined;save();$('#layer').innerHTML='';render();toast('Back-up teruggezet. Welkom terug'+(firstName()?', '+firstName():'')+'!')}
+function applyBackup(d){d=JSON.parse(JSON.stringify(d),(k,v)=>k==='__proto__'||k==='constructor'||k==='prototype'?undefined:v);if(d.archief){const a=Object.assign(archGet(),d.archief);archPut(a)}const p2=Object.assign({},d);delete p2.archief;S=Object.assign({name:'',round:true,deduct:true,entries:{},plans:{},feed:''},p2);S.tUnit=S.tUnit||'h';S.onboarded=true;S.lastVer=APP_VERSION;vSnap=undefined;save();$('#layer').innerHTML='';render();okPill('Back-up teruggezet. Welkom terug'+(firstName()?', '+firstName():'')+'!')}
 // back-up terugzetten vanuit de uitleg of het instellen (eerste keer openen)
 function restoreStart(back){const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';inp.style.display='none';document.body.appendChild(inp);
   inp.onchange=async()=>{const f=inp.files[0];inp.remove();if(!f)return;let d;try{d=JSON.parse(await f.text());if(!d||typeof d.entries!=='object')throw 0}catch(e){toast('Dit is geen geldig back-upbestand');return}
@@ -2139,13 +2197,13 @@ document.addEventListener('click',ev=>{
   else if(t.dataset.day)openDay(t.dataset.day);
   else if(t.dataset.cal)openCal();
   else if(t.dataset.view){S.view=t.dataset.view;save();render();if(Y===now.getFullYear()&&M===now.getMonth())scrollToday()}
-  else if(t.dataset.q==='confirmall'){const td=key(now.getFullYear(),now.getMonth(),now.getDate());let c=0;for(const k in S.plans)if(pastDue(k)&&!S.entries[k]&&S.plans[k].auto&&!S.plans[k].q){setEntry(k,{s:S.plans[k].s,e:S.plans[k].e,p:S.plans[k].p});c++}render();toast(`${c} ${c===1?'dag':'dagen'} bevestigd`)}
+  else if(t.dataset.q==='confirmall'){const td=key(now.getFullYear(),now.getMonth(),now.getDate());let c=0;for(const k in S.plans)if(pastDue(k)&&!S.entries[k]&&S.plans[k].auto&&!S.plans[k].q){setEntry(k,{s:S.plans[k].s,e:S.plans[k].e,p:S.plans[k].p});c++}render();okPill(`${c} ${c===1?'dag':'dagen'} bevestigd`)}
   else if(t.dataset.q==='pcseen'){S.planChg={};save();render();okPill('Oké, gezien')}
   else if(t.dataset.q==='godue'||t.dataset.q==='dueother'){goDue()}
   else if(t.dataset.q==='bkmake'){openBackup()}
-  else if(t.dataset.q==='bklater'){S.bkSnooze=Date.now()+7*864e5;save();render();toast('Oké, over een week herinner ik je er weer aan')}
-  else if(t.dataset.q==='vrijall'){const ks=openDays();ks.forEach(k=>{S.entries[k]={vrij:true,s:'',e:'',p:0,t:0,n:''}});save();render();toast(`${ks.length} ${ks.length===1?'dag':'dagen'} als vrij opgeslagen${CT()?` · telt als ${hh(CT()/CD())} per dag`:''}`)}
-  else if(t.dataset.q==='offall'){const ks=openDays();ks.forEach(k=>{S.entries[k]={off:true,s:'',e:'',p:0,t:0,n:''}});save();render();toast(`${ks.length} ${ks.length===1?'dag':'dagen'} als niet gewerkt bevestigd`)}
+  else if(t.dataset.q==='bklater'){S.bkSnooze=Date.now()+7*864e5;save();render();okPill('Oké, over een week herinner ik je er weer aan')}
+  else if(t.dataset.q==='vrijall'){const ks=openDays();ks.forEach(k=>{S.entries[k]={vrij:true,s:'',e:'',p:0,t:0,n:''}});save();render();okPill(`${ks.length} ${ks.length===1?'dag':'dagen'} als vrij opgeslagen${CT()?` · telt als ${hh(CT()/CD())} per dag`:''}`)}
+  else if(t.dataset.q==='offall'){const ks=openDays();ks.forEach(k=>{S.entries[k]={off:true,s:'',e:'',p:0,t:0,n:''}});save();render();okPill(`${ks.length} ${ks.length===1?'dag':'dagen'} als niet gewerkt bevestigd`)}
   else if(t.dataset.q){const k=key(now.getFullYear(),now.getMonth(),now.getDate());setEntry(k,t.dataset.q==='start'?{s:roundT(new Date())}:{e:roundT(new Date())});render();toast(t.dataset.q==='start'?'Gestart':'Gestopt')}
   else if(t.id==='set')openSettings();
   else if(t.id==='menu'||t.id==='mmenu')openMenu();
@@ -2177,7 +2235,7 @@ document.addEventListener('click',ev=>{
     $('#shd').onclick=download;
     $('#shr').onclick=()=>{
       if(!can){download();return}
-      navigator.share(data).then(()=>{close();toast(okMsg)}).catch(e=>{if(e&&e.name==='AbortError')return;download()});
+      navigator.share(data).then(()=>{close();okPill(okMsg)}).catch(e=>{if(e&&e.name==='AbortError')return;download()});
     };
   };
   if(isAndroid||!can){download();return}
@@ -2191,9 +2249,9 @@ document.addEventListener('click',ev=>{
     const close=()=>{$('#layer').innerHTML=''};
     $('#shc').onclick=close;$('#veil').onclick=ev=>{if(ev.target.id==='veil')close()};
     $('#go').onclick=()=>{try{navigator.clipboard&&navigator.clipboard.writeText(to).catch(()=>{})}catch(e){}
-      navigator.share(data).then(()=>{close();toast(okMsg)}).catch(e=>{if(e&&e.name==='AbortError')return;fallback()})};
+      navigator.share(data).then(()=>{close();okPill(okMsg)}).catch(e=>{if(e&&e.name==='AbortError')return;fallback()})};
     return}
-  try{await navigator.share(data);$('#layer').innerHTML='';toast(okMsg)}
+  try{await navigator.share(data);$('#layer').innerHTML='';okPill(okMsg)}
   catch(e){if(e&&e.name==='AbortError')return;fallback()}
 }/*SAVE-END*/
 async function exportXlsx(){
@@ -2328,7 +2386,7 @@ function sendSheet(fname,blob,due,fallback){const per=fname.replace(/^Urenregist
       const m=mailInfo(fname);
       const r=await fetch(window.PROXY.replace(/\/?$/,'/')+'send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to,cc,name:S.name||'',subject:m.subject,text:m.body,filename:fname,file})});
       if(!r.ok)throw new Error(await r.text().catch(()=>'')||('fout '+r.status));
-      S.lastSent={f:fname,to,at:Date.now()};save();close();render();toast(`Verstuurd naar ${to}${cc?'. Je krijgt een kopie.':''}`)}
+      S.lastSent={f:fname,to,at:Date.now()};save();close();render();okPill(`Verstuurd naar ${to}${cc?'. Je krijgt een kopie.':''}`)}
     catch(e){b.disabled=false;b.textContent='Opnieuw proberen';const msg=String(e&&e.message||'').slice(0,140);
       st(`Versturen lukte niet${msg&&!/fetch|network|load/i.test(msg)?`: ${esc(msg)}`:'. Heb je internet?'}<br>Probeer het opnieuw, of kies <b>Liever zelf mailen of opslaan</b>.`,1)}}}
 // ---- alle updates, doorzoekbaar ----
@@ -2348,7 +2406,7 @@ function planGaps(){if(!S.feed)return[];const t0=new Date(now.getFullYear(),now.
   return out.sort()}
 function gapTxt(g){const f=k=>new Date(k+'T12:00').toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'});return g.length>3?`${f(g[0])} t/m ${f(g[g.length-1])} (${g.length} werkdagen)`:g.map(f).join(', ').replace(/, ([^,]*)$/,' en $1')}
 function gapDue(){const g=planGaps();return g.length&&S.gapSeen!==g.join(',')?g:null}
-function gapPop(){const g=planGaps();if(!g.length)return;S.gapSeen=g.join(',');save();
+function gapPop(){const g=planGaps();if(!g.length)return;S.gapSeen=g.join(',');save();buzz('info');
   $('#layer').innerHTML=`<div class="veil pop" id="veil"><div class="sheet eompop" role="dialog" aria-modal="true" aria-label="Nog geen planning"><div class="eic" aria-hidden="true">🗓️</div><h2>Nog geen planning voor ${g.length===1?'deze dag':'deze dagen'}</h2><p>Voor <b>${gapTxt(g)}</b> staat nog niets in je planning. Neem dit op tijd zelf op met de planning, dan weet je waar je aan toe bent.</p><button type="button" class="btn" id="gpok">Begrepen</button></div></div>`;
   const cl=()=>{$('#layer').innerHTML=''};$('#gpok').onclick=cl;$('#veil').onclick=ev=>{if(ev.target.id==='veil')cl()}}
 
@@ -2365,7 +2423,7 @@ function openAltusHelp(back){
   const b=back||openPlan;$('#mback').onclick=b;$('#mback').setAttribute('aria-label','Terug');$('#alhok').onclick=b;$('#veil').onclick=ev=>{if(ev.target.id==='veil')b()}}
 // ---- vrij in de toekomst: herinnering om het ook in Nmbrs aan te vragen ----
 const NMBRS_URL='https://jobtrans.payroll.nmbrs.com/';
-function nmbrsPop(days,tvt){const f=k=>new Date(k+'T12:00').toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}),wat=days.length>1?`${f(days[0])} t/m ${f(days[days.length-1])}`:f(days[0]);
+function nmbrsPop(days,tvt){buzz('info');const f=k=>new Date(k+'T12:00').toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}),wat=days.length>1?`${f(days[0])} t/m ${f(days[days.length-1])}`:f(days[0]);
   $('#layer').innerHTML=`<div class="veil pop" id="veil"><div class="sheet eompop nmpop" role="dialog" aria-modal="true" aria-label="Verlof aanvragen in Nmbrs"><div class="eic" aria-hidden="true">🗓️</div><h2>Vraag je ${tvt?'tijd voor tijd':'verlof'} ook aan in Nmbrs</h2>
    <p>Je hebt <b>${wat}</b> als vrij gezet in JobTijd. Vraag het ook aan in Nmbrs, dan kan je leidinggevende het goedkeuren.</p>
    <ol class="nmst"><li>Tik op <b>Open Nmbrs</b> en log in.</li><li>Kies <b>Verlof</b> en daarna <b>Verlof aanvragen</b>.</li><li>Vul ${days.length>1?'de datums':'de datum'} in: <b>${wat}</b>.</li></ol>
@@ -2413,11 +2471,11 @@ function openCorr(y,k){const tv=k==='tvt',eh=tv?'uur':'dagen';
   document.querySelectorAll('#cdir button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#cdir button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));inf()});$('#cval').oninput=inf;
   $('#cno').onclick=()=>openYear(y);
   $('#cok').onclick=()=>{const v=dir()*val(),why=$('#cwhy').value.trim();if(!v){toast('Vul in hoeveel '+eh);$('#cval').focus();return}if(!why){toast('Vul een reden in, dan weet je later waarom');$('#cwhy').focus();return}
-    S.corr=(S.corr||[]).concat([{id:Date.now().toString(36),t:Date.now(),y:+y,k,v,why}]);vlogAdd(y,k,`Correctie ${sgn(v).replace(',00','')} ${tv?'uur':Math.abs(v)===1?'dag':'dagen'}: ${why}`);save();openYear(y);toast('Correctie opgeslagen')}}
+    S.corr=(S.corr||[]).concat([{id:Date.now().toString(36),t:Date.now(),y:+y,k,v,why}]);vlogAdd(y,k,`Correctie ${sgn(v).replace(',00','')} ${tv?'uur':Math.abs(v)===1?'dag':'dagen'}: ${why}`);save();openYear(y);okPill('Correctie opgeslagen')}}
 function openReg(y,f){f=f||'alle';const L=(S.vlog||[]).filter(x=>x.y===+y),C=(S.corr||[]).filter(c=>c.y===+y);
   const draw=()=>{const it=L.filter(x=>f==='alle'||x.k===f).slice().reverse();$('#rgl').innerHTML=it.length?it.map(x=>`<li><span class="rgi" aria-hidden="true">${x.k==='tvt'?'⏳':'🏝️'}</span><span><b>${esc(x.txt)}</b><small>${new Date(x.t).toLocaleString('nl-NL',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}</small></span></li>`).join(''):'<p class="hint">Nog niets bijgehouden voor '+y+'.</p>';
     $('#rgc').innerHTML=C.filter(c=>f==='alle'||c.k===f).map(c=>`<li><span class="rgi" aria-hidden="true">±</span><span><b>${sgn(c.v).replace(',00','')} ${c.k==='tvt'?'uur TVT':(Math.abs(c.v)===1?'dag':'dagen')+' verlof'}</b><small>${esc(c.why)}</small></span><button type="button" class="chip" data-undo="${esc(c.id)}">Ongedaan maken</button></li>`).join('')||'<p class="hint">Geen correcties.</p>';
-    document.querySelectorAll('[data-undo]').forEach(b=>b.onclick=()=>{const c=(S.corr||[]).find(x=>x.id===b.dataset.undo);if(!c)return;S.corr=S.corr.filter(x=>x!==c);vlogAdd(y,c.k,`Correctie ongedaan gemaakt (${sgn(c.v).replace(',00','')}: ${c.why})`);save();openReg(y,f);toast('Correctie ongedaan gemaakt')});
+    document.querySelectorAll('[data-undo]').forEach(b=>b.onclick=()=>{const c=(S.corr||[]).find(x=>x.id===b.dataset.undo);if(!c)return;S.corr=S.corr.filter(x=>x!==c);vlogAdd(y,c.k,`Correctie ongedaan gemaakt (${sgn(c.v).replace(',00','')}: ${c.why})`);save();openReg(y,f);okPill('Correctie ongedaan gemaakt')});
     document.querySelectorAll('#rgf button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===f)))};
   $('#layer').innerHTML=sheetBack('Register '+y,`<p class="hint">Hier zie je elke wijziging in je verlof en tijd voor tijd, met datum en tijd. Zo vind je terug waar het mis ging.</p>
    <div class="chips" id="rgf"><button type="button" class="chip" data-f="alle">Alles</button><button type="button" class="chip" data-f="verlof">🏝️ Verlof</button><button type="button" class="chip" data-f="tvt">⏳ Tijd voor tijd</button></div>
@@ -2462,7 +2520,7 @@ function openAbout(){$('#layer').innerHTML=`<div class="veil pop" id="veil"><div
   <p class="abmeta">Bedacht en gebouwd door <b>Jelle Rotensen</b><br>versie ${APP_VERSION} · ${APP_DATE}</p><button type="button" class="btn" id="abok">Sluiten</button></div></div>`;
   const cl=()=>{$('#layer').innerHTML=''};$('#abok').onclick=cl;$('#abhelp').onclick=()=>openHelp('');$('#veil').onclick=ev=>{if(ev.target.id==='veil')cl()}}
 // einde van de maand: één keer per dag een melding, alleen met de knop Begrepen
-function eomPop(){const td=tdKey(),y=now.getFullYear(),m=now.getMonth();if(S.eomSeen===td||!hasData(y,m)||lastWeek(y,m)>now||$('#layer').innerHTML)return;
+function eomPop(){const td=tdKey(),y=now.getFullYear(),m=now.getMonth();if(S.eomSeen===td||!hasData(y,m)||lastWeek(y,m)>now||$('#layer').innerHTML)return;buzz('info');
   if(Y!==y||M!==m)return;const tt=monthTotals(),nd=tt.due+tt.open;S.eomSeen=td;save();
   $('#layer').innerHTML=`<div class="veil pop" id="veil"><div class="sheet eompop" role="dialog" aria-modal="true" aria-label="Einde van de maand"><div class="eic" aria-hidden="true">⏰</div><h2>Het is bijna het einde van de maand</h2><p>${nd?`Je hebt nog <b>${nd} ${nd===1?'dag':'dagen'}</b> om te bevestigen. Kijk ze na in de agenda bij de oranje uitroeptekens. Daarna maak je je Excel en verstuur je hem.`:'Alles is bevestigd. Maak je Excel en verstuur hem naar je leidinggevende.'}</p><button type="button" class="btn" id="eomok">Begrepen</button></div></div>`;
   $('#eomok').onclick=()=>{$('#layer').innerHTML=''};$('#veil').onclick=ev=>{if(ev.target.id==='veil')$('#layer').innerHTML=''}}
@@ -2650,6 +2708,7 @@ function scenePasen(c,W,H){
 
 applyTheme();
 render();
+addEventListener('online',()=>{if(refreshPlan.n&&window.STANDALONE&&S.feed){clearTimeout(refreshPlan.rt);setTimeout(()=>refreshPlan(true),1500)}});
 const autoRef=()=>{if(window.STANDALONE&&S.feed&&(!S.feedAt||Date.now()-S.feedAt>3*3600e3))refreshPlan(true)};
 // na het einde van je dienst de meldingen bijwerken, ook als de app open blijft staan
 let dueSig='';setInterval(()=>{if(document.visibilityState!=='visible'||$('#layer').firstElementChild)return;const g=monthTotals().due+'/'+badgeCount();if(dueSig&&g!==dueSig)render();dueSig=g},60000);
@@ -2663,7 +2722,7 @@ let lpAt=0;
   const stop=()=>{clearTimeout(tm);tm=null;if(el)el.classList.remove('lp');el=null};
   app.addEventListener('pointerdown',ev=>{const b=ev.target.closest('.bl[data-day],.row[data-day]');if(!b||!can(b.dataset.day))return;el=b;x0=ev.clientX;y0=ev.clientY;el.classList.add('lp');
     tm=setTimeout(()=>{const k=el.dataset.day,p=S.plans[k];stop();lpAt=Date.now();setEntry(k,{s:p.s,e:p.e,p:p.p});save();render();try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}
-      const n=document.querySelector(`[data-day="${k}"]`);if(n)n.classList.add('flash');const[y,m,d]=k.split('-').map(Number);{const t=new Date(y,m-1,d).toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'});toast(`${t[0].toUpperCase()+t.slice(1)} bevestigd volgens planning`)}},550)});
+      const n=document.querySelector(`[data-day="${k}"]`);if(n)n.classList.add('flash');const[y,m,d]=k.split('-').map(Number);{const t=new Date(y,m-1,d).toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'});okPill(`${t[0].toUpperCase()+t.slice(1)} bevestigd volgens planning`)}},550)});
   ['pointerup','pointercancel','pointerleave'].forEach(t=>app.addEventListener(t,stop));
   app.addEventListener('pointermove',ev=>{if(tm&&(Math.abs(ev.clientX-x0)>10||Math.abs(ev.clientY-y0)>10))stop()});
   app.addEventListener('contextmenu',ev=>{if(ev.target.closest('.bl[data-day],.row[data-day]'))ev.preventDefault()})})();
