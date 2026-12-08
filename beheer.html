@@ -76,7 +76,7 @@ $('#tel').onclick=async()=>{st($('#telst'),'Bezig…');try{const j=await post('p
 $('#stuur').onclick=async()=>{const t=$('#titel').value.trim(),x=$('#tekst').value.trim();if(!t||!x){st($('#stst'),'Vul een titel en een tekst in.','bad');return}
   if(!zeker){zeker=true;$('#stuur').className='zeker';$('#stuur').textContent='Zeker weten? Tik nog een keer om te versturen';return}
   const b=$('#stuur');b.disabled=true;b.textContent='Bezig met versturen…';
-  try{const j=await post('push/stuur',{titel:t,tekst:x});st($('#stst'),`Verstuurd naar ${j.ok} van ${j.totaal} telefoon${j.totaal===1?'':'s'}.`+(j.weg?` ${j.weg} oude aanmelding${j.weg===1?'':'en'} opgeruimd.`:'')+(j.mis?` ${j.mis} mislukt.`:''),'ok')}
+  try{const j=await post('push/stuur',{titel:t,tekst:x});st($('#stst'),`Verstuurd naar ${j.ok} van ${j.totaal} telefoon${j.totaal===1?'':'s'}.`+(j.weg?` ${j.weg} oude aanmelding${j.weg===1?'':'en'} opgeruimd.`:'')+(j.mis?` ${j.mis} mislukt${j.reden?' (reden: '+j.reden+')':''}.`:''),j.mis&&!j.ok?'bad':'ok')}
   catch(e){st($('#stst'),e.message,'bad')}
   b.disabled=false;zeker=false;b.className='go';b.textContent='Versturen'};
 upd();
