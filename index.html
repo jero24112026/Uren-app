@@ -1310,7 +1310,7 @@ const BOL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFcAAABXCAYAAABxyNlsAAB
 const themeOf=()=>S.theme==='light'||S.theme==='dark'?S.theme:'auto';
 function applyTheme(){const t=themeOf(),r=document.documentElement;if(t==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);
   const dk=t==='dark'||(t==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.querySelectorAll('meta[name=theme-color]').forEach(m=>{if(t==='auto'){m.setAttribute('content',m.getAttribute('media').includes('dark')?'#0F0F10':'#E6E6E8')}else m.setAttribute('content',dk?'#0F0F10':'#E6E6E8')})}
-const APP_VERSION='7.2',APP_DATE='6 december 2026',APP_BUILD='2026-12-08v';
+const APP_VERSION='7.2',APP_DATE='6 december 2026',APP_BUILD='2026-12-08w';
 // niet inzoomen: knijpen (iOS) en dubbeltikken tegenhouden
 ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
@@ -3220,7 +3220,10 @@ let swipeAt=0;
 // Het menu krijgt twee stappen in de geschiedenis: zo laat terugvegen op de iPhone het menu zien, niet even het hoofdscherm.
 (function(){let lvl=0,skip=0;
   const open=()=>!!($('#layer').firstElementChild||$('#cele'));
-  const want=()=>{if(!open())return 0;if($('#layer .sheet.menu'))return 2;if(menuSub||$('#layer #mback'))return 3;return 1};
+  // iPhone: het menu zelf krijgt géén stap. Dan kan terugvegen in het menu niets doen (geen schermafdruk van het hoofdscherm),
+  // en vanuit een scherm uit het menu veeg je terug naar het menu.
+  const isMenu=()=>!!$('#layer .sheet.menu'),isSub=()=>!isMenu()&&!!(menuSub||$('#layer #mback'));
+  const want=()=>{if(!open())return 0;if(isIOS)return isMenu()?0:1;if(isMenu())return 2;if(isSub())return 3;return 1};
   // De bovenste stap pas zetten als het menu echt in beeld is: de iPhone maakt bij terugvegen een schermafdruk van de vorige stap.
   // Zo laat terugvegen het menu zien in plaats van een paar seconden het hoofdscherm.
   let tm=0;
@@ -3233,9 +3236,9 @@ let swipeAt=0;
     if(!open())return;
     if($('#layer .sheet.welcome')&&!S.onboarded){sync();return} // introductie en instellen niet wegklikken
     const c=$('#cele');if(c){const b=c.querySelector('#cok');if(b)b.click();return}
-    const d=want();if(d<=lvl)return;
-    if(d===3&&lvl>=1){menuSub=false;openMenu();return} // scherm uit het menu: terug naar het menu
-    if(d===2){sync();return} // in het menu blijven: alleen het kruisje sluit het menu
+    if(want()<=lvl)return;
+    if(isSub()){menuSub=false;openMenu();return} // scherm uit het menu: terug naar het menu
+    if(isMenu()){sync();return} // in het menu blijven: alleen het kruisje sluit het menu
     $('#layer').innerHTML='';render()});
 })();
 // ---- achtergrond vastzetten zolang er een venster open is ----
