@@ -1310,7 +1310,7 @@ const BOL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFcAAABXCAYAAABxyNlsAAB
 const themeOf=()=>S.theme==='light'||S.theme==='dark'?S.theme:'auto';
 function applyTheme(){const t=themeOf(),r=document.documentElement;if(t==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);
   const dk=t==='dark'||(t==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.querySelectorAll('meta[name=theme-color]').forEach(m=>{if(t==='auto'){m.setAttribute('content',m.getAttribute('media').includes('dark')?'#0F0F10':'#E6E6E8')}else m.setAttribute('content',dk?'#0F0F10':'#E6E6E8')})}
-const APP_VERSION='7.2',APP_DATE='6 december 2026',APP_BUILD='2026-12-08u';
+const APP_VERSION='7.2',APP_DATE='6 december 2026',APP_BUILD='2026-12-08v';
 // niet inzoomen: knijpen (iOS) en dubbeltikken tegenhouden
 ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
@@ -3221,8 +3221,12 @@ let swipeAt=0;
 (function(){let lvl=0,skip=0;
   const open=()=>!!($('#layer').firstElementChild||$('#cele'));
   const want=()=>{if(!open())return 0;if($('#layer .sheet.menu'))return 2;if(menuSub||$('#layer #mback'))return 3;return 1};
+  // De bovenste stap pas zetten als het menu echt in beeld is: de iPhone maakt bij terugvegen een schermafdruk van de vorige stap.
+  // Zo laat terugvegen het menu zien in plaats van een paar seconden het hoofdscherm.
+  let tm=0;
   const sync=()=>{if(!open())menuSub=false;const d=want();
-    if(d>lvl){try{for(let k=lvl+1;k<=d;k++)history.pushState({jt:k},'');lvl=d}catch(e){}}
+    if(d>lvl){const nu=(lvl===0&&d>=2)?d-1:d;try{for(let k=lvl+1;k<=nu;k++)history.pushState({jt:k},'');lvl=nu}catch(e){}
+      if(nu<d){clearTimeout(tm);tm=setTimeout(()=>requestAnimationFrame(()=>{if(want()>lvl)sync()}),450)}}
     else if(d<lvl){const n=lvl-d;lvl=d;skip++;try{history.go(-n)}catch(e){skip--}}};
   new MutationObserver(sync).observe($('#layer'),{childList:true});new MutationObserver(sync).observe(document.body,{childList:true});
   window.addEventListener('popstate',ev=>{const nu=(ev.state&&ev.state.jt)||0;if(skip){skip--;lvl=nu;return}lvl=nu;
