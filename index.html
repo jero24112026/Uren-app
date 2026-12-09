@@ -1316,7 +1316,7 @@ const BOL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFcAAABXCAYAAABxyNlsAAB
 const themeOf=()=>S.theme==='light'||S.theme==='dark'?S.theme:'auto';
 function applyTheme(){const t=themeOf(),r=document.documentElement;if(t==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);
   const dk=t==='dark'||(t==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.querySelectorAll('meta[name=theme-color]').forEach(m=>{if(t==='auto'){m.setAttribute('content',m.getAttribute('media').includes('dark')?'#0F0F10':'#E6E6E8')}else m.setAttribute('content',dk?'#0F0F10':'#E6E6E8')})}
-const APP_VERSION='7.2',APP_DATE='6 december 2026',APP_BUILD='2026-12-09c';
+const APP_VERSION='7.2',APP_DATE='6 december 2026',APP_BUILD='2026-12-09d';
 // niet inzoomen: knijpen (iOS) en dubbeltikken tegenhouden
 ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
@@ -2265,6 +2265,8 @@ document.addEventListener('visibilitychange',()=>{if(!S.lock||!S.lock.on)return;
 // Alleen goedgekeurde telefoons mogen via de server uren mailen, back-ups sturen en meldingen krijgen.
 const actMailOk=m=>/^[^@\s]+@jobtrans\.nl$/i.test(String(m||'').trim());
 function actDue(){return S.onboarded&&canPost()&&!S.wk&&(!S.actLater||Date.now()-S.actLater>3*864e5)}
+// wacht tot het opstartscherm en het codescherm weg zijn (en er geen ander venster open staat), dan pas het activeerscherm tonen
+function actWacht(n=0){if(!actDue()||n>600)return;if(document.getElementById('splash')||$('#lockv')||$('#layer').innerHTML||document.hidden){setTimeout(()=>actWacht(n+1),700);return}setTimeout(()=>{if(actDue()&&!$('#lockv')&&!$('#layer').innerHTML)openActivate();else actWacht(n+1)},500)}
 function openActivate(na){if(!canPost()||$('#actv'))return;const el=document.createElement('div');el.id='actv';el.className='veil pop actv';
   const start=actMailOk(S.wkMail)?S.wkMail:actMailOk(S.myMail)?S.myMail:'';let stap=null;
   el.innerHTML=`<div class="sheet eompop actpop" role="dialog" aria-modal="true" aria-labelledby="actt"><div class="eic" aria-hidden="true">🔑</div><h2 id="actt">${esc(tr('JobTijd activeren'))}</h2>
@@ -3303,7 +3305,7 @@ try{if(S.lock&&S.lock.on)lockShow(true)}catch(e){}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(p=>{if(!p)navigator.storage.persist().catch(()=>{})}).catch(()=>{})}catch(e){}
 setTimeout(()=>{pushCheck();try{if(/[?&]bron=push/.test(location.search)){history.replaceState(null,'',location.pathname);if(!(S.lock&&S.lock.on&&$('#lockv')))setTimeout(()=>{if(!$('#layer').innerHTML)openNewsAll()},800)}}catch(e){}},2500);
 try{history.scrollRestoration='manual'}catch(e){}scrollTo(0,0);
-if(window.STANDALONE&&!S.onboarded&&!(S.name&&S.feed))openWelcome();else{autoRef();setTimeout(autoWeer,4000);if(newsDue())openNews();else if(actDue())setTimeout(()=>{if(!$('#layer').innerHTML&&!$('#lockv'))openActivate()},900);else if(featDue())featPop();else if(celebDue())celebAuto();else if(ziekDue())ziekPop();else if(prevDue())prevPop();else if(vmeeDue())vmeePop();else if(gapDue())gapPop();else if(mijlDue())mijlPop();else if(jaarDue())jaarPop();else eomPop()}
+if(window.STANDALONE&&!S.onboarded&&!(S.name&&S.feed))openWelcome();else{autoRef();setTimeout(autoWeer,4000);if(newsDue())openNews();else if(actDue())actWacht();else if(featDue())featPop();else if(celebDue())celebAuto();else if(ziekDue())ziekPop();else if(prevDue())prevPop();else if(vmeeDue())vmeePop();else if(gapDue())gapPop();else if(mijlDue())mijlPop();else if(jaarDue())jaarPop();else eomPop()}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){autoRef();autoWeer();if(!$('#layer').firstElementChild)render()}});
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
