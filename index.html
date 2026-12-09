@@ -1233,6 +1233,15 @@ html[lang=en] .row.now .d::after,html[lang=en] .bl.today::after,html[lang=en] .b
 .actlbl{display:grid;gap:6px;font-weight:600;font-size:14px}
 .actcode{font:700 28px/1 var(--display);letter-spacing:.4em;text-align:center;padding:12px 8px;border-radius:14px}
 .actinfo{text-align:center}.actmsg{min-height:1.2em;margin:0;color:var(--danger,#B00016);font-weight:600;text-align:center}.actmsg.ok{color:var(--green,#1E8E3E)}
+.bh{display:grid;gap:14px}.bhc{display:grid;gap:10px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.bhc h3{margin:0;font:700 16px var(--display)}.bhc label{display:grid;gap:6px;font-weight:600;font-size:14px}.bhc textarea{resize:vertical;min-height:70px}
+.bhr{display:flex;gap:8px;flex-wrap:wrap}.bhst{margin:0;font-size:14px;min-height:1em}.bhst.bh-ok{color:var(--green,#1E8E3E);font-weight:600}.bhst.bh-bad{color:var(--danger,#B00016);font-weight:600}
+.bhc input[type=password]{width:100%;box-sizing:border-box;font:16px var(--font);padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--fg) 5%,var(--surface));color:var(--fg)}
+.bhseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:color-mix(in srgb,var(--fg) 7%,var(--surface))}
+.bhseg button{min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--muted);font:600 14px var(--font)}.bhseg button.on{background:var(--surface);color:var(--fg);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.bhvb{display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:start;padding:12px;border-radius:16px;background:color-mix(in srgb,var(--fg) 7%,var(--surface))}
+.bhvb img{width:36px;height:36px;border-radius:8px}.bhvb b{font-size:15px}.bhvb p{margin:2px 0 0;font-size:14px;overflow-wrap:anywhere}
+.bhlog{list-style:none;margin:0;padding:0;display:grid;gap:8px}.bhlog li{display:grid;gap:2px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);font-size:14px}.bhlog li small{color:var(--muted)}
 </style>
 
 </head>
@@ -1316,7 +1325,7 @@ const BOL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFcAAABXCAYAAABxyNlsAAB
 const themeOf=()=>S.theme==='light'||S.theme==='dark'?S.theme:'auto';
 function applyTheme(){const t=themeOf(),r=document.documentElement;if(t==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);
   const dk=t==='dark'||(t==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.querySelectorAll('meta[name=theme-color]').forEach(m=>{if(t==='auto'){m.setAttribute('content',m.getAttribute('media').includes('dark')?'#0F0F10':'#E6E6E8')}else m.setAttribute('content',dk?'#0F0F10':'#E6E6E8')})}
-const APP_VERSION='7.2',APP_DATE='6 december 2026',APP_BUILD='2026-12-09d';
+const APP_VERSION='7.2',APP_DATE='6 december 2026',APP_BUILD='2026-12-09e';
 // niet inzoomen: knijpen (iOS) en dubbeltikken tegenhouden
 ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
@@ -2037,6 +2046,7 @@ function openMenu(){
   ${it('m-set',`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/></svg>`,'Instellingen','Over jou, contract, reistijd en weergave')}
   ${it('m-bk',`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z M12 17v-6M9.5 13.5L12 11l2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,'Back-up','Uren bewaren of terugzetten')}
   </div>
+  ${S.isBeheer&&S.wk?`<b class="lkh">Beheer</b><div class="mlist">${it('m-beh',`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg>`,'Beheer','Meldingen versturen en foutenlogboek')}</div>`:''}
   <b class="lkh">Hulp</b><div class="mlist">
   ${it('m-help',`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,'Help en ondersteuning','Veelgestelde vragen, idee of probleem melden')}
   ${it('m-intro',`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>`,'Uitleg bekijken','De korte uitleg van de app')}
@@ -2059,6 +2069,7 @@ function openMenu(){
   $('#m-arch').onclick=sub(openArchive);
   $('#m-log').onclick=sub(()=>openLog());
   $('#m-year').onclick=sub(()=>openYear());
+  if($('#m-beh'))$('#m-beh').onclick=sub(openBeheer);
   {const mf=$('#mfoot'),go=sub(openAbout);mf.onclick=go;mf.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go()}}}
   menuRij();
 }
@@ -2123,7 +2134,7 @@ const canPost=()=>!!(window.PROXY&&window.STANDALONE);
 async function postW(pad,body){const r=await fetch(window.PROXY.replace(/\/?$/,'/')+pad,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(wkBody(body))});if(!r.ok){wk401(r);throw new Error(await r.text().catch(()=>'')||('fout '+r.status))}return true}
 // sleutel van deze telefoon (na activeren) meesturen; bij 'niet geactiveerd' het activeerscherm openen
 const wkBody=b=>S.wk?{...b,sleutel:S.wk}:b;
-function wk401(r){if(r.status!==401)return;if(S.wk){delete S.wk;save()}setTimeout(()=>openActivate(),400)}
+function wk401(r){if(r.status!==401)return;if(S.wk){delete S.wk;delete S.isBeheer;save()}setTimeout(()=>openActivate(),400)}
 const errTxt=e=>{const m=String(e&&e.message||'').slice(0,140);return m&&!/fetch|network|load/i.test(m)?m:'Geen verbinding. Heb je internet?'};
 // ---- 1. teller op het app-icoon: gewerkte dagen die nog bevestigd moeten worden ----
 function badgeCount(){const td=tdKey(),d=new Date(now.getFullYear(),now.getMonth()-1,1),from=key(d.getFullYear(),d.getMonth(),1);let n=0;
@@ -2288,13 +2299,52 @@ function openActivate(na){if(!canPost()||$('#actv'))return;const el=document.cre
       const b=$('#actok');b.disabled=true;b.textContent=tr('Controleren…');msg('');
       try{const j=await postJ('activeer/check',{mail:stap.mail,code:v,tot:stap.tot,bewijs:stap.bewijs},true);
         S.wk=j.sleutel;S.wkMail=stap.mail;delete S.actLater;if(!S.myMail)S.myMail=stap.mail;save();lgAdd('inst','JobTijd geactiveerd met '+stap.mail);save();
-        dicht();okPill('JobTijd is geactiveerd');settingsActRow();if(typeof na==='function')setTimeout(na,400)}
+        dicht();okPill('JobTijd is geactiveerd');settingsActRow();beheerCheckIk();if(typeof na==='function')setTimeout(na,400)}
       catch(e){msg(errTxt(e));buzz();b.disabled=false;b.textContent=tr('Activeren');c.select()}};
     c.oninput=()=>{c.value=c.value.replace(/\D/g,'').slice(0,6);if(c.value.length===6)ok()};
     $('#actok').onclick=ok;$('#actnw').onclick=()=>{msg('');stap1()}};
   stap1()}
 function actRowHtml(){const on=!!S.wk;return `<div class="stog lkcode"><span><b>${tr('Activering')}</b><small>${on?esc(tr('Actief met')+' '+maskMail(S.wkMail||'')):esc(tr('Nog niet geactiveerd: mailen, back-ups en meldingen werken pas na activeren'))}</small></span><button type="button" class="chip" id="sact">${tr(on?'Opnieuw':'Activeren')}</button></div>`}
 function settingsActRow(){const w=$('#sactw');if(!w)return;w.innerHTML=actRowHtml();const b=w.querySelector('#sact');if(b)b.onclick=()=>openActivate(()=>{settingsActRow();settingsPushRow&&settingsPushRow()})}
+// ---- beheer: alleen zichtbaar en bruikbaar op de telefoon van de beheerder ----
+// De worker controleert zelf ook: de sleutel van deze telefoon moet bij BEHEER_MAIL horen, plus het beheerwachtwoord.
+function beheerCheckIk(){if(!S.wk||!canPost())return;postJ('beheer/ik',{},true).then(j=>{const b=!!(j&&j.beheer);if(b!==!!S.isBeheer){S.isBeheer=b;save()}}).catch(()=>{})}
+function openBeheer(){
+  const VB={update:['JobTijd is bijgewerkt','Er staat een nieuwe versie klaar. Open de app om te zien wat er nieuw is.'],storing:['Planning werkt weer','Het ophalen van je planning werkt weer. Open de app om bij te werken.'],maand:['Vergeet je uren niet','Het is het einde van de maand. Bevestig je dagen en verstuur je uren.']};
+  const SOORT={'send':'Uren mailen','backup':'Back-up mailen','bericht':'Bericht','herstel':'Herstelcode','herstel/check':'Herstelcode controleren','activeer':'Activeren','activeer/check':'Activeringscode','planning':'Planning ophalen','push/aan':'Meldingen aanzetten','push/aantal':'Beheer','push/stuur':'Melding versturen','beheer/log':'Beheer','beheer/log/wis':'Beheer','meldingen':'Meldingen','automatisch':'Automatische melding','mailkoppeling':'Mailkoppeling'};
+  let ww='';try{ww=sessionStorage.getItem('jt-ww')||''}catch(e){}
+  $('#layer').innerHTML=sheetBack('Beheer',`<div class="bh">
+    <p class="hint">Alleen jij ziet dit. Na 5 keer een verkeerd wachtwoord zit beheer 15 minuten op slot.</p>
+    <section class="bhc"><label>Beheerwachtwoord<input type="password" id="bhww" autocomplete="current-password" placeholder="Het wachtwoord uit Cloudflare" value="${esc(ww)}"></label>
+      <div class="bhr"><button type="button" class="btn ghost" id="bhtel">Aantal ontvangers</button></div><p class="bhst" id="bhtst"></p></section>
+    <section class="bhc"><h3>Melding versturen</h3>
+      <div class="bhr"><button type="button" class="chip" data-bv="update">Nieuwe versie</button><button type="button" class="chip" data-bv="storing">Storing opgelost</button><button type="button" class="chip" data-bv="maand">Uren versturen</button></div>
+      <div class="bhseg" role="group" aria-label="Naar wie"><button type="button" data-bd="ik" class="on">Alleen naar mezelf</button><button type="button" data-bd="iedereen">Iedereen</button></div>
+      <label>Titel<input type="text" id="bht" maxlength="60" placeholder="Bijvoorbeeld: JobTijd is bijgewerkt"></label>
+      <label>Tekst<textarea id="bhx" maxlength="180" rows="3" placeholder="Wat is er nieuw of wat moet je doen? Houd het kort."></textarea></label>
+      <div class="bhvb" aria-hidden="true"><img src="icon-192.png" alt=""><div><b id="bhvt">JobTijd</b><p id="bhvx">Je tekst verschijnt hier.</p></div></div>
+      <button type="button" class="btn" id="bhgo">Versturen naar mezelf</button><p class="bhst" id="bhsst" role="status" aria-live="polite"></p></section>
+    <section class="bhc"><h3>Foutenlogboek</h3><p class="hint">De laatste 50 fouten van de server, zonder namen of uren.</p>
+      <div class="bhr"><button type="button" class="btn ghost" id="bhlog">Bekijken</button><button type="button" class="btn ghost" id="bhwis" hidden>Wissen</button></div><p class="bhst" id="bhlst"></p><ul class="bhlog" id="bhl"></ul></section></div>`);
+  wireBack();
+  const st=(id,t,c)=>{const e=$(id);e.textContent=t;e.className='bhst'+(c?' bh-'+c:'')};
+  const post=async(pad,b)=>{const w=$('#bhww').value;try{sessionStorage.setItem('jt-ww',w)}catch(e){}return postJ(pad,{...b,wachtwoord:w},true)};
+  let doel='ik',zeker=false;
+  const upd=()=>{$('#bhvt').textContent=$('#bht').value||'JobTijd';$('#bhvx').textContent=$('#bhx').value||'Je tekst verschijnt hier.';zeker=false;const b=$('#bhgo');b.className='btn';b.textContent=doel==='ik'?'Versturen naar mezelf':'Versturen naar iedereen'};
+  $('#bht').oninput=upd;$('#bhx').oninput=upd;
+  document.querySelectorAll('[data-bv]').forEach(b=>b.onclick=()=>{const[t,x]=VB[b.dataset.bv];$('#bht').value=t;$('#bhx').value=x;upd()});
+  document.querySelectorAll('[data-bd]').forEach(b=>b.onclick=()=>{doel=b.dataset.bd;document.querySelectorAll('[data-bd]').forEach(x=>x.classList.toggle('on',x===b));upd()});
+  $('#bhtel').onclick=async()=>{st('#bhtst','Bezig…');try{const j=await post('push/aantal',{});st('#bhtst',(j.aantal===1?'1 telefoon heeft meldingen aan':j.aantal+' telefoons hebben meldingen aan')+(typeof j.ik==='number'?` (waarvan ${j.ik} van jou)`:''),'ok')}catch(e){st('#bhtst',errTxt(e),'bad')}};
+  $('#bhgo').onclick=async()=>{const t=$('#bht').value.trim(),x=$('#bhx').value.trim();if(!t||!x){st('#bhsst','Vul een titel en een tekst in.','bad');return}
+    const b=$('#bhgo');if(!zeker&&doel!=='ik'){zeker=true;b.className='btn danger';b.textContent='Zeker weten? Iedereen krijgt deze melding. Tik nog een keer';return}
+    b.disabled=true;b.textContent='Bezig met versturen…';
+    try{const j=await post('push/stuur',{titel:t,tekst:x,doel});st('#bhsst',`Verstuurd naar ${j.ok} van ${j.totaal} telefoon${j.totaal===1?'':'s'}.`+(j.weg?` ${j.weg} oude aanmelding${j.weg===1?'':'en'} opgeruimd.`:'')+(j.mis?` ${j.mis} mislukt${j.reden?' (reden: '+j.reden+')':''}.`:''),j.mis&&!j.ok?'bad':'ok');if(j.ok)okPill('Melding verstuurd')}
+    catch(e){st('#bhsst',errTxt(e),'bad')}b.disabled=false;upd()};
+  const toon=l=>{const ul=$('#bhl');ul.innerHTML='';$('#bhwis').hidden=!l.length;if(!l.length){st('#bhlst','Geen fouten. Mooi zo!','ok');return}st('#bhlst',l.length===1?'1 regel':l.length+' regels');
+    l.forEach(r=>{const li=document.createElement('li');li.innerHTML='<small></small><b></b><span></span>';li.children[0].textContent=new Date(r.t).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});li.children[1].textContent=SOORT[r.s]||r.s;li.children[2].textContent=r.x;ul.appendChild(li)})};
+  $('#bhlog').onclick=async()=>{st('#bhlst','Bezig…');try{toon((await post('beheer/log',{})).log||[])}catch(e){st('#bhlst',errTxt(e),'bad')}};
+  let wz=false;$('#bhwis').onclick=async()=>{const b=$('#bhwis');if(!wz){wz=true;b.textContent='Zeker weten?';return}wz=false;b.textContent='Wissen';try{toon((await post('beheer/log/wis',{})).log||[])}catch(e){st('#bhlst',errTxt(e),'bad')}};
+}
 // ---- grapje: trek de hoofdpagina naar beneden en het logo gaat rollen ----
 (function(){let y0=0,x0=0,aan=false,trek=false,p=0,reeks=0,laatst=0;const DREMPEL=80;
   const kan=()=>!S.noFun&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)&&!$('#layer').innerHTML&&!$('#lockv')&&!document.getElementById('splash')&&(window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0)<=0;
@@ -3301,6 +3351,7 @@ try{let ch=0;for(const k in S.plans){const p=S.plans[k];if(!p)continue;if(p.bloc
 try{lSnap=lgSnap();if(!S.log){S.log=[{t:Date.now(),c:'app',txt:'Logboek gestart'}];try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}catch(e){}
 try{document.documentElement.lang=S.lang||'nl'}catch(e){}
 try{if(S.lock&&S.lock.on)lockShow(true)}catch(e){}
+setTimeout(()=>{try{beheerCheckIk()}catch(e){}},5000);
 // vraag de telefoon de gegevens van JobTijd niet op te ruimen bij weinig opslagruimte
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(p=>{if(!p)navigator.storage.persist().catch(()=>{})}).catch(()=>{})}catch(e){}
 setTimeout(()=>{pushCheck();try{if(/[?&]bron=push/.test(location.search)){history.replaceState(null,'',location.pathname);if(!(S.lock&&S.lock.on&&$('#lockv')))setTimeout(()=>{if(!$('#layer').innerHTML)openNewsAll()},800)}}catch(e){}},2500);
