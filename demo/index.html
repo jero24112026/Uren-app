@@ -1373,7 +1373,7 @@ const BOL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFcAAABXCAYAAABxyNlsAAB
 const themeOf=()=>S.theme==='light'||S.theme==='dark'?S.theme:'auto';
 function applyTheme(){const t=themeOf(),r=document.documentElement;if(t==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);
   const dk=t==='dark'||(t==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.querySelectorAll('meta[name=theme-color]').forEach(m=>{if(t==='auto'){m.setAttribute('content',m.getAttribute('media').includes('dark')?'#0F0F10':'#E6E6E8')}else m.setAttribute('content',dk?'#0F0F10':'#E6E6E8')})}
-const APP_VERSION='7.2',APP_DATE='6 december 2026',APP_BUILD='2026-12-10b';
+const APP_VERSION='7.2',APP_DATE='6 december 2026',APP_BUILD='2026-12-10c';
 // niet inzoomen: knijpen (iOS) en dubbeltikken tegenhouden
 ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
@@ -2955,7 +2955,7 @@ async function exportXlsxNL(){
   if(!S.name)toast('Tip: vul je naam in via ⚙, dan staat die in de Excel.');
   const n=daysIn(Y,M),maand=MAANDEN[M][0].toUpperCase()+MAANDEN[M].slice(1);
   const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('Blad1',{pageSetup:{paperSize:9,orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:1}});
-  ws.columns=[{width:27.71},{width:9.57},{width:9.14},{width:9.14},{width:9.14},{width:9.14},{width:11.71},{width:45.14}];
+  ws.columns=[{width:27.71},{width:9.57},{width:9.14},{width:9.14},{width:9.14},{width:9.14},{width:11.71},{width:45.14},{width:3},{width:11.71}];
   const LIGHT={name:'Calibri Light',size:11},CAL={name:'Calibri',size:11};
   const GREEN={type:'pattern',pattern:'solid',fgColor:{argb:'FFE2EFDA'}},YEL={type:'pattern',pattern:'solid',fgColor:{argb:'FFFFE699'}};
   const bd=(l,r,t,b)=>({left:l?{style:l}:undefined,right:r?{style:r}:undefined,top:t?{style:t}:undefined,bottom:b?{style:b}:undefined});
@@ -2977,8 +2977,10 @@ async function exportXlsxNL(){
   // kolomkoppen rij 5
   const a5=ws.getCell('A5');a5.value={formula:'B2',result:maand};a5.font={...LIGHT,bold:true};a5.fill=YEL;a5.alignment={horizontal:'left'};a5.border=bd('medium','thin','medium',null);
   ['Starttijd','Eindtijd','Subtotaal','Pauze','Totaal','Reistijd','Bijzonderheden'].forEach((t,i)=>{const c=ws.getCell(5,i+2);c.value=t;c.font={...CAL,bold:true};c.alignment={horizontal:'center'};c.border=bd('thin',i===6?'medium':'thin','medium',null)});
+  {const c=ws.getCell(5,10);c.value='Overuren';c.font={...CAL,bold:true};c.alignment={horizontal:'center'};c.border=bd('medium','medium','medium',null)}
+  const OV='0.00;-0.00;""';
   // dagen
-  let sD=0,sP=0,sF=0,sG=0;
+  let sD=0,sP=0,sF=0,sG=0,sO=0;
   for(let d=1;d<=n;d++){
     const r=5+d,e=S.entries[key(Y,M,d)],c=calc(e),dow=new Date(Y,M,d).getDay(),bot=(dow===6||d===n)?'medium':'thin',top=d===1?'medium':'thin';
     const a=ws.getCell(r,1);a.value=new Date(Date.UTC(Y,M,d));a.numFmt='[$-F800]dddd\\,\\ mmmm\\ dd\\,\\ yyyy';a.font=LIGHT;a.alignment={horizontal:'left'};a.border=bd('medium','thin',top,bot);
@@ -2991,6 +2993,7 @@ async function exportXlsxNL(){
       else{cell.fill=GREEN;if(vals[col]!==null&&vals[col]!==undefined)cell.value=vals[col]}
     }
     ws.getCell(r,8).numFmt='General';
+    {const ov=r2(Math.max(0,c.tot+c.t-8)),o=ws.getCell(r,10);o.value={formula:`MAX(0,F${r}+G${r}-8)`,result:ov};o.font=CAL;o.alignment={horizontal:'center'};o.numFmt=OV;o.border=bd('medium','medium',top,bot);sO+=ov}
     sD+=c.sub;sP+=c.p;sF+=c.tot;sG+=c.t;
   }
   // totaalrij
@@ -2998,6 +3001,7 @@ async function exportXlsxNL(){
   const ta=ws.getCell(tr,1);ta.value='Totaal';ta.font={...CAL,bold:true};ta.alignment={horizontal:'left'};
   for(let col=1;col<=8;col++)ws.getCell(tr,col).border=bd(col===1?'medium':(col>=4?'thin':null),col===8?'medium':null,null,'medium');
   [[4,'D',sD],[5,'E',sP],[6,'F',sF],[7,'G',sG]].forEach(([col,L,v])=>{const c=ws.getCell(tr,col);c.value={formula:`SUM(${L}6:${L}${tr-1})`,result:r2(v)};c.font={...CAL,bold:true};c.numFmt='0.00';c.alignment={horizontal:'center'}});
+  {const o=ws.getCell(tr,10);o.value={formula:`SUM(J6:J${tr-1})`,result:r2(sO)};o.font={...CAL,bold:true};o.numFmt='0.00';o.alignment={horizontal:'center'};o.border=bd('medium','medium',null,'medium')}
   const buf=await wb.xlsx.writeBuffer();
   const fname=`Urenregistratie_${maand}_${Y}.xlsx`;
   const due=monthTotals().due;
