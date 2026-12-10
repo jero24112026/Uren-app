@@ -1373,7 +1373,7 @@ const BOL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFcAAABXCAYAAABxyNlsAAB
 const themeOf=()=>S.theme==='light'||S.theme==='dark'?S.theme:'auto';
 function applyTheme(){const t=themeOf(),r=document.documentElement;if(t==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);
   const dk=t==='dark'||(t==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.querySelectorAll('meta[name=theme-color]').forEach(m=>{if(t==='auto'){m.setAttribute('content',m.getAttribute('media').includes('dark')?'#0F0F10':'#E6E6E8')}else m.setAttribute('content',dk?'#0F0F10':'#E6E6E8')})}
-const APP_VERSION='7.2',APP_DATE='6 december 2026',APP_BUILD='2026-12-10a';
+const APP_VERSION='7.2',APP_DATE='6 december 2026',APP_BUILD='2026-12-10b';
 // niet inzoomen: knijpen (iOS) en dubbeltikken tegenhouden
 ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
@@ -2458,6 +2458,11 @@ function openVerhuisOud(){
     try{const c=await vhVerstuur();const v=$('#vhcode');v.hidden=false;v.innerHTML=`<span class="vhc">${c}</span><small>Geldig tot ${new Date(Date.now()+15*60000).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}. Schrijf hem op of maak een schermafbeelding.</small>`;b.textContent='Nieuwe code maken';lgAdd('inst','Verhuiscode gemaakt');save()}
     catch(e){toast(errTxt(e));b.textContent='Maak verhuiscode'}b.disabled=false}}
 function openVerhuisNieuw(terug){
+  const losSafari=isIOS&&!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
+  if(losSafari){const w=`<div class="vh"><p><b>Zet JobTijd eerst op je beginscherm.</b> Tik onderin op <b>Deel</b> (het vierkantje met pijltje) en kies <b>Zet op beginscherm</b>. Open de app daarna vanaf je beginscherm en vul dáár je verhuiscode in.</p><p class="lkwarn">Gegevens die je hier in Safari ophaalt, komen niet in de app op je beginscherm. Een verhuiscode werkt maar één keer.</p></div>`;
+    if(terug){$('#layer').innerHTML=sheetBack('Verhuiscode',w);wireBack()}
+    else{$('#layer').innerHTML=`<div class="veil pop" id="veil"><div class="sheet eompop" role="dialog" aria-modal="true" aria-label="Verhuiscode"><div class="eic" aria-hidden="true">📲</div><h2>Eerst op je beginscherm</h2>${w}<button type="button" class="link muted" id="vhnee">Sluiten</button></div></div>`;$('#vhnee').onclick=()=>{$('#layer').innerHTML='';openWelcome()}}
+    return}
   const html=`<div class="vh"><p>Vul de verhuiscode in die je in de <b>oude</b> JobTijd hebt gemaakt (via de oranje balk onderin, of Menu → Back-up). Je uren, instellingen en het Excel-archief komen dan mee.</p>
     ${S.onboarded?'<p class="lkwarn">Let op: dit vervangt de gegevens die nu in deze app staan.</p>':''}
     <input id="vhin" class="actcode vhin" autocapitalize="characters" autocorrect="off" autocomplete="off" maxlength="9" placeholder="XXXX-XXXX" aria-label="Verhuiscode">
