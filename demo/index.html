@@ -1499,7 +1499,7 @@ const BOL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFcAAABXCAYAAABxyNlsAAB
 const themeOf=()=>S.theme==='light'||S.theme==='dark'?S.theme:'auto';
 function applyTheme(){const t=themeOf(),r=document.documentElement;if(t==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);
   const dk=t==='dark'||(t==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.querySelectorAll('meta[name=theme-color]').forEach(m=>{if(t==='auto'){m.setAttribute('content',m.getAttribute('media').includes('dark')?'#0F0F10':'#E6E6E8')}else m.setAttribute('content',dk?'#0F0F10':'#E6E6E8')})}
-const APP_VERSION='7.2',APP_DATE='6 december 2026',APP_BUILD='2026-12-13a';
+const APP_VERSION='7.2',APP_DATE='6 december 2026',APP_BUILD='2026-12-13b';
 // niet inzoomen: knijpen (iOS) en dubbeltikken tegenhouden
 ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
@@ -1704,10 +1704,10 @@ const infK=(id,t)=>`<button type="button" class="inf" data-inf="${id}" aria-expa
 const infX=(id,t)=>`<p class="infx" id="inf-${id}" hidden>${t}</p>`;
 document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('.inf');if(!b)return;ev.preventDefault();ev.stopPropagation();const x=document.getElementById('inf-'+b.dataset.inf);if(!x)return;x.hidden=!x.hidden;b.setAttribute('aria-expanded',String(!x.hidden));b.classList.toggle('on',!x.hidden)},true);
 // ---- slim vrij plannen: zo lang mogelijk vrij met zo weinig mogelijk vakantiedagen ----
-// Verborgen functie: houd de balk "Agenda · maand" 2 seconden vast.
-(function(){let tm=0,x0=0,y0=0,b=null;const stop=()=>{clearTimeout(tm);tm=0;if(b)b.classList.remove('vphold');b=null};
-  document.addEventListener('pointerdown',ev=>{const t=ev.target.closest&&ev.target.closest('.sectb[data-cal]');if(!t)return;b=t;x0=ev.clientX;y0=ev.clientY;
-    tm=setTimeout(()=>{if(!b)return;b.classList.add('vphold');setTimeout(()=>{if(!b)return;lpAt=Date.now();stop();try{if(!S.noVib&&navigator.vibrate)navigator.vibrate([20,40,60])}catch(e){}openVrijPlan()},1200)},800)});
+// Verborgen functie: houd de balk "Agenda · maand" 4 seconden vast.
+(function(){let tm=0,x0=0,y0=0,b=null,t0=0;const stop=()=>{clearTimeout(tm);tm=0;if(b){b.classList.remove('vphold');if(Date.now()-t0>700)lpAt=Date.now()}b=null};
+  document.addEventListener('pointerdown',ev=>{const t=ev.target.closest&&ev.target.closest('.sectb[data-cal]');if(!t)return;b=t;t0=Date.now();x0=ev.clientX;y0=ev.clientY;
+    tm=setTimeout(()=>{if(!b)return;b.classList.add('vphold');setTimeout(()=>{if(!b)return;lpAt=Date.now();stop();try{if(!S.noVib&&navigator.vibrate)navigator.vibrate([20,40,60])}catch(e){}openVrijPlan()},1200)},2800)});
   document.addEventListener('pointermove',ev=>{if(b&&Math.hypot(ev.clientX-x0,ev.clientY-y0)>12)stop()});
   ['pointerup','pointercancel','scroll'].forEach(e=>document.addEventListener(e,stop,{passive:true}));
   document.addEventListener('contextmenu',ev=>{if(ev.target.closest&&ev.target.closest('.sectb[data-cal]'))ev.preventDefault()});})();
