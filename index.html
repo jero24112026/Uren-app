@@ -769,8 +769,18 @@ a.alhgo{text-decoration:none;display:flex;justify-content:center;align-items:cen
 .nmcp{font:600 12px var(--font);border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:99px;padding:5px 10px;cursor:pointer}.nmcp.on{background:var(--ok);border-color:var(--ok);color:#fff}
 .sectb.vphold{animation:vphold 1.2s linear forwards}@keyframes vphold{from{box-shadow:inset 0 0 0 0 color-mix(in srgb,var(--ok) 0%,transparent)}to{box-shadow:inset 0 -4px 0 0 var(--ok)}}
 .sectb{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-.vponb{background:color-mix(in srgb,#2F6FD0 10%,transparent)}
+.vpnm{margin:.2rem 0 .3rem}.vpnm summary{cursor:pointer;color:var(--acc,#F08A24);font-weight:600;font-size:.9rem;padding:.3rem 0}.vpnm ol{margin:.3rem 0 .4rem 1.1rem;padding:0;font-size:.88rem;line-height:1.45}.vpnm .btn{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:.4rem}
+.sgd>summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.sgd>summary::-webkit-details-marker{display:none}
+.sgd>summary .sgch{margin-left:auto;font-size:1.4rem;line-height:1;color:var(--mut);transition:transform .2s}.sgd[open]>summary .sgch{transform:rotate(90deg)}
+.sgd{display:block}.sgd:not([open]){padding-bottom:12px}.sgd:not([open])>summary{border-bottom:0;padding-bottom:0;margin-bottom:0}.sgd>.sgb{display:flex;flex-direction:column;gap:10px;margin-top:10px}.sgd[open]>.sgb{animation:sgOpen .2s ease-out}@keyframes sgOpen{from{opacity:0;transform:translateY(-4px)}}
+.tgh{font-size:1rem;margin:1rem .2rem .4rem}.tgo{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.35rem 0;border-bottom:1px solid var(--line)}.tgo:last-of-type{border-bottom:0}.tgo b{font-size:1.05rem;white-space:nowrap}.tgo span small{display:block;color:var(--muted);font-size:.8rem}.tgo-s b{color:var(--accent)}
+.tgr{display:grid;grid-template-columns:1fr auto;gap:.15rem .6rem;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.tgr:last-of-type{border-bottom:0}.tgr>span:first-child small{display:block;color:var(--mut);font-size:.8rem}
+.tgin{display:flex;align-items:center;gap:.3rem}.tgin input{width:5.5rem;text-align:right;font-size:1.05rem;padding:.45rem .55rem;border:1px solid var(--line);border-radius:10px;background:var(--card,#fff);color:inherit}
+.tgin em{font-style:normal;color:var(--mut);font-size:.85rem}.tgd{grid-column:2;text-align:right;color:var(--mut);font-size:.8rem;min-height:1em}
+.tgat{color:var(--mut);font-size:.85rem;margin:.4rem .2rem .6rem}.vptg{margin:.4rem 0;font-size:.9rem}.vptg small{color:var(--mut)}
 .vpza{margin:.35rem 0 0;padding:.45rem .6rem;border-radius:10px;background:color-mix(in srgb,var(--acc,#F08A24) 12%,transparent);font-size:.86rem;line-height:1.35}
+.vpza.vponb{background:color-mix(in srgb,#2F6FD0 10%,transparent)}
 .vpst{display:flex;align-items:center;justify-content:space-between;gap:10px}.vpst b{display:block}.vpst small{color:var(--muted);font-size:12.5px}
 .stp{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden;flex:none}.stp button{width:44px;height:44px;border:0;background:transparent;font:700 22px/1 var(--font);color:var(--fg);cursor:pointer}.stp button:disabled{opacity:.3}.stp output{min-width:34px;text-align:center;font:800 18px var(--font)}
 .vpsal{margin:0;font-weight:700;color:var(--ok)}.vpsal:empty{display:none}
@@ -1380,6 +1390,67 @@ body:has(#layer .veil) .vhbalk,body:has(#actv) .vhbalk,body:has(#lockv) .vhbalk{
 .vhbalk{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:58;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;text-align:left;padding:12px 14px;border:0;border-radius:16px;background:var(--action,#F07800);color:#1A1A1A;font:600 14px var(--font);box-shadow:0 10px 26px rgba(0,0,0,.28)}
 .vhbalk b{display:block;font-size:15px}.vhbalk small{display:block;font-weight:500;opacity:.85}.vhbalk>span:first-child{font-size:24px}
 .bhtl{list-style:none;margin:0;padding:0;display:grid;gap:6px}.bhtl li{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}.bhtl li>span{flex:1}.bhtl li small{color:var(--muted)}.bhtl .bhx{flex:none}.bhtl .bhx.danger{background:var(--danger,#B00016);color:#fff;border-color:transparent}
+
+/* ---- menu: duidelijker groepen, ook in donker ---- */
+.sheet.menu .lkh[data-g]{display:flex;align-items:center;gap:8px;margin:18px 4px 8px;font-size:12.5px;font-weight:800;letter-spacing:.08em;color:var(--gc)}
+.sheet.menu .lkh[data-g]::before{content:"";width:4px;height:14px;border-radius:2px;background:var(--gc)}
+.sheet.menu [data-g="uren"]{--gc:#E8590C}.sheet.menu [data-g="plan"]{--gc:#2F7FD0}.sheet.menu [data-g="inst"]{--gc:#2E9E5B}.sheet.menu [data-g="beh"]{--gc:#8E5BD0}.sheet.menu [data-g="hulp"]{--gc:#7A6FF0}.sheet.menu [data-g="snel"]{--gc:#8A8A93}
+.sheet.menu .mlist[data-g]{border:0;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.08);border-left:4px solid var(--gc)}
+.sheet.menu .mlist[data-g] .mi{border-bottom:1px solid var(--line)}.sheet.menu .mlist[data-g] .mi:last-child{border-bottom:0}
+.sheet.menu .mlist[data-g] .mi-ic{background:color-mix(in srgb,var(--gc) 15%,transparent);color:var(--gc)}
+.sheet.menu .mi-t b{font-weight:700}.sheet.menu .mi-t small{font-size:12.5px;opacity:.85}
+.sheet.menu .mi-ch{color:var(--gc,var(--muted));opacity:.7}
+:root[data-theme="dark"] .sheet.menu .mlist[data-g] .mi{background:#2A2A2F;border-bottom-color:#38383E}
+:root[data-theme="dark"] .sheet.menu .mlist[data-g]{box-shadow:none}
+:root[data-theme="dark"] .sheet.menu .mlist[data-g] .mi-ic{background:color-mix(in srgb,var(--gc) 24%,transparent);color:color-mix(in srgb,var(--gc) 75%,#fff)}
+:root[data-theme="dark"] .sheet.menu .lkh[data-g]{color:color-mix(in srgb,var(--gc) 75%,#fff)}
+:root[data-theme="dark"] .sheet.menu .mi-t small{color:#A1A1AA}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sheet.menu .mlist[data-g] .mi{background:#2A2A2F;border-bottom-color:#38383E}
+:root:not([data-theme="light"]) .sheet.menu .mlist[data-g]{box-shadow:none}
+:root:not([data-theme="light"]) .sheet.menu .mlist[data-g] .mi-ic{background:color-mix(in srgb,var(--gc) 24%,transparent);color:color-mix(in srgb,var(--gc) 75%,#fff)}
+:root:not([data-theme="light"]) .sheet.menu .lkh[data-g]{color:color-mix(in srgb,var(--gc) 75%,#fff)}
+:root:not([data-theme="light"]) .sheet.menu .mi-t small{color:#A1A1AA}}
+
+/* ---- instellingen: zelfde kleuren-opbouw als het menu ---- */
+.sgd{--gc:#8A8A93;border-left:4px solid var(--gc)}
+.sgd:nth-of-type(1){--gc:#E8590C}.sgd:nth-of-type(2){--gc:#2F7FD0}.sgd:nth-of-type(3){--gc:#2E9E5B}.sgd:nth-of-type(4){--gc:#0E9AA7}.sgd:nth-of-type(5){--gc:#D6336C}.sgd:nth-of-type(6){--gc:#E0A800}.sgd:nth-of-type(7){--gc:#7A6FF0}
+.sgd>summary .mi-ic{background:color-mix(in srgb,var(--gc) 15%,transparent);color:var(--gc)}.sgd>summary .sgch{color:var(--gc);opacity:.75}
+.sgd>summary b{font-weight:700}.sgd>summary small{opacity:.85}
+:root[data-theme="dark"] .sgd{background:#2A2A2F;border-color:#38383E;border-left-color:var(--gc)}
+:root[data-theme="dark"] .sgd>summary .mi-ic{background:color-mix(in srgb,var(--gc) 24%,transparent);color:color-mix(in srgb,var(--gc) 75%,#fff)}
+:root[data-theme="dark"] .sgd>summary small{color:#A1A1AA}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sgd{background:#2A2A2F;border-color:#38383E;border-left-color:var(--gc)}
+:root:not([data-theme="light"]) .sgd>summary .mi-ic{background:color-mix(in srgb,var(--gc) 24%,transparent);color:color-mix(in srgb,var(--gc) 75%,#fff)}
+:root:not([data-theme="light"]) .sgd>summary small{color:#A1A1AA}}
+
+.msrch{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;margin:4px 0 2px;padding:0 12px;height:44px;border-radius:14px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.msrch svg{flex:none;display:block!important;opacity:.8}.msrch input{flex:1;padding:0!important;margin:0!important;min-width:0;border:0;background:transparent;font-size:16px;color:var(--ink,inherit);outline:0;height:100%}
+.msrch:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.sheet.menu.zoekt>.lkh,.sheet.menu.zoekt>.mlist,.sheet.menu.zoekt>.mfoot,.sheet.menu.zoekt>*:not(.sh-top):not(.msrch):not(.msres){display:none}
+.msres{margin-top:8px}.msres .mi-ic{font-size:18px}.msleeg{padding:10px 4px}
+:root[data-theme="dark"] .msrch{background:#2A2A2F;border-color:#38383E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .msrch{background:#2A2A2F;border-color:#38383E}}
+
+/* vakantieweek: een levend strandje */
+.vkart .vk-str{transform-box:view-box;transform-origin:96px 14px;animation:vkDraai 12s linear infinite}
+.vkart .vk-zon{transform-box:view-box;transform-origin:96px 14px;animation:vkGloei 3s ease-in-out infinite alternate}
+.vkart .vk-golf{animation:vkGolf 4s linear infinite}.vkart .vk-golf2{animation:vkGolf 6s linear infinite reverse}
+.vkart .vk-boot{transform-box:view-box;transform-origin:108px 39px;animation:vkDobber 2.6s ease-in-out infinite alternate}
+.vkart .vk-palm{transform-box:view-box;transform-origin:52px 44px;animation:vkWuif 3.2s ease-in-out infinite alternate}
+.vkart .vk-blad{transform-box:view-box;transform-origin:58px 14px;animation:vkBlad 1.6s ease-in-out infinite alternate}
+.vkart .vk-meeuw{animation:vkVlieg 9s linear infinite}
+@keyframes vkDraai{to{transform:rotate(360deg)}}
+@keyframes vkGloei{from{transform:scale(1)}to{transform:scale(1.12)}}
+@keyframes vkGolf{from{transform:translateX(0)}to{transform:translateX(-60px)}}
+@keyframes vkDobber{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(1.5px) rotate(5deg)}}
+@keyframes vkWuif{from{transform:rotate(-2.5deg)}to{transform:rotate(2deg)}}
+@keyframes vkBlad{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+@keyframes vkVlieg{0%{transform:translate(-14px,12px) scaleY(1)}25%{transform:translate(20px,6px) scaleY(.4)}50%{transform:translate(55px,10px) scaleY(1)}75%{transform:translate(90px,5px) scaleY(.4)}100%{transform:translate(130px,9px) scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.vkart *{animation:none!important}}
+.nofun .vkart *{animation:none!important}
+
+/* geen groene/rode plus- en min-tekens meer bij afwijkingen van de planning */
+.bl.dev:not(.today)::after{content:none!important}
 </style>
 
 </head>
@@ -1462,7 +1533,7 @@ const BOL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFcAAABXCAYAAABxyNlsAAB
 const themeOf=()=>S.theme==='light'||S.theme==='dark'?S.theme:'auto';
 function applyTheme(){const t=themeOf(),r=document.documentElement;if(t==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);
   const dk=t==='dark'||(t==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.querySelectorAll('meta[name=theme-color]').forEach(m=>{if(t==='auto'){m.setAttribute('content',m.getAttribute('media').includes('dark')?'#0F0F10':'#E6E6E8')}else m.setAttribute('content',dk?'#0F0F10':'#E6E6E8')})}
-const APP_VERSION='7.2',APP_DATE='6 december 2026',APP_BUILD='2026-12-13d';
+const APP_VERSION='7.2',APP_DATE='13 december 2026',APP_BUILD='2026-12-13k';
 // niet inzoomen: knijpen (iOS) en dubbeltikken tegenhouden
 ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
@@ -1470,7 +1541,7 @@ const MAANDEN=['januari','februari','maart','april','mei','juni','juli','augustu
 const KEY='uren-v1';
 let S={name:'',round:true,deduct:true,entries:{},plans:{},feed:''};
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
-S.plans=S.plans||{};vSnap=vrijSnap();
+S.plans=S.plans||{};if(S.vpSaldo!=null&&!S.tegoed){S.tegoed={vak:(+S.vpSaldo||0)*8,at:Date.now()};delete S.vpSaldo}vSnap=vrijSnap();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 var vSnap;const save=()=>{NLX=true;try{vlogDiff()}catch(e){}try{lgDiff()}catch(e){}NLX=false;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 if(!S.tUnit){for(const k in S.entries){const e=S.entries[k];if(e&&+e.t)e.t=Math.round(e.t/60*100)/100}S.tUnit='h';save()}
@@ -1613,7 +1684,7 @@ function render(){
     const wd=dt.toLocaleDateString(LOC(),{weekday:'short'}).replace('.','');
     let mid;
     if(e&&(e.s||e.e)){const ex=[],dv=devOf(k);if(dv)ex.push(`gepland ${dv.ps}–${dv.pe}`);if(+e.p)ex.push(`pauze ${e.p} min`);if(+e.t)ex.push(`reis ${nl(e.t)} u${c.t!==c.tr?` (${nl(c.t)} gerekend)`:''}`);if(e.n)ex.push(e.n);
-      mid=`${e.s||'--:--'} – ${e.e||'--:--'}${dv?`<em class="devt ${dv.d>0?'up':dv.d<0?'dn':''}">${sgn(dv.d)} u</em>`:''}${ex.length?`<i>${ex.join(' · ').replace(/</g,'&lt;')}</i>`:''}`}
+      mid=`${e.s||'--:--'} – ${e.e||'--:--'}${ex.length?`<i>${ex.join(' · ').replace(/</g,'&lt;')}</i>`:''}`}
     else if(e&&e.fd)mid=`<span class="empty">Feestdag</span>${e.n?`<i>${esc(e.n)}</i>`:''}`;
     else if(e&&e.vrij)mid=`<span class="tag vrij">${e.src==='tvt'?'<span aria-hidden="true">⏱️ </span>TVT':'<span aria-hidden="true">🌴 </span>vrij'}</span><span class="empty">${e.src==='tvt'?'Tijd voor tijd':'Vrije dag'}${+e.h>0?' · '+hh(+e.h):''}</span>${e.n?`<i>${esc(e.n)}</i>`:''}`;
     else if(e&&e.ziek)mid=`<span class="tag ziek"><span aria-hidden="true">🤒 </span>ziek</span><span class="empty">Ziek</span>${e.n?`<i>${esc(e.n)}</i>`:''}`;
@@ -1666,6 +1737,37 @@ const WDN=()=>WST()===0?['zo','ma','di','wo','do','vr','za']:['ma','di','wo','do
 const infK=(id,t)=>`<button type="button" class="inf" data-inf="${id}" aria-expanded="false" aria-controls="inf-${id}" aria-label="Uitleg">i</button>`;
 const infX=(id,t)=>`<p class="infx" id="inf-${id}" hidden>${t}</p>`;
 document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('.inf');if(!b)return;ev.preventDefault();ev.stopPropagation();const x=document.getElementById('inf-'+b.dataset.inf);if(!x)return;x.hidden=!x.hidden;b.setAttribute('aria-expanded',String(!x.hidden));b.classList.toggle('on',!x.hidden)},true);
+// ---- verlof en tegoeden: zelf ingevuld uit Nmbrs (uur beschikbaar) ----
+const TG_SOORT=[['vak','Vakantie-uren','Vakantiedagen in Nmbrs'],['adv','ADV','Arbeidsduurverkorting'],['tvt','TVT','Tijd voor tijd: gespaarde overuren'],['bv','Bijzonder verlof','Kort verzuim, bijzonder verlof']];
+function tg(){return S.tegoed||{}}
+const tgU=u=>(Math.round(u*100)/100).toLocaleString('nl-NL',{maximumFractionDigits:2});
+const tgDagen=()=>Math.max(0,Math.floor((+tg().vak||0)/8));
+const tgDg=u=>{const d=Math.round(u/8*10)/10;return `${d.toLocaleString('nl-NL')} ${Math.abs(d)===1?'dag':'dagen'}`};
+function tgOv(){const y=now.getFullYear(),m=now.getMonth();let jr=0;for(let i=0;i<=m;i++)jr+=ovMaand(y,i);
+  const t=tg(),na=t.at?(()=>{const d=new Date(t.at),k0=key(d.getFullYear(),d.getMonth(),d.getDate());let v=0;for(const k in S.entries)if(k>k0&&k<=tdKey())v+=dagOv(S.entries[k]);return r2(v)})():0;
+  return{maand:ovMaand(y,m),jaar:r2(jr),na,tvt:tvtOn()?tvtYear(y).saldo:null}}
+function tgOvBlok(){const o=tgOv(),t=tg(),u=v=>`${tgU(v)} uur`;
+  return `<h3 class="tgh">⏱️ Extra overuren</h3><section class="sgrp tgov">
+    <div class="tgo"><span>Deze maand</span><b>${u(o.maand)}</b></div>
+    <div class="tgo"><span>Dit jaar</span><b>${u(o.jaar)}</b></div>
+    ${o.tvt!=null?`<div class="tgo"><span>TVT-pot in de app</span><b>${u(o.tvt)}</b></div>`:''}
+    ${t.tvt!=null&&t.at?`<div class="tgo tgo-s"><span>Geschat TVT-tegoed nu ${infK('tgov')}<small>Nmbrs-stand + ${u(o.na)} overuren daarna</small></span><b>${u(r2(+t.tvt+o.na))}</b></div>${infX('tgov','Je TVT uit Nmbrs plus de overuren die je in de app hebt geschreven na het bijwerken. Of overuren als TVT worden bijgeschreven of worden uitbetaald, bepaalt JobTrans; Nmbrs is altijd leidend.')}`:''}
+    <p class="hint">Overuren rekent de app net als in de Excel: alles boven 8 uur per dag, reistijd telt mee.</p></section>`}
+function openTegoed(terug){const t=tg(),f=k=>t[k]==null?'':String(t[k]).replace('.',',');
+  $('#layer').innerHTML=sheetBack('Verlof en tegoeden',`<div class="tgw"><p class="hint">Neem hier over wat Nmbrs zegt bij <b>uur beschikbaar</b>. Dan heb je je tegoeden altijd bij de hand. Slim plannen rekent met je vakantie-uren.</p>
+    <section class="sgrp">${TG_SOORT.map(([k,n,o])=>`<label class="tgr"><span><b>${n}</b><small>${o}</small></span><span class="tgin"><input type="text" inputmode="decimal" id="tg-${k}" value="${f(k)}" placeholder="0" aria-label="${n} in uren"><em>uur</em></span><small class="tgd" id="tgd-${k}">${t[k]!=null&&t[k]!==''?'= '+tgDg(+t[k]):''}</small></label>`).join('')}
+      <label class="tgr"><span><b>Vakantie-uren per jaar ${infK('tgj')}</b><small>Uit je arbeidsovereenkomst</small></span><span class="tgin"><input type="text" inputmode="decimal" id="tg-jaar" value="${f('jaar')}" placeholder="bijv. 200" aria-label="Vakantie-uren per jaar"><em>uur</em></span><small class="tgd" id="tgd-jaar">${t.jaar?'= '+tgDg(+t.jaar):''}</small></label>${infX('tgj','Hoeveel vakantie-uren je elk jaar krijgt. Dit staat in je arbeidsovereenkomst; weet je het niet, vraag het bij HR. Alleen ter info, de app rekent er niet mee.')}
+    </section>
+    <p class="tgat" id="tgat">${t.at?`Bijgewerkt op ${new Date(t.at).toLocaleDateString(LOC(),{day:'numeric',month:'long',year:'numeric'})}`:'Nog niet ingevuld'}${t.min?` · daarna ${t.min} ${t.min===1?'dag':'dagen'} ingepland via Slim plannen`:''}</p>
+    ${tgOvBlok()}
+    <details class="vpnm" open><summary>Waar vind ik dit in Nmbrs?</summary>
+      <ol><li>Open Nmbrs en log in.</li><li>Kijk op de startpagina bij <b>Mijn verlof</b>.</li><li>Per soort (Vakantiedagen, ADV, TVT, Bijzonder verlof) staat <b>uur beschikbaar</b>. Neem dat getal over, ook als er een min voor staat.</li></ol>
+      <a class="btn ghost" href="${NMBRS_URL}" target="_blank" rel="noopener">Open Nmbrs ↗</a></details></div>`);
+  wireBack();if(terug)$('#mback').onclick=()=>{$('#layer').innerHTML='';terug()};
+  [...TG_SOORT.map(x=>x[0]),'jaar'].forEach(k=>{const i=$('#tg-'+k);i.oninput=()=>{const v=i.value.trim().replace(/\s/g,'').replace(',','.');const n=v===''?null:parseFloat(v);
+    S.tegoed=Object.assign({},tg());if(v===''){delete S.tegoed[k]}else if(isFinite(n)){S.tegoed[k]=Math.round(n*100)/100}else return;
+    S.tegoed.at=Date.now();S.tegoed.min=0;save();$('#tgd-'+k).textContent=S.tegoed[k]!=null?'= '+tgDg(S.tegoed[k]):'';
+    $('#tgat').textContent='Bijgewerkt op '+new Date().toLocaleDateString(LOC(),{day:'numeric',month:'long',year:'numeric'})}});}
 // ---- slim vrij plannen: zo lang mogelijk vrij met zo weinig mogelijk vakantiedagen ----
 // Verborgen functie: houd de balk "Agenda · maand" 4 seconden vast.
 (function(){let tm=0,x0=0,y0=0,b=null,t0=0;const stop=()=>{clearTimeout(tm);tm=0;if(b){b.classList.remove('vphold');if(Date.now()-t0>700)lpAt=Date.now()}b=null};
@@ -1698,7 +1800,7 @@ function vpZoek(o){const plEind=Object.keys(S.plans).sort().pop()||'',t0=new Dat
     return{...c,dagen:r,naam,verlof:r.filter(x=>!x.v).map(x=>x.k)}})}
 function openVrijPlan(){const o={max:S.vpMax||5,school:S.vpSchool||'',mnd:[12,18,24].includes(S.vpMnd)?S.vpMnd:18,n:12};const totZet=()=>{o.tot=new Date(now.getFullYear(),now.getMonth()+o.mnd+1,0)};totZet();
   const f=k=>new Date(k+'T12:00').toLocaleDateString(LOC(),{weekday:'short',day:'numeric',month:'short'}).replace('.','');
-  const teken=()=>{const l=vpZoek(o),saldo=S.vpSaldoAan?+S.vpSaldo||0:null;
+  const teken=()=>{const l=vpZoek(o),saldo=S.vpSaldoAan?tgDagen():null;
     const ic={we:'',fd:'🎉',ex:'⭐',al:'🌴',vv:'·'};
     $('#vpl').innerHTML=l.length?l.map((c,i)=>`<li class="vpc${saldo!==null&&c.kost>saldo?' vpte':''}"><div class="vph"><b>${esc(c.naam)}</b><span class="vpw"><em>${c.kost}</em> ${c.kost===1?'vakantiedag':'vakantiedagen'} → <em>${c.len}</em> dagen vrij</span></div>
       <p class="vpd">${f(c.dagen[0].k)} t/m ${f(c.dagen[c.dagen.length-1].k)}${c.dagen[c.dagen.length-1].d.getFullYear()!==now.getFullYear()?' '+c.dagen[c.dagen.length-1].d.getFullYear():''}${c.svd&&S.svak?` · 🎒 ${c.svd===c.len?'in de schoolvakantie':'deels schoolvakantie'}`:''}</p>
@@ -1708,15 +1810,17 @@ function openVrijPlan(){const o={max:S.vpMax||5,school:S.vpSchool||'',mnd:[12,18
       ${saldo!==null&&c.kost>saldo?`<p class="hint">Daarvoor heb je te weinig vakantiedagen over.</p>`:`<button type="button" class="btn ghost" data-vp="${i}">Deze ${c.kost} ${c.kost===1?'dag':'dagen'} vrij inplannen</button>`}</li>`).join(''):'<li class="hint">Geen slimme momenten gevonden met deze instellingen. Probeer meer vakantiedagen per keer.</li>';
     document.querySelectorAll('[data-vp]').forEach(b=>b.onclick=()=>{const c=l[+b.dataset.vp];if(b.dataset.z!=='1'){b.dataset.z='1';b.className='btn';b.textContent=`Ja, ${c.verlof.map(f).join(', ')} op vrij zetten`;return}
       c.verlof.forEach(k=>{const ex=S.entries[k];S.entries[k]=Object.assign({vrij:true,s:'',e:'',p:0,t:0,n:ex&&ex.n||''})});
-      if(S.vpSaldoAan)S.vpSaldo=Math.max(0,(+S.vpSaldo||0)-c.kost);lgAdd('uren',`Vrij ingepland: ${c.verlof.length} ${c.verlof.length===1?'dag':'dagen'} (${c.naam})`);save();render();
+      if(S.vpSaldoAan&&tg().vak!=null){S.tegoed.vak=Math.round((tg().vak-c.kost*8)*100)/100;S.tegoed.min=(S.tegoed.min||0)+c.kost}lgAdd('uren',`Vrij ingepland: ${c.verlof.length} ${c.verlof.length===1?'dag':'dagen'} (${c.naam})`);save();render();
       okPill(`${c.kost} ${c.kost===1?'dag':'dagen'} vrij ingepland · ${c.len} dagen vrij`);if(!S.noNmbrs)setTimeout(()=>nmbrsPop(c.verlof.slice().sort(),false),350);teken()});
-    $('#vpsal').textContent=saldo!==null?`Nog ${saldo} vakantiedagen over`:''};
+    $('#vpsal').textContent=saldo!==null?`Nog ${saldo} ${saldo===1?'vakantiedag':'vakantiedagen'} over`:'';
+    const w=$('#vpsw');if(w){const t=tg();w.innerHTML=t.vak!=null?`<p class="vptg">Uit <b>Verlof en tegoeden</b>: ${tgU(t.vak)} vakantie-uren = <b>${tgDagen()} ${tgDagen()===1?'dag':'dagen'}</b>${t.at?` <small>(bijgewerkt ${new Date(t.at).toLocaleDateString(LOC(),{day:'numeric',month:'short'})})</small>`:''}</p><button type="button" class="btn ghost" id="vptgo">Tegoed bijwerken</button>`:`<p class="vptg">Je hebt je vakantietegoed nog niet ingevuld.</p><button type="button" class="btn" id="vptgo">Tegoed invullen</button>`;
+      $('#vptgo').onclick=()=>openTegoed(()=>{openVrijPlan()})}};
   $('#layer').innerHTML=sheetBack('Slim plannen',`<div class="vp"><p class="hint">De slimste momenten om vrij te nemen tot eind <b id="vptot">${MAANDEN[o.tot.getMonth()]} ${o.tot.getFullYear()}</b>: zo lang mogelijk vrij met zo weinig mogelijk vakantiedagen. Feestdagen, weekenden, je vaste vrije dag en dagen die al vrij staan tellen mee. Sta je op een zaterdag (of zondag) ingepland, dan telt die dag als werkdag en rekent de planner hem mee als vakantiedag.</p>
     <section class="sgrp vpopt"><div class="vpst"><span><b>Vakantiedagen per keer ${infK('vpm')}</b><small>Hooguit zoveel dagen opnemen</small></span><span class="stp" role="group" aria-label="Hooguit vakantiedagen per keer"><button type="button" id="vpmin" aria-label="Minder">−</button><output id="vpmv" aria-live="polite">${o.max}</output><button type="button" id="vpplus" aria-label="Meer">+</button></span></div>${infX('vpm','Hoeveel vakantiedagen je hooguit in één keer wilt opnemen. De slimste ideeën kosten meestal 1 tot 4 dagen. Zoek je een lange vakantie, zet het getal dan hoger. Wil je alleen korte uitjes zien, zet het op 1 of 2.')}
       <label><span class="lbt">Hoe ver vooruit kijken? ${infK('vpt')}</span><span class="seg" role="group" aria-label="Hoe ver vooruit">${[[12,'1 jaar'],[18,'1,5 jaar'],[24,'2 jaar']].map(([n,l])=>`<button type="button" data-vpt="${n}" class="${o.mnd===n?'on':''}" aria-pressed="${o.mnd===n}">${l}</button>`).join('')}</span></label>${infX('vpt','Tot hoe ver de planner zoekt, gerekend vanaf vandaag. Met 1,5 of 2 jaar zie je ook de kerst en de eerste maanden van het jaar daarna. Schoolvakanties zijn bekend tot en met de zomer van 2028.')}
       ${S.svak?`<label><span class="lbt">Schoolvakantie ${infK('vps')}</span><span class="seg" role="group" aria-label="Schoolvakantie">${[['','Maakt niet uit'],['in','Liefst in'],['uit','Liefst buiten']].map(([v,l])=>`<button type="button" data-vps="${v}" class="${o.school===v?'on':''}" aria-pressed="${o.school===v}">${l}</button>`).join('')}</span></label>${infX('vps','Liefst in: ideeën in de schoolvakantie van jouw regio komen bovenaan, handig met kinderen. Liefst buiten: ideeën buiten de schoolvakantie komen bovenaan, dan is het rustiger en vaak goedkoper.')}`:`<p class="hint">Wil je rekening houden met schoolvakanties? Kies je regio bij Instellingen → Weergave → Schoolvakanties.</p>`}
       <label class="stog"><span><b>Rekenen met mijn vakantiesaldo ${infK('vpsa')}</b><small>Alleen ideeën die passen binnen je dagen</small></span><input type="checkbox" class="yn" id="vpsa" ${S.vpSaldoAan?'checked':''}></label>${infX('vpsa','Vul in hoeveel vakantiedagen je nog hebt, zoals in Nmbrs staat. Ideeën die meer dagen kosten worden grijs. Plan je iets in, dan gaat het saldo vanzelf omlaag. Het saldo staat alleen op je telefoon en wordt niet bijgewerkt vanuit Nmbrs.')}
-      <label id="vpsw" ${S.vpSaldoAan?'':'hidden'}>Vakantiedagen over<input type="number" id="vpsv" inputmode="numeric" min="0" max="80" value="${+S.vpSaldo||0}"></label></section>
+      <div id="vpsw" ${S.vpSaldoAan?'':'hidden'}></div></section>
     <p class="vpsal" id="vpsal"></p><ol class="vpl" id="vpl"></ol>${kanZelfMailen()?`<button type="button" class="btn ghost" id="vpmail">📧 Mail mij dit overzicht</button><p class="sndst" id="vpmst" hidden></p>`:''}
     <details class="vpex"><summary>⭐ Eigen extra vrije dagen (${(S.extraVrij||[]).length})</summary><p class="hint">Bijvoorbeeld een dag waarop JobTrans dicht is, of een dag die je al weet dat je vrij bent. De planner rekent die dagen als vrij en zoekt er slimme momenten omheen. In je agenda verandert er niets.</p><ul id="vpexl">${(S.extraVrij||[]).sort().map(k=>`<li><span>${f(k)}</span><button type="button" class="chip" data-vpx="${k}">Weghalen</button></li>`).join('')}</ul>
       <div class="bhr"><input type="date" id="vpxd" aria-label="Datum"><button type="button" class="btn ghost" id="vpxa">Toevoegen</button></div></details>
@@ -1727,7 +1831,6 @@ function openVrijPlan(){const o={max:S.vpMax||5,school:S.vpSchool||'',mnd:[12,18
   $('#vpmin').onclick=()=>zetMax(o.max-1);$('#vpplus').onclick=()=>zetMax(o.max+1);$('#vpmin').disabled=o.max<=1;
   seg('data-vpt',v=>{o.mnd=+v;S.vpMnd=o.mnd;save();totZet();$('#vptot').textContent=MAANDEN[o.tot.getMonth()]+' '+o.tot.getFullYear();teken()});seg('data-vps',v=>{o.school=v;S.vpSchool=v;save();teken()});
   $('#vpsa').onchange=()=>{S.vpSaldoAan=$('#vpsa').checked;$('#vpsw').hidden=!S.vpSaldoAan;save();teken()};
-  $('#vpsv').oninput=()=>{S.vpSaldo=Math.max(0,parseInt($('#vpsv').value,10)||0);save();teken()};
   const exW=()=>{const ul=$('#vpexl');ul.innerHTML=(S.extraVrij||[]).sort().map(k=>`<li><span>${f(k)}</span><button type="button" class="chip" data-vpx="${k}">Weghalen</button></li>`).join('');$('.vpex summary').textContent=`⭐ Eigen extra vrije dagen (${(S.extraVrij||[]).length})`;
     ul.querySelectorAll('[data-vpx]').forEach(b=>b.onclick=()=>{S.extraVrij=(S.extraVrij||[]).filter(x=>x!==b.dataset.vpx);save();exW();teken()})};
   $('#vpxa').onclick=()=>{const v=$('#vpxd').value;if(!/^\d{4}-\d\d-\d\d$/.test(v)){toast('Kies eerst een datum');return}S.extraVrij=[...new Set([...(S.extraVrij||[]),v])];save();$('#vpxd').value='';exW();teken()};
@@ -1814,7 +1917,7 @@ function vakWeek(ws){let vr=0,tvt=0;for(let i=0;i<7;i++){const d=addD(ws.mon,i),
     const wd=isWd(d.getFullYear(),d.getMonth(),d.getDate());if(e&&e.vrij){vr++;if(e.src==='tvt')tvt++;continue}
     if(!wd&&!(e&&isDone(e)&&!e.off&&!autoOff(k))&&!(S.plans[k]&&!e))continue;if((e&&e.fd)||(hl&&hl.fd&&!(e&&e.s)))continue;return null}
   return vr>=2?{vr,tvt}:null}
-const VAKSVG='<svg class="vkart" viewBox="0 0 120 48" aria-hidden="true"><circle cx="96" cy="14" r="8" fill="#FFC83D"/><g stroke="#FFC83D" stroke-width="2" stroke-linecap="round"><path d="M96 1v3M96 24v3M83 14h3M106 14h3M87 5l2 2M103 21l2 2M105 5l-2 2M89 21l-2 2"/></g><path d="M0 40c10-4 20 4 30 0s20-4 30 0 20 4 30 0 20-4 30 0v8H0z" fill="#56B6E8" opacity=".85"/><path d="M20 48c8-10 30-12 52-6 10 3 20 3 28 6z" fill="#F2D39B"/><path d="M52 44c0-12 2-22 6-30" stroke="#8B5A2B" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#2FA35B"><path d="M58 14c-8-6-18-4-22 2 7-2 14-1 22-2z"/><path d="M58 14c4-9 14-11 20-6-7 0-14 2-20 6z"/><path d="M58 14c-3-8-10-12-17-10 6 2 12 5 17 10z"/><path d="M58 14c8-3 16 0 19 6-6-3-13-4-19-6z"/></g><circle cx="57" cy="16" r="1.8" fill="#8B5A2B"/></svg>';
+const VAKSVG='<svg class="vkart" viewBox="0 0 120 48" aria-hidden="true" overflow="hidden"><g class="vk-zon"><g class="vk-str" stroke="#FFC83D" stroke-width="2" stroke-linecap="round"><path d="M96 1v3M96 24v3M83 14h3M106 14h3M87 5l2 2M103 21l2 2M105 5l-2 2M89 21l-2 2"/></g><circle cx="96" cy="14" r="8" fill="#FFC83D"/></g><path class="vk-meeuw" d="M0 0q2.5-2.5 5 0q2.5-2.5 5 0" stroke="#6B7C93" stroke-width="1.2" fill="none" stroke-linecap="round"/><g class="vk-boot"><path d="M103 38h11l-2 3h-7z" fill="#C0392B"/><path d="M108 37V29l5 8z" fill="#fff" stroke="#C9D3DE" stroke-width=".5"/></g><g class="vk-golf"><path d="M0 40c10-4 20 4 30 0s20-4 30 0 20 4 30 0 20-4 30 0 20 4 30 0 20-4 30 0v8H0z" fill="#56B6E8" opacity=".85"/></g><g class="vk-golf2"><path d="M0 43c10-3 20 3 30 0s20-3 30 0 20 3 30 0 20-3 30 0 20 3 30 0 20-3 30 0v5H0z" fill="#3A9BD5" opacity=".55"/></g><path d="M20 48c8-10 30-12 52-6 10 3 20 3 28 6z" fill="#F2D39B"/><g class="vk-palm"><path d="M52 44c0-12 2-22 6-30" stroke="#8B5A2B" stroke-width="3" fill="none" stroke-linecap="round"/><g class="vk-blad" fill="#2FA35B"><path d="M58 14c-8-6-18-4-22 2 7-2 14-1 22-2z"/><path d="M58 14c4-9 14-11 20-6-7 0-14 2-20 6z"/><path d="M58 14c-3-8-10-12-17-10 6 2 12 5 17 10z"/><path d="M58 14c8-3 16 0 19 6-6-3-13-4-19-6z"/></g><circle cx="57" cy="16" r="1.8" fill="#8B5A2B"/></g></svg>';
 function weekFold(ws,os){const wkk=key(ws.mon.getFullYear(),ws.mon.getMonth(),ws.mon.getDate()),a=weekFoldAuto(ws,os);return a||((S.foldMan||{})[wkk]?'man':null)}
 function weekFoldAuto(ws,os){if(S.fold===false)return null;const ks=[];for(let i=0;i<7;i++){const d=addD(ws.mon,i);if(d.getMonth()===M&&d.getFullYear()===Y)ks.push(key(d.getFullYear(),d.getMonth(),d.getDate()))}
   if(vakWeek(ws))return'vak';if(weekState(ws)!=='past')return null;
@@ -2283,27 +2386,28 @@ let menuSub=false; // venster geopend vanuit het menu: terug = terug naar het me
 function openMenu(){
   menuSub=false;
   const it=(id,ic,t,s)=>`<button type="button" class="mi${(id==='m-help'&&S.msgOng)||(id==='m-beh'&&S.bhNieuw)?' hasdot':''}" id="${id}"><span class="mi-ic">${ic}</span><span class="mi-t"><b>${t}</b><small>${s}</small></span><span class="mi-ch" aria-hidden="true">›</span></button>`;
-  $('#layer').innerHTML=`<div class="veil full" id="veil"><div class="sheet menu" role="dialog" aria-modal="true" aria-label="Menu"><div class="sh-top stick"><h2>Menu</h2><button type="button" class="xbtn" id="mx" aria-label="Sluiten"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><b class="lkh">Mijn uren</b><div class="mlist">
+  $('#layer').innerHTML=`<div class="veil full" id="veil"><div class="sheet menu" role="dialog" aria-modal="true" aria-label="Menu"><div class="sh-top stick"><h2>Menu</h2><button type="button" class="xbtn" id="mx" aria-label="Sluiten"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><label class="msrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="msq" placeholder="Zoeken… bijv. vakantie of pincode" autocomplete="off" enterkeyhint="search" aria-label="Zoek in de app"></label><div id="msres" class="msres" hidden></div><b class="lkh" data-g="uren">Mijn uren</b><div class="mlist" data-g="uren">
   ${it('m-year',`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>`,'Jaaroverzicht','Uren, overuren, vrije dagen en meer')}
+  ${it('m-tg',`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M5 12a7 7 0 0 1 14 0z"/><path d="M12 12v7a2 2 0 0 0 4 0"/></svg>`,'Verlof en tegoeden',tg().vak!=null?`Vakantie: ${tgU(tg().vak)} uur · ${tgDg(+tg().vak)}`:'Je vakantie-, ADV- en TVT-uren uit Nmbrs')}
   ${it('m-arch',`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3.5" y="4" width="17" height="5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 9v9.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V9M10 13h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,'Archief',archCount()?`${archCount()} ${archCount()===1?'Excel':'Excels'} bewaard`:'Je verstuurde Excels per maand')}
   ${it('m-log',`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l2.5 2.5"/><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v4h4"/></svg>`,'Logboek','Alles wat je wijzigde of verstuurde')}
   </div>
-  <b class="lkh">Planning</b><div class="mlist">
+  <b class="lkh" data-g="plan">Planning</b><div class="mlist" data-g="plan">
   ${window.STANDALONE&&S.feed?it('m-ref',`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,'Planning verversen',`Laatst opgehaald: ${fmtAt(S.feedAt)}`):''}
   ${it('m-plan',`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,'Planning koppelen','Je Altus-link instellen of wijzigen')}
   </div>
-  <b class="lkh">Instellingen en gegevens</b><div class="mlist">
+  <b class="lkh" data-g="inst">Instellingen en gegevens</b><div class="mlist" data-g="inst">
   ${it('m-set',`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/></svg>`,'Instellingen','Over jou, contract, reistijd en weergave')}
   ${it('m-bk',`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z M12 17v-6M9.5 13.5L12 11l2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,'Back-up','Uren bewaren of terugzetten')}
   </div>
-  ${S.isBeheer&&S.wk?`<b class="lkh">Beheer</b><div class="mlist">${it('m-beh',`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg>`,'Beheer','Meldingen versturen en foutenlogboek')}</div>`:''}
-  <b class="lkh">Hulp</b><div class="mlist">
+  ${S.isBeheer&&S.wk?`<b class="lkh" data-g="beh">Beheer</b><div class="mlist" data-g="beh">${it('m-beh',`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg>`,'Beheer','Meldingen versturen en foutenlogboek')}</div>`:''}
+  <b class="lkh" data-g="hulp">Hulp</b><div class="mlist" data-g="hulp">
   ${it('m-help',`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,'Help en ondersteuning','Veelgestelde vragen, idee of probleem melden')}
   ${it('m-intro',`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>`,'Uitleg bekijken','De korte uitleg van de app')}
   ${it('m-news',`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>`,'Wat is er nieuw','De laatste verbeteringen in de app')}
   ${it('m-priv',`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg>`,'Privacy','Hoe JobTijd met je gegevens omgaat')}
   </div>
-  <b class="lkh">Snelkoppelingen</b><div class="slk"><a class="sl" href="https://jobtrans.altus.nl/" target="_blank" rel="noopener"><span class="mi-ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3M13 14h3M8 17h3"/></svg></span><span class="mi-t"><b>Altus</b><small>Planning</small></span><span class="sl-x" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a><a class="sl" href="https://jobtrans.payroll.nmbrs.com/" target="_blank" rel="noopener"><span class="mi-ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="mi-t"><b>Nmbrs</b><small>Uren en loon</small></span><span class="sl-x" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a></div><p class="hint slh"><span aria-hidden="true">↗</span> Opent in je browser. Je logt daar in met je eigen gegevens.</p>
+  <b class="lkh" data-g="snel">Snelkoppelingen</b><div class="slk"><a class="sl" href="https://jobtrans.altus.nl/" target="_blank" rel="noopener"><span class="mi-ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3M13 14h3M8 17h3"/></svg></span><span class="mi-t"><b>Altus</b><small>Planning</small></span><span class="sl-x" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a><a class="sl" href="https://jobtrans.payroll.nmbrs.com/" target="_blank" rel="noopener"><span class="mi-ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="mi-t"><b>Nmbrs</b><small>Uren en loon</small></span><span class="sl-x" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a></div><p class="hint slh"><span aria-hidden="true">↗</span> Opent in je browser. Je logt daar in met je eigen gegevens.</p>
   <div class="mfoot" id="mfoot" role="button" tabindex="0" aria-label="Over JobTijd"><img class="mflogo" src="${APPICON}" alt=""><b class="mfname">JobTijd</b><span class="mfslog">jouw uren, zonder gedoe</span><span class="mfver">versie ${APP_VERSION} · ${APP_DATE}</span><span class="mfmade">Bedacht en gebouwd door <b>Jelle Rotensen</b></span></div></div></div>`;
   const close=()=>{$('#layer').innerHTML=''};
   $('#mx').onclick=close;$('#veil').onclick=ev=>{if(ev.target.id==='veil')close()};
@@ -2319,10 +2423,24 @@ function openMenu(){
   $('#m-arch').onclick=sub(openArchive);
   $('#m-log').onclick=sub(()=>openLog());
   $('#m-year').onclick=sub(()=>openYear());
+  $('#m-tg').onclick=sub(()=>openTegoed());
   if($('#m-beh'))$('#m-beh').onclick=sub(openBeheer);
   {const mf=$('#mfoot'),go=sub(openAbout);mf.onclick=go;mf.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go()}}}
-  menuRij();
+  menuRij();menuZoek();
 }
+// ---- zoeken in het menu: vind een scherm of instelling zonder te weten waar het staat ----
+const MZ_MENU={'m-year':'jaar overzicht overuren totaal statistiek ziek vrije dagen verlof per jaar','m-tg':'vakantie verlof saldo tegoed adv tvt overuren bijzonder verlof nmbrs vrije dagen vakantiedagen','m-arch':'excel verstuurd archief maand oud eerder','m-log':'logboek geschiedenis wijziging verstuurd','m-ref':'planning ophalen verversen rooster','m-plan':'planning koppelen altus link rooster','m-set':'instellingen','m-bk':'back-up backup terugzetten verhuizen nieuwe telefoon overzetten code cloud opslaan herstellen','m-help':'help vraag probleem bericht contact fout melden support','m-intro':'uitleg rondleiding hoe werkt','m-news':'nieuw update versie','m-priv':'privacy gegevens','m-beh':'beheer'};
+const MZ_SET=[['Over jou','naam voornaam achternaam'],['E-mail','mail planner adres ontvanger versturen kopie'],['Contracturen','contract uren per week werkdagen vaste vrije dag parttime'],['Tijd en reistijd','afronden kwartier pauze reistijd rijtijd'],['Beveiliging','pincode code vergrendelen face id vingerafdruk slot afschermen'],['Meldingen','push melding notificatie herinnering trillen seintje'],['Weergave','donker licht thema agenda week maandag zondag zaterdag schoolvakantie taal engels animatie']];
+function menuZoek(){const q=$('#msq'),res=$('#msres'),sh=$('#layer .sheet.menu');if(!q)return;
+  const nrm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const idx=[...sh.querySelectorAll('.mlist .mi[id]')].map(b=>({t:b.querySelector('.mi-t b').textContent,sub:b.querySelector('.mi-t small').textContent,ic:b.querySelector('.mi-ic').innerHTML,w:MZ_MENU[b.id]||'',go:()=>b.click()}))
+    .concat(MZ_SET.map(([t,w],i)=>({t,sub:'Instellingen → '+t,ic:'⚙️',w,go:()=>{$('#m-set').click();setTimeout(()=>{const d=document.querySelectorAll('.sgd')[i];if(d){d.open=true;d.scrollIntoView({block:'start',behavior:'smooth'})}},180)}})))
+    .concat([{t:'Nmbrs',sub:'Verlof aanvragen, loonstroken',ic:'🔗',w:'nmbrs loonstrook salaris verlof aanvragen',go:()=>window.open(NMBRS_URL,'_blank','noopener')}]);
+  const zoek=()=>{const w=nrm(q.value).split(/\s+/).filter(Boolean);sh.classList.toggle('zoekt',!!w.length);res.hidden=!w.length;if(!w.length)return;
+    const hit=idx.filter(x=>{const h=nrm(x.t+' '+x.sub+' '+x.w).split(/[\s,·→()]+/);return w.every(z=>h.some(y=>y.startsWith(z)))});
+    res.innerHTML=hit.length?`<div class="mlist">${hit.map((x,i)=>`<button type="button" class="mi" data-z="${i}"><span class="mi-ic">${x.ic}</span><span class="mi-t"><b>${esc(x.t)}</b><small>${esc(x.sub)}</small></span><span class="mi-ch" aria-hidden="true">›</span></button>`).join('')}</div>`:`<p class="hint msleeg">Niets gevonden voor "${esc(q.value.trim())}". Probeer een ander woord, of vraag het via <b>Help en ondersteuning</b>.</p>`;
+    res.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>hit[+b.dataset.z].go())};
+  q.oninput=zoek;q.onkeydown=ev=>{if(ev.key==='Enter'){const f=res.querySelector('[data-z]');if(f)f.click()}}}
 // ---- grapje: veel te ver naar beneden in het menu, dan rijdt het logo weg en weer terug ----
 function menuRij(){const sh=$('#layer .sheet.menu'),lg=sh&&sh.querySelector('.mflogo');if(!sh||!lg)return;let y0=0,aan=false,trek=false,p=0;const DREMPEL=70;
   const kan=()=>!S.noFun&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -3071,8 +3189,8 @@ function mailInfo(fileName){const per=fileName.replace(/^Urenregistratie_/,'').r
   const body=`Beste lezer,\n\nHierbij ontvang je de gewerkte uren van de maand: ${per.toLowerCase()}\n\nMet vriendelijke groet,\n${S.name||''}`;
   return{subject,body}}
 function mailHref(to,fileName){const m=mailInfo(fileName);return `mailto:${encodeURIComponent(to||'').replace(/%40/g,'@')}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`}
-function openSettings(){setTimeout(settingsLockRow,0);setTimeout(settingsPushRow,0);setTimeout(settingsActRow,0);
-  const grp=(ic,t,sub,body)=>`<section class="sgrp"><div class="sgh"><span class="mi-ic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></span><span><b>${t}</b><small>${sub}</small></span></div>${body}</section>`;
+function openSettings(){setTimeout(settingsLockRow,0);setTimeout(()=>document.querySelectorAll('.sgd').forEach(d=>d.addEventListener('toggle',()=>{if(!d.open)return;document.querySelectorAll('.sgd').forEach(x=>{if(x!==d)x.open=false});setTimeout(()=>d.scrollIntoView({block:'nearest',behavior:'smooth'}),60)})),0);setTimeout(settingsPushRow,0);setTimeout(settingsActRow,0);
+  const grp=(ic,t,sub,body)=>`<details class="sgrp sgd"><summary class="sgh"><span class="mi-ic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></span><span><b>${t}</b><small>${sub}</small></span><span class="sgch" aria-hidden="true">›</span></summary><div class="sgb">${body}</div></details>`;
   const tog=(id,on,t,sub,yn)=>`<label class="stog"><span><b>${t}</b><small>${sub}</small></span><input type="checkbox"${yn?' class="yn"':''} id="${id}" ${on?'checked':''}></label>`;
   $('#layer').innerHTML=sheetBack('Instellingen',
   grp('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>','Over jou','Komt in je Excel',
@@ -3112,7 +3230,7 @@ function openSettings(){setTimeout(settingsLockRow,0);setTimeout(settingsPushRow
 }
 function openBackup(){
   $('#layer').innerHTML=sheetBack('Back-up',`<p class="hint">Bewaar al je uren, instellingen en het Excel-archief in een bestand. Daarmee zet je ze terug op een nieuw toestel. In een bestand dat je bewaart of deelt staat ook je planning-link: deel het niet met anderen. In de back-up naar je mail staat die link niet.</p>
-  ${!window.DEMO&&canPost()?`<button type="button" class="hlpbtn" id="bvh"><span class="mi-ic" aria-hidden="true">📦</span><span><b>${OUD_ADRES?'Verhuizen naar het nieuwe adres':'Gegevens ophalen met een verhuiscode'}</b><small>${OUD_ADRES?'Neem je uren mee naar de beveiligde JobTijd':'Van de oude JobTijd naar deze app'}</small></span><span class="mi-ch" aria-hidden="true">›</span></button>`:''}
+  ${!window.DEMO&&canPost()&&(OUD_ADRES||!Object.keys(S.entries).length)?`<button type="button" class="hlpbtn" id="bvh"><span class="mi-ic" aria-hidden="true">📦</span><span><b>${OUD_ADRES?'Verhuizen naar het nieuwe adres':'Gegevens ophalen met een verhuiscode'}</b><small>${OUD_ADRES?'Neem je uren mee naar de beveiligde JobTijd':'Van de oude JobTijd naar deze app'}</small></span><span class="mi-ch" aria-hidden="true">›</span></button>`:''}
   ${!window.DEMO&&canPost()?`<div class="sgrp cbk"><div class="sgh"><span class="mi-ic" aria-hidden="true">☁️</span><span><b>Automatische back-up</b><small>${S.wk?'Elke week vanzelf, versleuteld bewaard. Op een nieuwe telefoon haal je hem terug met je @jobtrans.nl-adres.':'Activeer JobTijd met je @jobtrans.nl-adres om dit te gebruiken.'}</small></span></div>
     ${S.wk?`<label class="stog"><span><b>Automatisch bewaren</b><small id="cbkst">${S.cbkAt?'Laatste: '+esc(new Date(S.cbkAt).toLocaleString(LOC(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))+' ✓':'Nog geen back-up in de cloud'}</small></span><input type="checkbox" class="yn" id="cbkon" ${S.cloudBk!==false?'checked':''}></label>
     <div class="actions"><button type="button" class="btn ghost" id="cbkterug">Terugzetten</button><button type="button" class="btn" id="cbknu">Nu bewaren</button></div><p class="sndst" id="cbkmsg" hidden></p>`:''}</div>`:''}
@@ -3449,7 +3567,7 @@ function celebDue(){
   return null}
 // ---- wat is er nieuw (één keer na een update) ----
 const NEWS=[
- {v:'7.2',items:[['🟢','<b>Uren deze maand</b> heeft een groene rand als je je contracturen haalt en een rode als je achterloopt. Je <b>overuren</b> staan erbij, net zo gerekend als in de Excel.'],['🧾','De knop <b>Maak Excel</b> wordt oranje als je maand compleet is. Houd hem <b>6 seconden vast</b> en je Excel gaat direct naar je planner.'],['🎒','Bij Instellingen: <b>schoolvakanties</b> in de agenda, en de week van <b>ma t/m za</b> of <b>zo t/m za</b>.'],['💬','Iets werkt niet, een vraag of een idee? Stuur een <b>bericht</b> via Help en ondersteuning en volg de reactie in de app.'],['☁️','<b>Automatische back-up</b>: elke week vanzelf en versleuteld bewaard. Op een nieuwe telefoon zet je hem met één tik terug.'],['📋','Activeren gaat makkelijker: <b>plak de code</b> uit je mail met één knop.'],['🔄','Trek het scherm omlaag en het <b>logo draait</b> mee, met een klokje dat de uren rondtikt.'],['🔔','Nieuw bij Instellingen: <b>Meldingen</b>. Zet ze aan en je krijgt een seintje op je telefoon bij een <b>belangrijke update</b>. Je kunt ze altijd weer uitzetten.'],['🚪','Gebruik je een toegangscode? Dan blijft het <b>opstartscherm</b> nu eerst even staan. Daarna vraagt de app om je code.'],['🔒','Nieuw bij Instellingen: <b>Beveiliging</b>. Vergrendel JobTijd met een code van 4 cijfers of met <b>Face ID</b>. Code vergeten? Dan krijg je een herstelcode op je eigen e-mailadres.'],['📅','Elke week op een vaste dag vrij? Kies je <b>vaste vrije dag</b> bij Instellingen → Contract en overuren. Die dag hoef je niet meer te bevestigen.'],['📋','Nieuw in het menu: het <b>Logboek</b>. Alles wat je wijzigt of verstuurt, staat erin. Een wijziging aan een dag of instelling zet je met één tik <b>terug</b>.'],['🏝️','In het nieuwe jaar vraagt de app of je je <b>resterende verlofdagen</b> mag meenemen. Weet je het nog niet? Kies <b>Later beslissen</b>, dan vraagt de app het over 4 dagen opnieuw.']]},
+ {v:'7.2',items:[['🏖️','Nieuw in het menu: <b>Verlof en tegoeden</b>. Neem je vakantie-, ADV- en TVT-uren over uit Nmbrs, en zie je extra overuren van deze maand en dit jaar.'],['🧭','Het <b>menu</b> is overzichtelijker, met een eigen kleur per onderdeel. <b>Instellingen</b> zijn ingeklapt: tik op een onderdeel om het te openen. Bovenin het menu kun je nu <b>zoeken</b>.'],['🟢','<b>Uren deze maand</b> heeft een groene rand als je je contracturen haalt en een rode als je achterloopt. Je <b>overuren</b> staan erbij, net zo gerekend als in de Excel.'],['🧾','De knop <b>Maak Excel</b> wordt oranje als je maand compleet is. Houd hem <b>6 seconden vast</b> en je Excel gaat direct naar je planner.'],['🎒','Bij Instellingen: <b>schoolvakanties</b> in de agenda, en de week van <b>ma t/m za</b> of <b>zo t/m za</b>.'],['💬','Iets werkt niet, een vraag of een idee? Stuur een <b>bericht</b> via Help en ondersteuning en volg de reactie in de app.'],['☁️','<b>Automatische back-up</b>: elke week vanzelf en versleuteld bewaard. Op een nieuwe telefoon zet je hem met één tik terug.'],['📋','Activeren gaat makkelijker: <b>plak de code</b> uit je mail met één knop.'],['🔄','Trek het scherm omlaag en het <b>logo draait</b> mee, met een klokje dat de uren rondtikt.'],['🔔','Nieuw bij Instellingen: <b>Meldingen</b>. Zet ze aan en je krijgt een seintje op je telefoon bij een <b>belangrijke update</b>. Je kunt ze altijd weer uitzetten.'],['🚪','Gebruik je een toegangscode? Dan blijft het <b>opstartscherm</b> nu eerst even staan. Daarna vraagt de app om je code.'],['🔒','Nieuw bij Instellingen: <b>Beveiliging</b>. Vergrendel JobTijd met een code van 4 cijfers of met <b>Face ID</b>. Code vergeten? Dan krijg je een herstelcode op je eigen e-mailadres.'],['📅','Elke week op een vaste dag vrij? Kies je <b>vaste vrije dag</b> bij Instellingen → Contract en overuren. Die dag hoef je niet meer te bevestigen.'],['📋','Nieuw in het menu: het <b>Logboek</b>. Alles wat je wijzigt of verstuurt, staat erin. Een wijziging aan een dag of instelling zet je met één tik <b>terug</b>.'],['🏝️','In het nieuwe jaar vraagt de app of je je <b>resterende verlofdagen</b> mag meenemen. Weet je het nog niet? Kies <b>Later beslissen</b>, dan vraagt de app het over 4 dagen opnieuw.']]},
  {v:'7.1',items:[['✅','Meldingen in het <b>midden van je scherm</b>: een groen vinkje als iets gelukt is, een rood kruis als er iets misgaat. Je telefoon <b>trilt</b> kort bij iets dat aandacht vraagt (uit te zetten bij Instellingen).'],['💗','Ziek gemeld? Je krijgt <b>beterschap</b> gewenst, en de dag erna vraagt de app <b>hoe het gaat</b>. Nog ziek? Dan staat vandaag met één tik op ziek.'],['🔒','Bij ziek hoef je <b>geen reden</b> te noemen. Zet geen medische details bij Bijzonderheden: die komen in de Excel.'],['💾','Verstuur je je uren, dan gaat er voortaan ook een <b>back-up</b> naar je eigen @jobtrans.nl-adres.'],['🔄','Kan de planning even niet worden opgehaald? De app probeert het <b>vanzelf opnieuw</b>. En staat er een nieuwe versie klaar, dan zie je bovenin <b>Tik om te vernieuwen</b>.'],['🎚️','<b>1 uur reistijd aftrekken</b> is nu een Ja/Nee-schuifje. Vink je handmatig aan bij pauze of reistijd, dan zie je alleen het invulvak.'],['🌙','De <b>donkere modus</b> is overal goed leesbaar, ook bij ziek.']]},
  {v:'7.0',items:[['👋','Een vernieuwde <b>uitleg</b> in 13 stappen, met animaties en een logo dat zichzelf tekent. Laat hem desgewenst <b>voorlezen</b> 🔈.'],['🌍','Kies je <b>taal</b>: Nederlands of English, bij Instellingen.'],['➕','<b>Reistijd en pauze</b> vul je in met + en − per kwartier. Een afwijkende tijd typ je zelf.'],['⏳','<b>Tijd voor tijd</b> en <b>extra verlofdagen</b> in het Jaaroverzicht, met corrigeren en een register van elke wijziging.'],['🏝️','Een vrije dag neem je op uit <b>verlof of TVT</b>, een hele dag of een deel ervan.'],['🗓️','Een seintje als er <b>volgende week nog geen planning</b> is, en een herinnering om <b>verlof in Nmbrs</b> aan te vragen.'],['🔄','<b>Planning is geüpdatet</b>: een korte melding als je planning is bijgewerkt.'],['🔗','Een stap-voor-stap uitleg: <b>waar vind ik de link in Altus?</b>'],['🎨','Een rustiger hoofdscherm, het opbouwende logo bij het opstarten, en vernieuwde hulp.']]},
  {v:'6.9',items:[['🌤️','Het <b>opstartscherm</b> laat het weer van dat moment zien: zon, wolken, regen, sneeuw of een sterrenhemel.'],['✅','Klopt de planning? Tik in je dag op <b>Direct bevestigen</b>.'],['⏰','Vandaag telt pas als <b>nog bevestigen</b> na het einde van je dienst.'],['📊','<b>Deze week</b> toont een balkje: hoeveel uur je al hebt van je contract. Komende weken tonen je geplande uren.'],['🔴','Op het <b>app-icoon</b> zie je hoeveel dagen je nog moet bevestigen.'],['📨','Een herinnering als je de uren van <b>vorige maand</b> nog niet hebt verstuurd.'],['✉️','<b>Back-up naar je mail</b>: met één tik in Menu → Back-up.'],['💬','Een bericht via Help en ondersteuning gaat nu <b>rechtstreeks</b> naar Jelle.'],['🏆','In december: <b>jouw jaar in cijfers</b>, met leuke feiten over transport. En een felicitatie bij elke 500 uur.'],['📅','Bij Planning kies je <b>vanaf welke datum</b> je planning wordt gebruikt.'],['🧭','Terugvegen in het menu gaat <b>een stap terug</b>. Het menu sluit je met het kruisje.'],['🎨','Een rustiger hoofdscherm en <b>duidelijkere koppen</b> bij Instellingen, met Opslaan altijd in beeld.']]},
@@ -3669,7 +3787,7 @@ function openYear(y){y=y||Y;const D=yearData(y),mx=Math.max(1,...D.mo.map(x=>x.h
 function openAbout(){$('#layer').innerHTML=`<div class="veil pop" id="veil"><div class="sheet aboutsheet" role="dialog" aria-modal="true" aria-label="Over JobTijd"><img class="ablogo" src="${animIcon(3)}" alt=""><h2>JobTijd</h2><p class="abhand">jouw uren, zonder gedoe</p>
   <div class="abtxt"><p>Elke maand opnieuw je uren bij elkaar zoeken, overtypen in een Excel en hopen dat je niets vergeten bent: dat kon makkelijker. Daarom heb ik JobTijd gebouwd.</p><p>Je planning staat er al in, je bevestigt je dag met één tik en aan het eind van de maand staat je Excel klaar. Minder gedoe, meer vrije tijd over.</p><p>Heb je een idee om de app nog beter te maken? Laat het me weten via <button type="button" class="ablink" id="abhelp">Help en ondersteuning</button>.</p><p class="absign">Jelle</p></div>
   <p class="abmeta">Bedacht en gebouwd door <b>Jelle Rotensen</b><br>versie ${APP_VERSION} · ${APP_DATE}</p><button type="button" class="btn" id="abok">Sluiten</button></div></div>`;
-  const cl=()=>{$('#layer').innerHTML=''};$('#abok').onclick=cl;$('#abhelp').onclick=()=>openHelp('');$('#veil').onclick=ev=>{if(ev.target.id==='veil')cl()}}
+  const cl=()=>{if(menuSub){menuSub=false;openMenu()}else $('#layer').innerHTML=''};$('#abok').onclick=cl;$('#abhelp').onclick=()=>openHelp('');$('#veil').onclick=ev=>{if(ev.target.id==='veil')cl()}}
 // einde van de maand: één keer per dag een melding, alleen met de knop Begrepen
 function eomPop(){const td=tdKey(),y=now.getFullYear(),m=now.getMonth();if(S.eomSeen===td||!hasData(y,m)||lastWeek(y,m)>now||$('#layer').innerHTML)return;buzz('info');
   if(Y!==y||M!==m)return;const tt=monthTotals(),nd=tt.due+tt.open;S.eomSeen=td;save();
