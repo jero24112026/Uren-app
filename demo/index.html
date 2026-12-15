@@ -1710,7 +1710,7 @@ const BOL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFcAAABXCAYAAABxyNlsAAB
 const themeOf=()=>S.theme==='light'||S.theme==='dark'?S.theme:'auto';
 function applyTheme(){const t=themeOf(),r=document.documentElement;if(t==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);
   const dk=t==='dark'||(t==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.querySelectorAll('meta[name=theme-color]').forEach(m=>{if(t==='auto'){m.setAttribute('content',m.getAttribute('media').includes('dark')?'#0F0F10':'#E6E6E8')}else m.setAttribute('content',dk?'#0F0F10':'#E6E6E8')})}
-const APP_VERSION='7.2',APP_DATE='15 december 2026',APP_BUILD='2026-12-15d';
+const APP_VERSION='7.2',APP_DATE='15 december 2026',APP_BUILD='2026-12-15e';
 // niet inzoomen: knijpen (iOS) en dubbeltikken tegenhouden
 ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
@@ -4153,6 +4153,8 @@ function reisKomend(dagen,van){const t0=new Date(now.getFullYear(),now.getMonth(
 function reisParen(lijst){const pr=[];for(let i=1;i<lijst.length;i++){const a=lijst[i-1],b=lijst[i];if(a.laatste&&b.eerste&&a.laatste!==b.eerste&&reisVolgend(a.d,b.d))pr.push([a.laatste,b.eerste])}return pr}
 function reisVolgend(a,b){const dd=new Date(a);do{dd.setDate(dd.getDate()+1)}while((dd.getDay()===0||dd.getDay()===6)&&!S.plans[key(dd.getFullYear(),dd.getMonth(),dd.getDate())]&&dd<b);return +dd===+b}
 async function reisCheck(){if(!(S.reisAan===true||S.rtVoorstel)||!S.woon||!(S.wk&&canPost())||window.DEMO)return;S.reis=S.reis||{};S.reisT=S.reisT||{};
+  // betere plaatszoeker op de server (adres zonder bedrijfsnaam, geen merknamen): oude zoekresultaten één keer opnieuw laten zoeken
+  if((S.reisV||0)<2){S.reis={};S.reisT={};S.reisDag={};S.reisV=2;S.reisZien='';S.reisPop=''}
   const nu=Date.now(),lijst=reisKomend(14,S.rtVoorstel?-35:1),nieuw=[...new Set(lijst.flatMap(x=>x.locs))].filter(l=>!S.reis[l]||nu-S.reis[l].t>30*864e5),
     paren=reisParen(lijst).filter(([a,b])=>!S.reisT[a+'|'+b]);S.reisDag=S.reisDag||{};
   // per komende lesdag: rijtijd met historische files (TomTom), als de server dat kan
