@@ -273,6 +273,78 @@ table.t2 td.bz{white-space:normal;min-width:10rem;color:var(--muted);font-size:.
 .chk{display:inline-flex;align-items:center;gap:.3rem;font-size:.78rem;padding:.2rem .5rem;border:1px solid var(--line);border-radius:.5rem;background:var(--bg);cursor:pointer;user-select:none}
 .chk input{width:.95rem;height:.95rem;accent-color:var(--action)}
 select.mini{font-size:.8rem;border:1px solid var(--edge);border-radius:.45rem;background:var(--surface);padding:.2rem .35rem;min-height:2rem}
+
+/* planning en productiviteit */
+.phead{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}
+.t.sm{min-height:2rem;padding:.25rem .5rem;font-size:.82rem;width:auto}
+.prows{display:grid;gap:.15rem}
+.prow{display:grid;grid-template-columns:minmax(10rem,14rem) 1fr 5.2rem;gap:.8rem;align-items:center;padding:.4rem 0;border-bottom:1px solid var(--line)}
+.prow.kop{border:0;padding:0 0 .9rem}
+.pn{display:flex;align-items:center;gap:.5rem;border:0;background:transparent;text-align:left;padding:.15rem;border-radius:.5rem;min-width:0;color:inherit}.pn:hover{background:var(--bg)}
+.pn b{display:block;font-size:.86rem}.pn small{color:var(--muted);font-size:.72rem}
+.pp{text-align:right;display:grid;line-height:1.1}.pp b{font-family:var(--display);font-size:1.25rem}.pp small{font-size:.68rem;color:var(--muted)}
+.pbar{position:relative;display:flex;height:1.3rem;border-radius:.4rem;background:var(--line);gap:1px}
+.pbar>.sg:first-child{border-radius:.4rem 0 0 .4rem}.pbar>.sg:nth-last-child(2){border-radius:0 .4rem .4rem 0}
+.pbar.groot{height:2.1rem}
+.sg{border:0;padding:0;background:var(--k);min-width:3px;cursor:pointer;color:#fff;font-size:.7rem;font-weight:700;display:grid;place-items:center;transition:filter .15s;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.sg:hover,.sg:focus-visible{filter:brightness(1.12);outline:2px solid var(--fg);outline-offset:-2px}
+.sg.np,.leg i.np,.mini i.np,.cl i.np{background:repeating-linear-gradient(135deg,var(--k) 0 6px,color-mix(in srgb,var(--k) 72%,#fff) 6px 9px)}
+.sg.leeg,.leg i.leeg,.mini i.leeg,.cl i.leeg{background:repeating-linear-gradient(135deg,transparent 0 5px,color-mix(in srgb,var(--k) 55%,transparent) 5px 7px);box-shadow:inset 0 0 0 1px var(--k);color:var(--fg);text-shadow:none}
+.nrm{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--fg);pointer-events:none;box-shadow:0 0 0 1px var(--surface)}
+.pas{position:relative;height:1.4rem}.zones{display:flex;height:.4rem;border-radius:.2rem;overflow:hidden;margin-top:1rem}.zones i{display:block}
+.tk span,.tk b{position:absolute;top:0;transform:translateX(-50%);font-size:.66rem;color:var(--muted)}.tk span:first-child{transform:none}.tk span:last-of-type{transform:translateX(-100%)}
+.tk b{top:auto;bottom:-1.15rem;color:var(--fg);font-weight:700;white-space:nowrap}
+.leg{display:flex;flex-wrap:wrap;gap:.35rem .9rem;margin-top:.7rem;font-size:.74rem;color:var(--muted)}.leg span{display:inline-flex;align-items:center;gap:.35rem}.leg i{width:.95rem;height:.7rem;border-radius:.2rem;background:var(--k);display:inline-block}.leg small{font-size:.68rem}
+.cbars{display:grid;gap:.2rem}
+.cb{display:grid;grid-template-columns:8.5rem 1fr 4.4rem 2.6rem;gap:.55rem;align-items:center;border:0;background:transparent;padding:.3rem .35rem;border-radius:.5rem;text-align:left;font-size:.82rem;color:inherit}
+.cb:hover,.cb.on{background:var(--bg)}.cb.on{box-shadow:inset 0 0 0 2px var(--action)}
+.cl{display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap;overflow:hidden}.cl i{width:.8rem;height:.8rem;border-radius:.2rem;background:var(--k);flex:none}
+.ct{height:.55rem;background:var(--line);border-radius:.3rem;overflow:hidden}.ct i{display:block;height:100%;background:var(--k);border-radius:.3rem}
+.cb b{text-align:right;font-size:.8rem}.cb small{text-align:right;color:var(--muted);font-size:.72rem}
+.dot{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.4rem}
+.sw{position:relative;display:inline-block;width:2.2rem;height:1.25rem;vertical-align:middle}.sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}.sw span{position:absolute;inset:0;background:var(--edge);border-radius:1rem;transition:.2s}.sw span::after{content:'';position:absolute;left:.15rem;top:.15rem;width:.95rem;height:.95rem;border-radius:50%;background:#fff;transition:.2s}.sw input:checked+span{background:var(--ok)}.sw input:checked+span::after{transform:translateX(.95rem)}.sw input:focus-visible+span{outline:2px solid var(--action);outline-offset:2px}
+.regels td{font-size:.8rem}
+input[type=range]{accent-color:var(--action);width:100%}
+.mwrap{display:grid;grid-template-columns:9.5rem 1fr;gap:.8rem;align-items:center;margin-bottom:.7rem}.meter{width:100%;color:var(--fg)}
+.kpis.rk{grid-template-columns:repeat(3,1fr)}.kpis.rk .kpi b{font-size:1.15rem}
+.wbars{display:flex;gap:.6rem;align-items:stretch;height:7.5rem;margin-top:.8rem;padding:0 .2rem}
+.wb{flex:1;display:grid;grid-template-rows:1fr auto auto;justify-items:center;font-size:.72rem;min-height:0}.wb small{color:var(--muted)}
+.wb .st{width:min(2.4rem,100%);display:flex;flex-direction:column;justify-content:flex-end;min-height:0}.wb .st i{display:block;width:100%;flex:none}
+.wb .mee{background:var(--ok);border-radius:.3rem .3rem 0 0;order:1}.wb .af{background:var(--edge);order:2;border-radius:0 0 .2rem .2rem}
+.cal5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.35rem}.cal5>b{font-size:.7rem;color:var(--muted);text-transform:uppercase;padding-left:.2rem}
+.cd{border:1px solid var(--line);background:var(--surface);border-radius:.55rem;padding:.35rem .4rem;text-align:left;display:grid;gap:.25rem;min-height:4.4rem;align-content:start;position:relative;font-size:.7rem;color:inherit}
+.cd:hover{border-color:var(--action)}.cd .dn{font-weight:700;font-size:.8rem}.cd small{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cd em{position:absolute;top:.3rem;right:.35rem;font-style:normal;font-size:.66rem;color:var(--blue);font-weight:600}
+.cd.afw{background:var(--bg)}.cd.uit{opacity:.28}
+.mini{display:flex;height:.55rem;border-radius:.25rem;overflow:hidden;gap:1px}.mini i{display:block;background:var(--k)}
+.sub2{font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:.2rem 0 -.3rem}
+@media (max-width:760px){.prow{grid-template-columns:1fr 4rem;gap:.3rem .6rem}.prow .pbar{grid-column:1/-1;grid-row:2}.prow.kop{display:none}.cb{grid-template-columns:7rem 1fr 3.9rem}.cb small{display:none}.mwrap{grid-template-columns:7.5rem 1fr}.cd small{display:none}.kpis.rk{grid-template-columns:1fr 1fr 1fr}}
+.rt tbody tr{cursor:pointer}.rt tbody tr:hover{background:var(--bg)}.rn{display:inline-flex;align-items:center;gap:.45rem;font-weight:600}
+.rbar{display:flex;height:.6rem;width:9rem;border-radius:.3rem;overflow:hidden;background:var(--line)}.rbar i{display:block}.rbar .af{background:var(--edge)}.rbar .mee{background:var(--ok)}
+.nrmset{display:flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:600;border:1px solid var(--line);border-radius:.5rem;padding:.25rem .6rem;background:var(--bg)}.nrmset input{width:7rem}.nrmset b{min-width:2.6rem;text-align:right;font-family:var(--display);font-size:1rem}
+.gl{display:grid;gap:.35rem}
+.gr{display:grid;grid-template-columns:minmax(9rem,12rem) 1fr auto;gap:.7rem;align-items:center;padding:.5rem .6rem;border:1px solid var(--line);border-radius:.6rem}
+.gr.open{border-color:color-mix(in srgb,var(--action) 55%,var(--line));background:color-mix(in srgb,var(--sun) 45%,transparent)}
+.gi{display:grid;gap:.1rem;font-size:.82rem}.gi small{color:var(--muted);font-size:.74rem}.gi .vs{color:var(--fg)}
+.gk{display:flex;gap:.35rem;flex-wrap:wrap;align-items:center;justify-content:flex-end}.gd{font-size:.8rem}
+.gw{min-height:0;padding:0 .2rem;font-size:.75rem}
+.cd .gw2{top:auto;bottom:.3rem;color:var(--action);font-weight:700;background:var(--sun);border-radius:.3rem;padding:0 .3rem}
+.tm{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted);font-size:.78rem;width:6.5rem}
+.pz td{color:var(--muted);font-size:.8rem}.gtr td{background:color-mix(in srgb,var(--sun) 50%,transparent)}.gtr .gk{justify-content:flex-start}
+.taart{display:grid;grid-template-columns:minmax(10rem,15rem) 1fr;gap:1.2rem;align-items:center}
+.taart svg{width:100%;overflow:visible}
+.tp{cursor:pointer;transition:transform .15s;transform-origin:100px 100px;outline:none}.tp:hover,.tp:focus-visible{transform:scale(1.05)}.tp:focus-visible path{stroke:var(--fg);stroke-width:2.5}
+.tp text{font-size:11px;font-weight:800;fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.35);stroke-width:2.5px;pointer-events:none;font-family:var(--font)}
+.tl{display:grid;gap:.15rem}
+.tli{display:grid;grid-template-columns:1rem 1fr 2.8rem 4.4rem;gap:.5rem;align-items:center;border:0;background:transparent;padding:.3rem .4rem;border-radius:.45rem;text-align:left;font-size:.82rem;color:inherit}
+.tli:hover{background:var(--bg)}.tli i{width:.9rem;height:.9rem;border-radius:.2rem;background:var(--k)}.tli b{text-align:right}.tli small{text-align:right;color:var(--muted)}
+.tli i.np{background:repeating-linear-gradient(135deg,var(--k) 0 4px,color-mix(in srgb,var(--k) 72%,#fff) 4px 6px)}
+.tli i.leeg{background:repeating-linear-gradient(135deg,transparent 0 3px,color-mix(in srgb,var(--k) 55%,transparent) 3px 5px);box-shadow:inset 0 0 0 1px var(--k)}
+@media (max-width:760px){.gr{grid-template-columns:1fr}.gk{justify-content:flex-start}.nrmset{width:100%}.nrmset input{flex:1}.taart{grid-template-columns:1fr}.taart svg{max-width:14rem;margin:0 auto}}
+.tl{max-width:28rem}.regels{table-layout:fixed}.regels th:last-child,.regels td:last-child{width:5.5rem}
+.gr.kort{grid-template-columns:5.5rem 1fr;gap:.35rem .6rem}.gr.kort .gk{grid-column:1/-1;justify-content:flex-start}
+.at{display:inline-block;font-size:.66rem;font-weight:700;border-radius:.35rem;padding:0 .35rem;margin-right:.2rem;vertical-align:1px}.at.gat{background:var(--soft);color:var(--accent)}.at.extra{background:var(--bluesoft);color:var(--blue)}.at.minder{background:var(--sun);color:var(--sun-ink)}
+.regels td{white-space:normal;vertical-align:top}.regels td:first-child{word-break:break-word}
 </style>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <div id="layer"></div>
@@ -305,7 +377,7 @@ $('#lgLogo').innerHTML=drawnLogo();$('#lgMini').innerHTML=drawnLogo();$('#sbLogo
 
 // ---------- pictogrammen ----------
 const sv=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-const IC={
+const IC={chart:sv('<path d="M3 21h18"/><rect x="5" y="11" width="3" height="7" rx="1"/><rect x="10.5" y="6" width="3" height="12" rx="1"/><rect x="16" y="9" width="3" height="9" rx="1"/>'),
  uren:sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
  verlof:sv('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'),
  decl:sv('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'),
@@ -405,18 +477,18 @@ $('#lgf').onsubmit=e=>{e.preventDefault();$('#login').style.display='none';$('#a
 $('#uit').onclick=()=>{$('#app').classList.remove('on');$('#login').style.display='grid';stap(1);$('#lgLogo').innerHTML=drawnLogo()};
 
 // ---------- navigatie ----------
-const NAV=[['Werk',[['home','Overzicht','home'],['inbox','Te beoordelen','inbox'],['kal','Verlofkalender','cal']]],
+const NAV=[['Werk',[['home','Overzicht','home'],['inbox','Te beoordelen','inbox'],['kal','Verlofkalender','cal'],['prod','Planning en productiviteit','chart']]],
  ['Collega\'s',[['coll','Collega\'s en tegoeden','ppl'],['tg','Tegoeden inlezen','key'],['jub','Jubilea','cake']]],
  ['Instellingen',[['beheer','Beheer en rechten','shield'],['app','Zo ziet de app het','phone']]]];
-const TTL={home:'Overzicht',inbox:'Te beoordelen',kal:'Verlofkalender',coll:"Collega's en tegoeden",tg:'Tegoeden inlezen',jub:'Jubilea',beheer:'Beheer en rechten',app:'Zo ziet de app het'};
+const TTL={home:'Overzicht',inbox:'Te beoordelen',kal:'Verlofkalender',prod:'Planning en productiviteit',coll:"Collega's en tegoeden",tg:'Tegoeden inlezen',jub:'Jubilea',beheer:'Beheer en rechten',app:'Zo ziet de app het'};
 function go(v,arg){V=v;if(v==='inbox'){sel=arg||null;if(arg)ongelezen.delete(arg)}if(v==='coll'){if((arg||null)!==coll)ctab='over';coll=arg||null}closeSide();render();scrollTo(0,0)}
 const closeSide=()=>{$('#side').classList.remove('open');$('#layer').innerHTML=''};
 $('#mt').onclick=()=>{$('#side').classList.add('open');$('#layer').innerHTML='<div class="dim" id="dim"></div>';$('#dim').onclick=closeSide};
 function render(){
- $('#nav').innerHTML=NAV.map(([g,l])=>`<h4>${g}</h4>`+l.map(([v,t,i])=>`<button data-go="${v}" class="${V===v?'on':''}" title="${t}">${IC[i]}<span>${t}</span>${v==='inbox'&&wacht().length?`<span class="n">${wacht().length}</span>`:''}</button>`).join('')).join('');
+ $('#nav').innerHTML=NAV.map(([g,l])=>`<h4>${g}</h4>`+l.map(([v,t,i])=>`<button data-go="${v}" class="${V===v?'on':''}" title="${t}">${IC[i]}<span>${t}</span>${v==='inbox'&&wacht().length?`<span class="n">${wacht().length}</span>`:''}${v==='prod'&&gatOpen()?`<span class="n">${gatOpen()}</span>`:''}</button>`).join('')).join('');
  $('#ttl').textContent=V==='coll'&&coll?pp(coll).naam:V==='inbox'&&sel?'Te beoordelen':TTL[V];
  const nb=wacht().length+jubilea(14).filter(j=>ongelezen.has('jub-'+j.p.id)).length;$('#bellN').textContent=nb||'';$('#bellN').hidden=!nb;
- $('#main').innerHTML=({home,inbox,coll:collV,kal,tg:tgV,jub:jubV,beheer,app:appV}[V])();
+ $('#main').innerHTML=({home,inbox,coll:collV,kal,prod:prodV,tg:tgV,jub:jubV,beheer,app:appV}[V])();
  bind()}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go,g.dataset.arg);$('#pop').hidden=true;return}const o=e.target.closest('[data-open]');if(o){go('inbox',o.dataset.open);$('#pop').hidden=true}
  if(!e.target.closest('#pop')&&!e.target.closest('#bell'))$('#pop').hidden=true});
@@ -584,11 +656,12 @@ function collV(){if(coll)return collDet(pp(coll));
 let ctab='over';
 function collDet(p){const l=I.filter(x=>x.pid===p.id),j=jubilea(365).filter(x=>x.p===p).slice(0,3);
  const logs=l.flatMap(x=>x.log.map(t=>{const m=/^(.+?) · (.*)$/.exec(t)||[0,'',t];return{x,wan:m[1],wat:m[2]}}));
- const tabs=[['over','Overzicht'],['items',`Ingediend (${l.length})`],['log',`Logboek (${logs.length})`]];
+ const tabs=[['over','Overzicht'],['plan','Planning en reistijd'],['items',`Ingediend (${l.length})`],['log',`Logboek (${logs.length})`]];
  let inh='';
  if(ctab==='over')inh=`<div class="two"><section class="col">${tgKaart(p)}</section>
   <section class="col"><div class="card"><h2>Gegevens</h2><dl class="dl"><dt>Regio</dt><dd>${esc(p.regio)}</dd><dt>Contract</dt><dd>${p.contract} uur per week</dd><dt>In dienst sinds</dt><dd>${dg(p.dienst,{day:'numeric',month:'long',year:'numeric'})}</dd><dt>Verjaardag</dt><dd>${dg(p.geb,{day:'numeric',month:'long'})}</dd>${p.trouw?`<dt>Trouwdag</dt><dd>${dg(p.trouw,{day:'numeric',month:'long',year:'numeric'})}</dd>`:''}<dt>App</dt><dd>versie 7.2 · laatst actief vandaag</dd></dl>
   ${j.length?`<div class="list" style="margin-top:.7rem">${j.map(jubRow).join('')}</div>`:''}<p class="hint">Verjaardag en trouwdag deelt de collega zelf vanuit de app, alleen als hij dat wil.</p></div></section></div>`;
+ if(ctab==='plan')inh=planTab(p);
  if(ctab==='items')inh=`<div class="card">${l.length?`<div class="list">${l.map(itemRow).join('')}</div>`:'<p class="empty">Nog niets ingediend.</p>'}</div>`;
  if(ctab==='log')inh=`<div class="card" style="padding:.5rem .4rem">${logs.length?`<div class="scroll"><table class="t2"><thead><tr><th>Wanneer</th><th>Over</th><th>Wat er gebeurde</th></tr></thead><tbody>${logs.map(g=>`<tr><td>${esc(g.wan)}</td><td><button class="back" style="min-height:0;padding:0;font-size:.82rem" data-open="${g.x.id}"><span class="ic ${g.x.type}" style="width:1.5rem;height:1.5rem">${IC[g.x.type]}</span>${esc(g.x.titel)}</button></td><td style="white-space:normal">${esc(g.wat)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Nog niets gebeurd.</p>'}
   <p class="hint" style="padding:0 .5rem">Alles wat er met de uren, aanvragen en declaraties van ${esc(vn(p))} is gebeurd: indienen, vragen, correcties, goedkeuren en terugdraaien.</p></div>`;
@@ -711,7 +784,195 @@ function feedback(){const scherm=$('#app').classList.contains('on')?$('#ttl').te
    dicht();toast(`${IC.check}<span><b>Bedankt voor je feedback!</b><br>Je bericht is naar Jelle gestuurd.</span>`,6000)}
   catch(x){$('#fbst').innerHTML='Versturen lukte niet ('+esc(String(x.message||x).slice(0,120))+'). Mail je feedback anders naar <b>jelle@jobtrans.nl</b>.';b.disabled=false;b.textContent='Versturen'}}}
 $('#fbk').onclick=feedback;
-function bind(){
+// ---------- planning, productiviteit en reistijd ----------
+// Elk blok uit de Altus-planning krijgt een categorie. Productief = training of examen; de rest telt als niet-productief.
+// Vrij, verlof en ziek tellen niet mee: het percentage gaat over de uren dat iemand beschikbaar was.
+let CAT={
+ train:{l:'Training',kl:'#2E8B3E',prod:true},
+ exam:{l:'Examen / toets',kl:'#6CC27E',prod:true},
+ kant:{l:'Kantoor',kl:'#1F5FBF',prod:false},
+ bijs:{l:'Bijscholing',kl:'#8A3FFC',prod:false},
+ wrm:{l:'WRM-dag',kl:'#F07800',prod:false},
+ overl:{l:'Overleg',kl:'#B8860B',prod:false},
+ leeg:{l:'Niet ingepland',kl:'#A2A2A8',prod:false},
+ gat:{l:'Gat in de planning',kl:'#C2410C',prod:false},
+ buiten:{l:'Buiten de planning gewerkt',kl:'#0E7490',prod:false},
+ gatok:{l:'Afwijking, toch productief',kl:'#86C994',prod:true}};
+let GAT={},GTOON=false; // beoordeling per gat: np = niet productief, prod = toch productief, pauze = was pauze
+const hm=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+const REGELS=[['training, code 95, praktijk, theorie, rijles','train'],['examen, toets, CBR','exam'],['kantoor, administratie','kant'],['bijscholing, cursus','bijs'],['WRM','wrm'],['overleg, teamdag, vergadering','overl']];
+let NORM=75,PER='maand',REIS_MEE=false,PSORT='laag',DFILT=null;
+const TITELS={train:['Training Code 95','Praktijktraining C/CE','Theorie vakbekwaamheid','Training ADR basis','Rijtraining BE'],exam:['Praktijkexamen C (CBR)','Toets Code 95'],kant:['Kantoordag'],bijs:['Bijscholing didactiek','Bijscholing digitale tachograaf'],wrm:['WRM-dag'],overl:['Teamoverleg regio']};
+const PLAATS=['Zwolle','Kampen','Deventer','Apeldoorn','Hoogeveen','Emmeloord'];
+// per collega een ander patroon, zodat de verschillen in het voorbeeld zichtbaar zijn
+const MIX={sam:[.72,.08,.08,.04,.04,.02,.02],lisa:[.55,.08,.14,.08,.04,.04,.07],ahmed:[.78,.1,.05,.02,0,.03,.02],erik:[.5,.06,.17,.08,.07,.04,.08],noor:[.62,.1,.1,.06,.04,.04,.04],tom:[.5,.06,.16,.08,.08,.04,.08]};
+function urenVan(p){const it=I.find(x=>x.type==='uren'&&x.pid===p.id);return it?it.dagen:maand(p.id,P.indexOf(p)*5+11)}
+function planning(p){if(p._pl)return p._pl;const u=urenVan(p),ks=Object.keys(CAT).slice(0,7),m=MIX[p.id];let s=P.indexOf(p)*31+17;const rnd=()=>{s=(s*9301+49297)%233280;return s/233280};
+ const kies=()=>{let x=rnd(),a=0;for(let i=0;i<ks.length;i++){a+=m[i];if(x<a)return ks[i]}return 'train'};const r={};
+ for(let d=1;d<=30;d++){const k='2026-11-'+pad(d),w=new Date(k+'T12:00:00').getDay();if(w===0||w===6)continue;
+  const e=u[k];if(e&&(e.vrij||e.ziek)){r[k]={afw:e.vrij?'Vrij':'Ziek',b:[],gaten:[]};continue}
+  if(p.contract<40&&w===3&&p.id!=='noor'){r[k]={afw:'Vaste vrije dag',b:[],gaten:[]};continue}
+  const reisdag=e&&+e.t,c1=reisdag?(rnd()<.85?'train':'exam'):kies(),pl=(e&&e.n&&e.n.replace('Les in ',''))||PLAATS[Math.floor(rnd()*PLAATS.length)];
+  const titel=c=>c==='leeg'?'Nog niets gepland':TITELS[c][Math.floor(rnd()*TITELS[c].length)],plek=c=>c==='kant'||c==='overl'?p.regio:pl;
+  let st=e&&e.s?mins(e.s):(rnd()<.5?450:480),dag=e&&e.s?r2((mins(e.e)-mins(e.s))/60-.5):r2(p.contract/5);
+  const dv=e&&e.s&&rnd()<.14?['eind','begin','later','eerder'][Math.floor(rnd()*4)]:null,D=[1,1.5,2][Math.floor(rnd()*3)];
+  if(dv==='eind')dag=r2(dag-D);if(dv==='begin'){st+=60;dag=r2(dag-1)}if(dv==='later'){st-=60;dag=r2(dag+1)}if(dv==='eerder')dag=r2(dag+D);
+  const blok=(c,van,uur)=>({c,u:r2(uur),t:titel(c),pl:plek(c),s:hm(van),e:hm(van+Math.round(uur*60))});
+  const x=rnd();
+  if(c1!=='leeg'&&x<.09&&dag>=6){ // groot gat tussen twee blokken
+   const G=[1.5,2,2.5,3][Math.floor(rnd()*4)],b2=r2(dag-2-(G-.5)),c2=rnd()<.6?'train':(c1==='train'?'exam':'train');
+   const a=blok(c1,st,2),gs=st+120,ge=gs+Math.round(G*60),b=blok(c2,ge,b2);r[k]={b:[a,b],gaten:[{s:hm(gs),e:hm(ge),u:G,tussen:[a.t,b.t]}]}}
+  else if(c1!=='leeg'&&!reisdag&&x<.38){ // twee blokken met een half uur pauze ertussen
+   const h=r2(Math.round(dag/2*4)/4),c2=c1==='train'?'kant':'train',a=blok(c1,st,h);r[k]={b:[a,blok(c2,st+h*60+30,dag-h)],gaten:[],pauze:{s:a.e,e:hm(st+h*60+30)}}}
+  else r[k]={b:[blok(c1,st,dag)],gaten:[]}}
+ return p._pl=r}
+function weekNr(k){const d=new Date(k+'T12:00:00');d.setDate(d.getDate()+3-(d.getDay()+6)%7);const w1=new Date(d.getFullYear(),0,4);return 1+Math.round(((d-w1)/864e5-3+(w1.getDay()+6)%7)/7)}
+const WEKEN=[...new Set(Object.keys(planning(P[0])).map(weekNr))];
+const inPer=k=>PER==='maand'||weekNr(k)===+PER.slice(1);
+function prodVan(p){const pl=planning(p),u=urenVan(p),per={};Object.keys(CAT).forEach(c=>per[c]=0);let afw=0,reis=0,reisG=0,reisD=0;
+ for(const k in pl){if(!inPer(k))continue;const d=pl[k];if(d.afw){afw+=r2(p.contract/5);continue}d.b.forEach(b=>per[b.c]+=b.u);
+  afwVan(p,k).forEach(a=>{if(a.type==='gat'){if(a.st!=='pauze')per[a.st==='prod'?'gatok':'gat']+=a.tel}else if(a.type==='extra')per[a.st==='prod'?'gatok':'buiten']+=a.u;else per[a.c]=Math.max(0,per[a.c]-a.u)});
+  const e=u[k];if(e&&+e.t){reis+=+e.t;reisG+=Math.max(0,+e.t-1);reisD++}}
+ let besch=Object.values(per).reduce((a,b)=>a+b,0),prod=Object.keys(CAT).filter(c=>CAT[c].prod).reduce((a,c)=>a+per[c],0);
+ if(REIS_MEE)besch+=reisG;
+ return{per,afw,besch:r2(besch),prod:r2(prod),niet:r2(besch-prod),pct:besch?Math.round(prod/besch*100):0,reis:r2(reis),reisG:r2(reisG),reisD}}
+// afwijkingen per dag: gat tussen twee blokken, of de app wijkt aan het begin of eind af van de planning
+function afwVan(p,k){const d=planning(p)[k];if(!d||d.afw)return [];const r=[],K=x=>p.id+'|'+k+'|'+x;
+ d.gaten.forEach(g=>r.push({type:'gat',p,k,s:g.s,e:g.e,u:g.u,tel:r2(g.u-.5),tussen:g.tussen,key:K(g.s)}));
+ const e=urenVan(p)[k];
+ if(e&&e.s&&d.b.length&&d.b.some(b=>b.c!=='leeg')){const f=d.b[0],l=d.b[d.b.length-1],ps=mins(f.s),pe=mins(l.e)+(d.pauze||d.gaten.length?0:30),as=mins(e.s),ae=mins(e.e);
+  if(ps-as>15)r.push({type:'extra',kant:'begin',p,k,s:e.s,e:f.s,u:r2((ps-as)/60),key:K('begin'),app:e.s,plan:f.s});
+  if(as-ps>15)r.push({type:'minder',kant:'begin',p,k,s:f.s,e:e.s,u:r2((as-ps)/60),c:f.c,blok:f.t,key:K('begin'),app:e.s,plan:f.s});
+  if(ae-pe>15)r.push({type:'extra',kant:'eind',p,k,s:hm(pe),e:e.e,u:r2((ae-pe)/60),key:K('eind'),app:e.e,plan:hm(pe)});
+  if(pe-ae>15)r.push({type:'minder',kant:'eind',p,k,s:e.e,e:hm(pe),u:r2((pe-ae)/60),c:l.c,blok:l.t,key:K('eind'),app:e.e,plan:hm(pe)})}
+ r.forEach(a=>a.st=GAT[a.key]);return r}
+function alleAfw(alleen){const r=[];P.forEach(p=>{const pl=planning(p);for(const k in pl){if(alleen&&!inPer(k))continue;r.push(...afwVan(p,k))}});return r}
+const gatOpen=()=>alleAfw().filter(x=>!x.st).length;
+const GST={np:['Niet productief','no'],prod:['Toch productief','ok'],pauze:['Was pauze','grijs'],klopt:['Klopt','grijs'],vraag:['Vraag gesteld','vraag']};
+const OPTIES={gat:[['np','Klopt, niet productief'],['prod','Toch productief'],['pauze','Was pauze']],extra:[['np','Klopt, niet productief'],['prod','Toch productief'],['vraag','Vraag aan collega']],minder:[['klopt','Klopt, minder gewerkt'],['vraag','Vraag aan collega']]};
+function gatKnoppen(x){return x.st?`<span class="pill ${GST[x.st][1]}">${GST[x.st][0]}</span><button class="back gw" data-gat="${x.key}|">Wijzig</button>`:OPTIES[x.type].map(([v,t],i)=>`<button class="btn${i?' ghost':''} sm" data-gat="${x.key}|${v}">${t}</button>`).join('')}
+function afwTekst(x){if(x.type==='gat')return{kop:`${x.s}–${x.e} niets gepland`,uit:`(${nl(x.u)} u) tussen ${esc(x.tussen[0])} en ${esc(x.tussen[1])}`,vs:`0,50 u pauze · <b>${nl(x.tel)} u niet productief</b>`};
+ if(x.type==='extra')return{kop:`${x.s}–${x.e} gewerkt ${x.kant==='begin'?'vóór het eerste blok':'na het laatste blok'}`,uit:`(${nl(x.u)} u) ${x.kant==='begin'?'begin':'eind'} in de app ${x.app}, in de planning ${x.plan}`,vs:`<b>${nl(x.u)} u niet productief</b>, buiten de planning`};
+ return{kop:`${x.s}–${x.e} ${x.kant==='begin'?'later begonnen':'eerder gestopt'} dan gepland`,uit:`(${nl(x.u)} u) ${x.kant==='begin'?'begin':'eind'} in de app ${x.app}, in de planning ${x.plan}`,vs:`<b>${nl(x.u)} u minder ${CAT[x.c].prod?'productief':CAT[x.c].l.toLowerCase()}</b> (${esc(x.blok)})`}}
+const AFWLBL={gat:'Gat',extra:'Extra gewerkt',minder:'Minder gewerkt'};
+function gatRij(x,naam){const t=afwTekst(x);return `<div class="gr${x.st?'':' open'}${naam?'':' kort'}">${naam?`<button class="pn" data-pplan="${x.p.id}">${av(x.p,1)}<span><b>${esc(x.p.naam)}</b><small>${dg(x.k,{weekday:'short',day:'numeric',month:'short'})}</small></span></button>`:`<b class="gd">${dg(x.k,{weekday:'short',day:'numeric',month:'short'})}</b>`}
+ <span class="gi"><span><span class="at ${x.type}">${AFWLBL[x.type]}</span> <b>${t.kop}</b></span><small>${t.uit}</small><small class="vs">Voorstel: ${t.vs}</small></span>
+ <span class="gk">${gatKnoppen(x)}</span></div>`}
+// taartdiagram: elk punt is een categorie, klikbaar
+function taart(per,tot,attr){const ks=Object.keys(CAT).filter(c=>per[c]>0);let a=-Math.PI/2;const R=80,cx=100,cy=100;
+ const punt=(r,h)=>[cx+r*Math.cos(h),cy+r*Math.sin(h)];
+ const stukken=ks.map(c=>{const f=per[c]/(tot||1),b=a+f*Math.PI*2,m=(a+b)/2,[x1,y1]=punt(R,a),[x2,y2]=punt(R,b),[lx,ly]=punt(R*.64,m),groot=f>.5?1:0;
+  const d=f>=.999?`M${cx} ${cy-R}A${R} ${R} 0 1 1 ${cx-.01} ${cy-R}Z`:`M${cx} ${cy}L${x1} ${y1}A${R} ${R} 0 ${groot} 1 ${x2} ${y2}Z`;a=b;
+  return `<g class="tp" tabindex="0" role="button" ${attr(c)} aria-label="${CAT[c].l}: ${nl(per[c])} uur, ${Math.round(f*100)}%"><path d="${d}" fill="${CAT[c].prod?CAT[c].kl:`url(#ts-${c})`}" stroke="var(--surface)" stroke-width="1.5"/>${f>=.06?`<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle">${Math.round(f*100)}%</text>`:''}<title>${CAT[c].l}: ${nl(per[c])} u</title></g>`}).join('');
+ const pat=ks.filter(c=>!CAT[c].prod).map(c=>`<pattern id="ts-${c}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="${c==='leeg'?'var(--surface)':`color-mix(in srgb,${CAT[c].kl} 72%,#fff)`}"/><rect width="4.5" height="7" fill="${CAT[c].kl}" ${c==='leeg'?'opacity=".45"':''}/></pattern>`).join('');
+ const prod=ks.filter(c=>CAT[c].prod).reduce((s2,c)=>s2+per[c],0);
+ return `<div class="taart"><svg viewBox="0 0 200 200" role="group" aria-label="Verdeling van de uren"><defs>${pat}</defs>${stukken}</svg>
+ <div class="tl">${ks.sort((x,y)=>per[y]-per[x]).map(c=>`<button class="tli" ${attr(c)}><i style="--k:${CAT[c].kl}" class="${CAT[c].prod?'':'np'}${c==='leeg'?' leeg':''}"></i><span>${CAT[c].l}</span><b>${Math.round(per[c]/(tot||1)*100)}%</b><small>${nl(per[c])} u</small></button>`).join('')}
+ <p class="hint" style="margin:.4rem 0 0">Effen = productief (${Math.round(prod/(tot||1)*100)}%), gestreept = niet productief.</p></div></div>`}
+const zone=pct=>pct>=NORM?'ok':pct>=NORM-15?'mid':'low';
+const ZK={ok:'var(--ok)',mid:'var(--action)',low:'var(--accent)'},ZT={ok:'Goed',mid:'Let op',low:'Laag'};
+const perTxt=()=>PER==='maand'?'november 2026':'week '+PER.slice(1);
+function balk(p,x,groot){const tot=x.besch||1,segs=Object.keys(CAT).filter(c=>x.per[c]>0).map(c=>`<button class="sg${CAT[c].prod?'':' np'}${c==='leeg'?' leeg':''}" style="flex:${x.per[c]};--k:${CAT[c].kl}" data-seg="${p.id}|${c}" title="${CAT[c].l}: ${nl(x.per[c])} u (${Math.round(x.per[c]/tot*100)}%)">${groot&&x.per[c]/tot>.09?`<span>${Math.round(x.per[c]/tot*100)}%</span>`:''}</button>`).join('');
+ const reis=REIS_MEE&&x.reisG?`<button class="sg np reis" style="flex:${x.reisG};--k:#6B6B71" data-seg="${p.id}|reis" title="Reistijd: ${nl(x.reisG)} u"></button>`:'';
+ return `<div class="pbar${groot?' groot':''}">${segs}${reis}<i class="nrm" style="left:${NORM}%" title="Norm ${NORM}%"></i></div>`}
+function schaal(){return `<div class="pas"><div class="zones"><i style="width:${NORM-15}%;background:var(--soft)"></i><i style="width:15%;background:var(--sun)"></i><i style="flex:1;background:var(--oksoft)"></i></div><div class="tk">${[0,25,50,75,100].map(v=>`<span style="left:${v}%">${v}%</span>`).join('')}<b style="left:${NORM}%">norm ${NORM}%</b></div></div>`}
+function legenda(){return `<div class="leg">${Object.keys(CAT).map(c=>`<span><i style="--k:${CAT[c].kl}" class="${CAT[c].prod?'':'np'}${c==='leeg'?' leeg':''}"></i>${CAT[c].l}${CAT[c].prod?'':' <small>(niet productief)</small>'}</span>`).join('')}${REIS_MEE?'<span><i class="np reis" style="--k:#6B6B71"></i>Reistijd</span>':''}</div>`}
+function perKeuze(){return `<div class="seg"><select class="t sm" id="pper" aria-label="Periode"><option value="maand" ${PER==='maand'?'selected':''}>Hele maand november</option>${WEKEN.map(w=>`<option value="w${w}" ${PER==='w'+w?'selected':''}>Week ${w}</option>`).join('')}</select>
+ <label class="chk"><input type="checkbox" id="preis" ${REIS_MEE?'checked':''}> Reistijd meetellen als niet-productief</label></div>`}
+function prodV(){const rij=P.map(p=>({p,x:prodVan(p)}));const T={prod:0,besch:0,niet:0,leeg:0,reis:0};rij.forEach(({x})=>{T.prod+=x.prod;T.besch+=x.besch;T.niet+=x.niet;T.leeg+=x.per.leeg;T.reis+=x.reisG});
+ const maxReis=Math.max(...rij.map(a=>a.x.reis),1);const tp=T.besch?Math.round(T.prod/T.besch*100):0;
+ const srt={laag:(a,b)=>a.x.pct-b.x.pct,hoog:(a,b)=>b.x.pct-a.x.pct,naam:(a,b)=>a.p.naam.localeCompare(b.p.naam),reis:(a,b)=>b.x.reisG-a.x.reisG}[PSORT];rij.sort(srt);
+ const catTot={};Object.keys(CAT).forEach(c=>catTot[c]=rij.reduce((s,{x})=>s+x.per[c],0));const nietCats=Object.keys(CAT).filter(c=>!CAT[c].prod&&catTot[c]>0).sort((a,b)=>catTot[b]-catTot[a]);const maxN=Math.max(...nietCats.map(c=>catTot[c]),1);
+ const gl=alleAfw(1).sort((a,b)=>(!!a.st)-(!!b.st)||a.k.localeCompare(b.k)),go2=gl.filter(x=>!x.st).length;
+ const tPer={};Object.keys(CAT).forEach(c=>tPer[c]=rij.reduce((s2,{x})=>s2+x.per[c],0));
+ return `<div class="card phead"><div><b>Periode: ${perTxt()}</b><small class="hint" style="margin:0;display:block">Gebaseerd op de planning in Altus en de ingediende uren</small></div>${perKeuze()}
+  <label class="nrmset" title="De norm stel je zelf in.">Norm productief<input type="range" min="50" max="95" step="5" value="${NORM}" id="pnorm" aria-label="Norm productief in procenten"><b id="pnormv">${NORM}%</b></label></div>
+ <div class="kpis"><div class="kpi"><b style="color:${ZK[zone(tp)]}">${tp}%</b><span>Team productief ingepland</span><small>norm ${NORM}% · ${ZT[zone(tp)].toLowerCase()}</small></div>
+  <div class="kpi"><b>${nl(T.prod)}</b><span>Productieve uren</span><small>training en examens</small></div>
+  <div class="kpi"><b>${nl(T.niet-T.leeg-(REIS_MEE?T.reis:0))}</b><span>Niet-productieve uren</span><small>kantoor, bijscholing, WRM, overleg</small></div>
+  <div class="kpi"><b>${nl(T.leeg)}</b><span>Nog niet ingepland</span><small>beschikbaar maar leeg</small></div>
+  <div class="kpi"><b>${nl(T.reis)}</b><span>Reistijd die meetelt</span><small>na aftrek eerste uur per dag</small></div></div>
+ <div class="card"><h2>Verdeling van alle uren van het team</h2>${taart(tPer,T.besch,c=>`data-cat="${c}"`)}<p class="hint">Klik op een punt van de taart om te zien bij wie die uren zitten.</p></div>
+ <div class="card"><div class="h2">Per collega <select class="t sm r" id="psort" aria-label="Sorteren"><option value="laag" ${PSORT==='laag'?'selected':''}>Laagste eerst</option><option value="hoog" ${PSORT==='hoog'?'selected':''}>Hoogste eerst</option><option value="reis" ${PSORT==='reis'?'selected':''}>Meeste reistijd</option><option value="naam" ${PSORT==='naam'?'selected':''}>Op naam</option></select></div>
+  <div class="prows"><div class="prow kop"><span></span>${schaal()}<span></span></div>
+  ${rij.map(({p,x})=>`<div class="prow"><button class="pn" data-pplan="${p.id}">${av(p,1)}<span><b>${esc(p.naam)}</b><small>${nl(x.prod)} / ${nl(x.besch)} u productief</small></span></button>
+   ${balk(p,x)}<span class="pp"><b style="color:${ZK[zone(x.pct)]}">${x.pct}%</b><small>${ZT[zone(x.pct)]}</small></span></div>`).join('')}</div>
+  ${legenda()}<p class="hint">Klik op een stuk van een balk om te zien welke dagen en blokken erachter zitten. Klik op een naam voor de details en de reistijd van die collega. Vrij, verlof en ziek tellen niet mee.</p></div>
+ <div class="card"><div class="h2">Afwijkingen van de planning ${go2?`<span class="pill wacht">${go2} te beoordelen</span>`:'<span class="pill ok">alles beoordeeld</span>'}</div>
+  <p class="hint" style="margin:-.3rem 0 .6rem">Hier staat wat niet klopt tussen de planning en de uren uit de app: een gat van meer dan een half uur tussen twee blokken, of een dag die in de app eerder of later begint of eindigt dan gepland. Bij elk staat een voorstel; jij beslist.</p>
+  ${gl.length?`<div class="gl">${(GTOON?gl:gl.slice(0,5)).map(x=>gatRij(x,1)).join('')}</div>
+  <div class="gk" style="justify-content:flex-start;margin-top:.6rem">${gl.length>5?`<button class="btn ghost sm" id="gtoon">${GTOON?'Minder tonen':`Toon alle ${gl.length}`}</button>`:''}${go2>1?`<button class="btn ghost sm" id="gall">Alle ${go2} voorstellen overnemen</button>`:''}</div>`:'<p class="empty">Geen afwijkingen in deze periode.</p>'}</div>
+ <div class="card"><div class="h2">Reistijd per collega <small class="hint r" style="margin:0">het eerste uur per reisdag gaat eraf, net als in de Excel</small></div>
+  <div class="scroll"><table class="t2 rt"><thead><tr><th>Collega</th><th class="r">Reisdagen</th><th class="r">Ingevuld</th><th class="r">Eerste uur eraf</th><th class="r">Telt als werktijd</th><th class="r">Gem. per reisdag</th><th>Verdeling</th></tr></thead><tbody>
+  ${rij.slice().sort((a,b)=>b.x.reis-a.x.reis).map(({p,x})=>`<tr data-pplan="${p.id}" tabindex="0"><td><span class="rn">${av(p,1)}${esc(p.naam)}</span></td><td class="r">${x.reisD}</td><td class="r">${nl(x.reis)}</td><td class="r">−${nl(x.reisD)}</td><td class="r"><b>${nl(x.reisG)}</b></td><td class="r">${x.reisD?nl(x.reis/x.reisD):'—'}</td><td><span class="rbar"><i class="af" style="flex:${x.reisD}"></i><i class="mee" style="flex:${x.reisG}"></i><i style="flex:${Math.max(0,maxReis-x.reis)}"></i></span></td></tr>`).join('')}
+  </tbody></table></div><p class="hint">Klik op een collega voor de reisdagen per week en waar de reis naartoe ging.</p></div>
+ <div class="two"><section class="card"><h2>Waar gaat de niet-productieve tijd naartoe?</h2>
+  <div class="cbars">${nietCats.map(c=>`<button class="cb" data-cat="${c}"><span class="cl"><i style="--k:${CAT[c].kl}" class="np${c==='leeg'?' leeg':''}"></i>${CAT[c].l}</span><span class="ct"><i style="width:${catTot[c]/maxN*100}%;--k:${CAT[c].kl}"></i></span><b>${nl(catTot[c])} u</b><small>${Math.round(catTot[c]/(T.besch||1)*100)}%</small></button>`).join('')}</div>
+  <p class="hint">Klik op een categorie om te zien bij wie die uren zitten.</p></section>
+  <section class="card"><h2>Zo worden planningsblokken ingedeeld</h2>
+  <table class="t2 regels"><thead><tr><th>Staat in de planning</th><th>Categorie</th><th class="c">Productief</th></tr></thead><tbody>
+  ${REGELS.map(([w,c])=>`<tr><td>${esc(w)}</td><td><i class="dot" style="background:${CAT[c].kl}"></i>${CAT[c].l}</td><td class="c"><label class="sw"><input type="checkbox" data-cprod="${c}" ${CAT[c].prod?'checked':''}><span></span></label></td></tr>`).join('')}
+  <tr><td><i>geen blok gepland</i></td><td><i class="dot" style="background:${CAT.leeg.kl}"></i>Niet ingepland</td><td class="c">nee</td></tr>
+  <tr><td><i>tot een half uur leeg tussen twee blokken</i></td><td>Pauze</td><td class="c">nee</td></tr>
+  <tr><td><i>langer leeg tussen twee blokken</i></td><td><i class="dot" style="background:${CAT.gat.kl}"></i>½ uur pauze, rest beoordeel jij</td><td class="c">jij kiest</td></tr></tbody></table>
+  <p class="hint">Komt er een nieuw soort blok in de planning dat hier nog niet bij staat, dan krijg je een melding en kies je zelf de categorie. De indeling en de norm stel je zelf in; bij Beheer en rechten bepaalt de beheerder wie dat mag.</p></section></div>`}
+// ---- per collega: tabblad Planning en reistijd ----
+function meter(pct){const r=52,c=Math.PI*r,v=Math.min(100,pct)/100,n=NORM/100,a=Math.PI*(1-n),nx=60+Math.cos(a)*r,ny=62-Math.sin(a)*r,nx2=60+Math.cos(a)*(r-14),ny2=62-Math.sin(a)*(r-14);
+ return `<svg viewBox="0 0 120 70" class="meter" role="img" aria-label="${pct}% productief"><path d="M8 62a52 52 0 0 1 104 0" fill="none" stroke="var(--line)" stroke-width="11" stroke-linecap="round"/><path d="M8 62a52 52 0 0 1 104 0" fill="none" stroke="${ZK[zone(pct)]}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${c*v} ${c}"/><line x1="${nx}" y1="${ny}" x2="${nx2}" y2="${ny2}" stroke="var(--fg)" stroke-width="2"/><text x="60" y="56" text-anchor="middle" font-size="20" font-weight="800" fill="currentColor" font-family="var(--display)">${pct}%</text></svg>`}
+function mini(p,k,d){const st=[...d.b.map(b=>({s:b.s,h:`<i style="flex:${b.u};--k:${CAT[b.c].kl}" class="${CAT[b.c].prod?'':'np'}${b.c==='leeg'?' leeg':''}"></i>`})),...d.gaten.map(g=>{const v=GAT[p.id+'|'+k+'|'+g.s],c=v==='prod'?'gatok':'gat';return{s:g.s,h:v==='pauze'?`<i style="flex:${g.u};background:transparent"></i>`:`<i style="flex:${g.u};--k:${CAT[c].kl}" class="${c==='gat'?'np':''}"></i>`}})];return st.sort((a,b)=>a.s.localeCompare(b.s)).map(x=>x.h).join('')}
+function planTab(p){const x=prodVan(p),pl=planning(p),u=urenVan(p),dagen=Object.keys(pl).filter(inPer);
+ const reisdagen=dagen.filter(k=>u[k]&&+u[k].t).map(k=>({k,t:+u[k].t,g:Math.max(0,+u[k].t-1),pl:(u[k].n||'').replace('Les in ','')||'—'}));
+ const wk=WEKEN.filter(w=>PER==='maand'||+PER.slice(1)===w).map(w=>{const r=Object.keys(pl).filter(k=>weekNr(k)===w&&u[k]&&+u[k].t);return{w,t:r.reduce((s,k)=>s+ +u[k].t,0),g:r.reduce((s,k)=>s+Math.max(0,+u[k].t-1),0)}});const mx=Math.max(...wk.map(a=>a.t),1);
+ const lang=reisdagen.slice().sort((a,b)=>b.t-a.t)[0];
+ const catRows=Object.keys(CAT).filter(c=>x.per[c]>0).map(c=>`<button class="cb${DFILT===c?' on':''}" data-dfilt="${c}"><span class="cl"><i style="--k:${CAT[c].kl}" class="${CAT[c].prod?'':'np'}${c==='leeg'?' leeg':''}"></i>${CAT[c].l}</span><span class="ct"><i style="width:${x.per[c]/(x.besch||1)*100}%;--k:${CAT[c].kl}"></i></span><b>${nl(x.per[c])} u</b><small>${Math.round(x.per[c]/(x.besch||1)*100)}%</small></button>`).join('');
+ const eerste=new Date('2026-11-02T12:00:00');
+ const cal=dagen.map(k=>{const d=pl[k],e=u[k],dn=new Date(k+'T12:00:00'),wd=(dn.getDay()+6)%7;const uit=DFILT&&!((d.b||[]).some(b=>b.c===DFILT)||((DFILT==='gat'||DFILT==='gatok')&&(d.gaten||[]).some(g=>(GAT[p.id+'|'+k+'|'+g.s]==='prod'?'gatok':GAT[p.id+'|'+k+'|'+g.s]==='pauze'?'':'gat')===DFILT)));
+  return `<button class="cd${d.afw?' afw':''}${uit?' uit':''}" style="grid-column:${wd+1}" data-dag="${p.id}|${k}"><span class="dn">${dn.getDate()}</span>${d.afw?`<small>${d.afw}</small>`:`<span class="mini">${mini(p,k,d)}</span>${afwVan(p,k).some(a=>!a.st)?'<em class="gw2" title="Afwijking van de planning, nog te beoordelen">afwijking</em>':''}<small>${esc(d.b[0].t)}</small>`}${e&&+e.t?`<em title="Reistijd">🚐 ${nl(+e.t)}</em>`:''}</button>`}).join('');
+ return `<div class="card phead"><div><b>Planning en reistijd</b><small class="hint" style="margin:0;display:block">Uit de planning in Altus en de ingediende uren · ${perTxt()}</small></div>${perKeuze()}</div>
+ <div class="two"><section class="card"><h2>Productief ingepland</h2>
+  <div class="mwrap">${meter(x.pct)}<div><b style="font-size:1.05rem;color:${ZK[zone(x.pct)]}">${ZT[zone(x.pct)]}</b><p class="hint" style="margin:.2rem 0 0">${nl(x.prod)} van de ${nl(x.besch)} beschikbare uren is training of examen. Norm: ${NORM}%.${x.afw?` ${nl(x.afw)} u vrij/ziek telt niet mee.`:''}</p></div></div>
+  ${taart(x.per,x.besch,c=>`data-dfilt="${c}"`)}
+  ${(()=>{const g=alleAfw(1).filter(y=>y.p===p);return g.length?`<h4 class="sub2" style="margin:1rem 0 .45rem">Afwijkingen van de planning</h4><div class="gl">${g.map(y=>gatRij(y,0)).join('')}</div>`:''})()}
+  <p class="hint">Klik op een punt van de taart om die dagen in de planning hieronder op te lichten.${DFILT?' <button class="back" data-dfilt="" style="display:inline;min-height:0;padding:0">Alles weer tonen</button>':''}</p></section>
+ <section class="card"><h2>Reistijd</h2>
+  <div class="kpis rk"><div class="kpi"><b>${nl(x.reis)}</b><span>Ingevuld</span><small>${x.reisD} reisdag${x.reisD===1?'':'en'}</small></div><div class="kpi"><b>−${nl(x.reisD)}</b><span>Eerste uur eraf</span><small>1 uur per reisdag</small></div><div class="kpi"><b style="color:var(--ok)">${nl(x.reisG)}</b><span>Telt als werktijd</span><small>komt in de Excel</small></div></div>
+  ${wk.length>1?`<div class="wbars">${wk.map(a=>`<div class="wb"><span class="st"><i class="af" style="height:${(a.t-a.g)/mx*100}%"></i><i class="mee" style="height:${a.g/mx*100}%"></i></span><b>${nl(a.t)}</b><small>wk ${a.w}</small></div>`).join('')}</div><div class="leg"><span><i style="--k:var(--ok)"></i>Telt als werktijd</span><span><i style="--k:var(--edge)"></i>Eerste uur eraf</span></div>`:''}
+  ${reisdagen.length?`<table class="t2" style="margin-top:.6rem"><thead><tr><th>Dag</th><th>Les in</th><th class="r">Reistijd</th><th class="r">Telt mee</th></tr></thead><tbody>${reisdagen.map(r=>`<tr><td>${dg(r.k)}</td><td>${esc(r.pl)}</td><td class="r">${nl(r.t)}</td><td class="r"><b>${nl(r.g)}</b></td></tr>`).join('')}</tbody></table>`:'<p class="empty">Geen reistijd in deze periode.</p>'}
+  ${lang?`<p class="hint">Langste reis: ${dg(lang.k,{weekday:'long',day:'numeric',month:'long'})} naar ${esc(lang.pl)}, ${nl(lang.t)} uur.</p>`:''}</section></div>
+ <div class="card"><h2>Planning per dag</h2><div class="cal5"><b>ma</b><b>di</b><b>wo</b><b>do</b><b>vr</b>${cal}</div>${legenda()}<p class="hint">Klik op een dag voor de blokken uit de planning naast de uren die ${esc(vn(p))} heeft ingevuld.</p></div>`}
+function segModal(pid,c){const p=pp(pid),pl=planning(p),u=urenVan(p);let rows=[];
+ for(const k in pl){if(!inPer(k))continue;if(c==='reis'){const e=u[k];if(e&&+e.t)rows.push(`<tr><td>${dg(k)}</td><td>Reistijd ${esc((e.n||'').replace('Les in ','naar '))}</td><td class="r">${nl(Math.max(0,+e.t-1))} u</td></tr>`);continue}
+  (pl[k].b||[]).filter(b=>b.c===c).forEach(b=>rows.push(`<tr><td>${dg(k)}</td><td>${esc(b.t)}<small class="hint" style="display:block;margin:0">${esc(b.pl)}</small></td><td class="r">${nl(b.u)} u</td></tr>`))}
+ const naam=c==='reis'?'Reistijd':CAT[c].l;
+ $('#layer').innerHTML=`<div class="modal" id="mdl"><div class="mbox"><h3>${esc(vn(p))} · ${naam}</h3><p class="hint" style="margin:0 0 .5rem">${perTxt()} · ${rows.length} blok${rows.length===1?'':'ken'}${c!=='reis'?` · ${CAT[c].prod?'productief':'niet productief'}`:''}</p>
+ <div class="scroll" style="max-height:55vh"><table class="t2"><tbody>${rows.join('')||'<tr><td>Geen blokken.</td></tr>'}</tbody></table></div>
+ <div class="act"><button class="btn ghost" data-pplan="${pid}">Naar ${esc(vn(p))}</button><button class="btn" id="mx">Sluiten</button></div></div></div>`;mBind()}
+function catModal(c){const r=P.map(p=>({p,u:prodVan(p).per[c]})).filter(a=>a.u>0).sort((a,b)=>b.u-a.u);
+ $('#layer').innerHTML=`<div class="modal" id="mdl"><div class="mbox"><h3>${CAT[c].l} · ${perTxt()}</h3><div class="list">${r.map(a=>`<button class="it" data-seg="${a.p.id}|${c}">${av(a.p,1)}<span><b>${esc(a.p.naam)}</b><small>${nl(a.u)} uur</small></span></button>`).join('')}</div><div class="act"><button class="btn" id="mx">Sluiten</button></div></div></div>`;mBind()}
+function dagModal(pid,k){const p=pp(pid),d=planning(p)[k],e=urenVan(p)[k],b=bereken(e);
+ $('#layer').innerHTML=`<div class="modal" id="mdl"><div class="mbox"><h3 data-dag="${pid}|${k}">${esc(vn(p))} · ${dg(k,{weekday:'long',day:'numeric',month:'long'})}</h3>
+ <h4 class="sub2">Gepland in Altus</h4>${d.afw?`<p>${d.afw}</p>`:`<table class="t2"><tbody>${[...d.b.map(x=>({s:x.s,h:`<tr><td class="tm">${x.s}–${x.e}</td><td><i class="dot" style="background:${CAT[x.c].kl}"></i>${esc(x.t)}<small class="hint" style="display:block;margin:0">${esc(x.pl)} · ${CAT[x.c].l}${CAT[x.c].prod?'':' (niet productief)'}</small></td><td class="r">${nl(x.u)} u</td></tr>`})),
+  ...(d.pauze?[{s:d.pauze.s,h:`<tr class="pz"><td class="tm">${d.pauze.s}–${d.pauze.e}</td><td>Pauze</td><td class="r">0,50 u</td></tr>`}]:[]),
+  ...afwVan(p,k).map(y=>{const t=afwTekst(y);return{s:y.s,h:`<tr class="gtr"><td class="tm">${y.s}–${y.e}</td><td><span class="at ${y.type}">${AFWLBL[y.type]}</span> <b>${t.kop.replace(/^\S+ /,'')}</b><small class="hint" style="display:block;margin:0">Voorstel: ${t.vs}</small><span class="gk" style="margin-top:.35rem">${gatKnoppen(y)}</span></td><td class="r">${nl(y.u)} u</td></tr>`}})].sort((a,b)=>a.s.localeCompare(b.s)).map(y=>y.h).join('')}</tbody></table>`}
+ <h4 class="sub2">Ingevuld in de app</h4>${b?`<table class="t2"><tbody><tr><td>Werktijd</td><td class="r">${e.s}–${e.e}, pauze ${e.p} min</td></tr><tr><td>Totaal</td><td class="r"><b>${nl(b.F)} u</b></td></tr><tr><td>Reistijd</td><td class="r">${+e.t?`${nl(+e.t)} u, telt ${nl(b.G)} u mee`:'geen'}</td></tr></tbody></table>`:`<p>${e&&e.vrij?'Vrij':e&&e.ziek?'Ziek':'Nog niets ingevuld'}</p>`}
+ <div class="act"><button class="btn" id="mx">Sluiten</button></div></div></div>`;mBind()}
+function mBind(){$$('#mdl [data-gat]').forEach(b=>b.onclick=()=>{zetGat(b.dataset.gat);const t=$('#mdl')?null:null;const h=b.dataset.gat.split('|');dagModal(h[0],h[1])});const c=()=>$('#layer').innerHTML='';$('#mx').onclick=c;$('#mdl').onclick=e=>{if(e.target.id==='mdl')c()};$$('#mdl [data-pplan]').forEach(b=>b.onclick=()=>naarPlan(b.dataset.pplan));$$('#mdl [data-seg]').forEach(b=>b.onclick=()=>{const[pid,c2]=b.dataset.seg.split('|');segModal(pid,c2)})}
+function naarPlan(id){$('#layer').innerHTML='';ctab='plan';coll=id;V='coll';DFILT=null;render();scrollTo(0,0)}
+function zetGat(v){const i=v.lastIndexOf('|'),key=v.slice(0,i),st=v.slice(i+1);if(st==='vraag'){const p=pp(key.split('|')[0]);toast(`De vraag gaat naar ${esc(vn(p))} in de app, met de dag en de tijden erbij.`)}if(st)GAT[key]=st;else delete GAT[key];render()}
+function prodBind(){
+ $$('#main [data-gat]').forEach(b=>b.onclick=()=>zetGat(b.dataset.gat));
+ const gt=$('#gtoon');if(gt)gt.onclick=()=>{GTOON=!GTOON;render()};const ga=$('#gall');if(ga)ga.onclick=()=>{alleAfw(1).filter(x=>!x.st).forEach(x=>GAT[x.key]=OPTIES[x.type][0][0]);render()};
+ $$('#main .tp').forEach(g=>g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+ $$('[data-seg]').forEach(b=>b.onclick=e=>{e.stopPropagation();const[pid,c]=b.dataset.seg.split('|');segModal(pid,c)});
+ $$('[data-cat]').forEach(b=>b.onclick=()=>catModal(b.dataset.cat));
+ $$('[data-pplan]').forEach(b=>b.onclick=()=>naarPlan(b.dataset.pplan));
+ $$('[data-dag]').forEach(b=>b.onclick=()=>{const[pid,k]=b.dataset.dag.split('|');dagModal(pid,k)});
+ $$('[data-dfilt]').forEach(b=>b.onclick=()=>{DFILT=b.dataset.dfilt&&DFILT!==b.dataset.dfilt?b.dataset.dfilt:null;render()});
+ $$('[data-cprod]').forEach(b=>b.onchange=()=>{CAT[b.dataset.cprod].prod=b.checked;render()});
+ const o=$('#pper');if(o)o.onchange=()=>{PER=o.value;render()};const r=$('#preis');if(r)r.onchange=()=>{REIS_MEE=r.checked;render()};
+ const s=$('#psort');if(s)s.onchange=()=>{PSORT=s.value;render()};const n=$('#pnorm');if(n){n.oninput=()=>{$('#pnormv').textContent=n.value+'%'};n.onchange=()=>{NORM=+n.value;render();const m=$('#pnorm');m&&m.focus()}}}
+
+function bind(){prodBind();
  $$('#flt [data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;render()});
  $$('[data-ok]').forEach(b=>b.onclick=()=>{const x=I.find(y=>y.id===b.dataset.ok);act(x,'ok',x.type==='decl'?'Akkoord, doorgestuurd naar de boekhouding':'Goedgekeurd door jou')});
  $$('[data-vr]').forEach(b=>b.onclick=()=>{$('#nobox').hidden=true;const g=$('#gesprek');g.scrollIntoView({behavior:'smooth',block:'center'});if($('#rw'))$('#rw').checked=true;$('#rt').focus()});
