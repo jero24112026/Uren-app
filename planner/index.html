@@ -507,7 +507,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&PRIV)haal
 
 // ===================== uren rekenen (zoals de Excel van de app) =====================
 // berekening van één dag: zelfde als calc() in de app
-function reken(r){if(r.fd)return{sub:r.c.sub,tot:r.c.tot,s:null,e:null,t:0,p:0};let s=mins(r.s),e=mins(r.e),sub=0;if(s!==null&&e!==null){if(e<s)e+=1440;sub=(e-s)/60}
+function reken(r){if(r.fd)return{sub:r.c.sub,tot:r.c.tot,s:null,e:null,t:0,p:0};let s=mins(r.s),e=mins(r.e),sub=0;if(s!==null&&e!==null){if(e<s)e+=1440;sub=(e-s)/60}sub+=(+r.x||0); // extra werkblokken uit de app
  const tr=+r.t||0,p=(+r.p||0)/60,t=r.dd?Math.max(0,tr-1):tr;return{sub:r2(sub),tot:r2(Math.max(0,sub-p)),s:s===null?null:r2(s/60),e:e===null?null:r2(e/60),p:r2(p),t:r2(t)}}
 // de regels van een maand, met correcties van de planner erin
 function regels(x){const d=x.data;if(!d)return[];const Y=+x.per.slice(0,4),M=+x.per.slice(5)-1,n=new Date(Y,M+1,0).getDate(),per={};(d.rows||[]).forEach(r=>per[r.k]=r);const uit=[];
@@ -650,7 +650,7 @@ async function maakExcel(x){if(!window.ExcelJS){toast(`${IC.info}<span>De Excel-
   const a=ws.getCell(r,1);a.value=new Date(Date.UTC(Y,M,d));a.numFmt='[$-F800]dddd\\,\\ mmmm\\ dd\\,\\ yyyy';a.font=LIGHT;a.alignment={horizontal:'left'};a.border=bd('medium','thin',top,bot);
   const vals={2:c.s,3:c.e,5:e&&+e.p?c.p:null,7:e&&+e.t?c.t:null,8:x2.bz||null};
   for(let col=2;col<=8;col++){const cell=ws.getCell(r,col);cell.font=CAL;cell.alignment={horizontal:'center'};cell.numFmt='0.00';cell.border=bd('thin',col===8?'medium':'thin',top,bot);
-   if(col===4)cell.value=e&&e.fd?c.sub:{formula:`C${r}-B${r}`,result:c.sub};else if(col===6)cell.value={formula:`D${r}-E${r}`,result:c.tot};else{cell.fill=x2.cor?COR:GREEN;if(vals[col]!==null&&vals[col]!==undefined)cell.value=vals[col]}}
+   if(col===4)cell.value=e&&e.fd?c.sub:{formula:`C${r}-B${r}`+(e&&+e.x?'+'+String(+e.x):''),result:c.sub};else if(col===6)cell.value={formula:`D${r}-E${r}`,result:c.tot};else{cell.fill=x2.cor?COR:GREEN;if(vals[col]!==null&&vals[col]!==undefined)cell.value=vals[col]}}
   ws.getCell(r,8).numFmt='General';
   const o=ws.getCell(r,10);if(x2.J!==null){o.value={formula:`F${r}+G${r}-8`,result:x2.J};sO+=x2.J}o.font=CAL;o.alignment={horizontal:'center'};o.numFmt=OV;o.border=bd('medium','medium',top,bot);
   sD+=c.sub;sP+=c.p;sF+=c.tot;sG+=c.t});
