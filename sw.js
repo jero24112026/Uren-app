@@ -20,10 +20,6 @@ self.addEventListener('fetch',e=>{
       return vers.catch(()=>c.match('./index.html'))})));
     return;
   }
-  if(/(^|\.)cdnjs\.cloudflare\.com$|^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)){
-    // Excel-bibliotheek en lettertypen: één keer ophalen, daarna uit het geheugen
-    e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put(r,cp))}return res})));
-  }
 });
 self.addEventListener('push',e=>{
   let d={};try{d=e.data?e.data.json():{}}catch(x){d={tekst:e.data?e.data.text():''}}
