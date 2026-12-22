@@ -716,7 +716,9 @@ a.alhgo{text-decoration:none;display:flex;justify-content:center;align-items:cen
 .hdr-top .mtb{flex:1;justify-content:flex-start;width:auto;padding:0 6px}
 .hdr-top .hb{width:44px;padding:0;justify-content:center}
 .hdr-top .hb span{display:none}
-.hello .hl{white-space:normal!important;line-height:1.3}
+.hello .hl{display:block;line-height:1.3;height:1.4em}
+.hello .hl>i{display:block;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hello .hl.schuif>i{overflow:visible;width:max-content}
 .hdr-row2{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:12px}
 .hdr-row2 .hello{flex:1}
 .navs{display:flex;gap:8px;flex:none}
@@ -1888,9 +1890,14 @@ function helloLine(){
 function helloLines(){const L=[dayGreet()],ln=helloLine();if(ln)L.push(ln);return L}
 function hello(){const hr=now.getHours(),g=hr<6?'Goedenacht':hr<12?'Goedemorgen':hr<18?'Goedemiddag':'Goedenavond',fn=firstName(),L=helloLines(),ln=L[0];
   hello.L=L;hello.i=0;
-  return `<div class="hello greet"><b class="hn">${g}${fn?', '+esc(fn):''}</b>${ln?`<span class="hl${ln.warn?' warn':''}${ln.ok?' ok2':''}" aria-live="off">${esc(ln.t)}</span>`:''}</div>`}
+  return `<div class="hello greet"><b class="hn">${g}${fn?', '+esc(fn):''}</b>${ln?`<span class="hl${ln.warn?' warn':''}${ln.ok?' ok2':''}" aria-live="off"><i>${esc(ln.t)}</i></span>`:''}</div>`}
+// de regel is altijd één regel hoog; past de tekst niet, dan schuift hij rustig opzij tot het eind te lezen is
+function hlSchuif(){setTimeout(()=>{const r=document.querySelector('.greet .hl>i');if(!r||!r.animate)return;const d=r.scrollWidth-r.parentNode.clientWidth;
+  if(d<=1||matchMedia('(prefers-reduced-motion:reduce)').matches)return;r.parentNode.classList.add('schuif');
+  const T=5600,a=1000/T,b=(1000+Math.min(2400,Math.max(700,d*28)))/T,x=`translateX(${-d}px)`,n='translateX(0)';
+  r.animate([{transform:n,offset:0},{transform:n,offset:a,easing:'ease-in-out'},{transform:x,offset:b},{transform:x,offset:.88,easing:'ease-in-out'},{transform:n,offset:1}],T)},60)}
 setInterval(()=>{const L=hello.L;if(!L||L.length<2||document.hidden)return;const el=document.querySelector('.greet .hl');if(!el)return;
-  el.classList.add('hlout');setTimeout(()=>{el.style.minHeight=Math.max(parseFloat(el.style.minHeight)||0,el.offsetHeight)+'px';hello.i=(hello.i+1)%L.length;const x=L[hello.i];el.textContent=x.t;el.className='hl'+(x.warn?' warn':'')+(x.ok?' ok2':'');el.classList.add('hlin');setTimeout(()=>el.classList.remove('hlin'),20)},350)},4500);
+  el.classList.add('hlout');setTimeout(()=>{hello.i=(hello.i+1)%L.length;const x=L[hello.i],r=document.createElement('i');r.textContent=x.t;el.replaceChildren(r);hlSchuif();el.className='hl'+(x.warn?' warn':'')+(x.ok?' ok2':'');el.classList.add('hlin');setTimeout(()=>el.classList.remove('hlin'),20)},350)},4500);
 const MKORT=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
 function fitMonth(){const h=document.querySelector('.hdr .mtb h1');if(!h)return;h.textContent=h.dataset.full;if(h.scrollWidth>h.clientWidth+1)h.textContent=h.dataset.short}
 window.addEventListener('resize',fitMonth);
@@ -1979,7 +1986,7 @@ function render(){
   }
   h+='</div>'}
 
-  $('#app').innerHTML=h;fitMonth();
+  $('#app').innerHTML=h;fitMonth();hlSchuif();
   $('#foot').innerHTML=`<img class="flogo" src="${APPICON}" alt=""><span class="ftx"><span><b>JobTijd</b> <em class="fhand">jouw uren, zonder gedoe</em></span><small>demoversie ${APP_VERSION} · ${APP_DATE} · build ${APP_BUILD.slice(-3)}</small></span>`;
   $('#mini').innerHTML=`<div class="mini-in"><img class="mlogo" src="${APPICON}" alt="JobTijd"><div class="mpill"><button class="mar" data-nav="-1" aria-label="Vorige maand" tabindex="-1">‹</button><button type="button" class="mt mtb" data-cal="1" tabindex="-1" aria-label="Open de agenda"><b>${MAANDEN[M]} ${Y}</b></button><button class="mar" data-nav="1" aria-label="Volgende maand" tabindex="-1">›</button></div><button class="icon mmenu" id="mmenu" aria-label="Menu" tabindex="-1"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>`;
   updMini();
