@@ -367,9 +367,16 @@ label small,label .hint,label i,label em{font-weight:400}
 .kbb{background:var(--sun);color:var(--sun-ink)}.kbb.urg{border-color:var(--action)}
 .kbb em{position:absolute;top:-6px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--accent);color:#fff;font:700 11px/19px var(--font);text-align:center;box-shadow:0 0 0 2px var(--surface)}
 .kbx{color:var(--action)}.kbx.klaar{background:var(--action);border-color:var(--action);color:var(--action-ink)}
-.dgreep{position:absolute;left:50%;bottom:-22px;width:72px;height:44px;margin-left:-36px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:var(--fg)}
-.dgreep span{display:grid;place-items:center;width:52px;height:24px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:0 2px 5px rgba(0,0,0,.14)}
-.dgreep .chev{transform:rotate(180deg)}.dash.kort .dgreep .chev{transform:none}
+/* diepte: het vak ligt als een dikke kaart boven de agenda, met een lichte bovenrand en een onderrand */
+.dash{--rand:color-mix(in srgb,var(--accent) 24%,var(--surface));border-bottom:0;box-shadow:inset 0 -1px 0 color-mix(in srgb,#fff 45%,transparent),0 5px 0 var(--rand),0 7px 3px -1px rgba(0,0,0,.16),0 18px 26px -10px rgba(0,0,0,.42)}
+.dash .kpi,.dash .ktile,.dash .holnext,.dash .mbar,.dash .kbu,.dash .kbk,.topline .hdr-act .hb{box-shadow:0 1px 0 rgba(0,0,0,.10),0 5px 10px -3px rgba(0,0,0,.22)}
+.dash~.sect{margin-top:16px}
+.dgreep{position:absolute;left:50%;bottom:-29px;width:96px;height:48px;margin-left:-48px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:var(--accent);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.dgreep span{display:grid;place-items:center;width:64px;height:28px;border-radius:14px;background:var(--surface);border:1px solid var(--edge);box-shadow:0 3px 0 var(--rand),0 7px 10px -2px rgba(0,0,0,.32)}
+.dgreep:active span{box-shadow:0 1px 0 var(--rand),0 3px 5px -1px rgba(0,0,0,.3);translate:0 2px}
+.dgreep .chev{width:20px;height:20px;transform:rotate(180deg)}.dash.kort .dgreep .chev{transform:none}
+/* het pijltje wipt af en toe twee keer omhoog; ingeklapt staat het stil */
+@media (prefers-reduced-motion:no-preference){body:not(.nofun) .dash:not(.kort) .dgreep .chev{animation:wip 4s ease-in-out 1s infinite}@keyframes wip{0%,30%,100%{translate:0 0}8%,22%{translate:0 -5px}15%{translate:0 1px}}}
 .tchips{display:grid!important;grid-template-columns:repeat(5,1fr);gap:8px}.tchips .chip{padding-left:0;padding-right:0;text-align:center;justify-content:center}
 .tcount{display:inline-block;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--ok) 16%,var(--surface));color:var(--ok);font-weight:700;font-size:13px}.tcount.no{background:color-mix(in srgb,var(--muted) 16%,var(--surface));color:var(--muted)}.tcx{font-size:13px;color:var(--muted)}
 .tfld{display:flex;flex-direction:column;gap:8px}.tfld .tlab{font-size:14.5px;font-weight:650;color:var(--fg)}
@@ -1853,6 +1860,15 @@ function hello(){const hr=now.getHours(),g=hr<6?'Goedenacht':hr<12?'Goedemorgen'
   hello.L=L;hello.i=0;
   return `<div class="hello greet"><b class="hn">${g}${fn?', '+esc(fn):''}</b>${ln?`<span class="hl${ln.warn?' warn':''}${ln.ok?' ok2':''}" aria-live="off"><i>${esc(ln.t)}</i></span>`:''}</div>`}
 // de regel is altijd één regel hoog; past de tekst niet, dan schuift hij rustig opzij tot het eind te lezen is
+function dashWissel(){const van=document.querySelector('.dash').offsetHeight;S.dashKort=!S.dashKort;mOpen=false;save();render();
+  const d=document.querySelector('.dash');if(!d.animate||S.noFun||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const c='inset(0 -20px -40px -20px)';d.animate([{height:van+'px',clipPath:c},{height:d.offsetHeight+'px',clipPath:c}],{duration:260,easing:'cubic-bezier(.3,.7,.3,1)'})}
+// het pijltje kun je ook vegen: omhoog is inklappen, omlaag is openen. De rest van het vak blijft gewoon scrollen.
+{let g=null,y0=0;const los=()=>{if(g)g.style.transform='';g=null};
+  document.addEventListener('pointerdown',ev=>{los();const b=ev.target.closest&&ev.target.closest('.dgreep');if(!b||ev.button>0)return;g=b;y0=ev.clientY});
+  document.addEventListener('pointermove',ev=>{if(!g)return;const dy=ev.clientY-y0,goed=S.dashKort?dy>0:dy<0;g.style.transform=goed?`translateY(${Math.max(-14,Math.min(14,dy/2))}px)`:'';
+    if(goed&&Math.abs(dy)>24){los();swipeAt=Date.now();dashWissel()}});
+  document.addEventListener('pointerup',los);document.addEventListener('pointercancel',los)}
 function hlSchuif(){setTimeout(()=>{const r=document.querySelector('.greet .hl>i');if(!r||!r.animate)return;const d=r.scrollWidth-r.parentNode.clientWidth;
   if(d<=1||matchMedia('(prefers-reduced-motion:reduce)').matches)return;r.parentNode.classList.add('schuif');
   const T=5600,a=1000/T,b=(1000+Math.min(2400,Math.max(700,d*28)))/T,x=`translateX(${-d}px)`,n='translateX(0)';
@@ -3780,7 +3796,7 @@ function vhBalk(){if(!OUD_ADRES||document.getElementById('vhbalk'))return;const 
   function draai(q){const l=logo();if(!l)return;l.style.setProperty('--r0',q*3+'deg');l.style.setProperty('--m0',q*9+'deg');l.style.setProperty('--u0',q*.75+'deg');
     const d=delen(l);Object.values(d).forEach(e=>{if(e)e.style.transform=''});l.classList.remove('ptr-go');void l.getBoundingClientRect();l.classList.add('ptr-go');setTimeout(()=>l.classList.remove('ptr-go'),1350);
     try{if(!S.noVib&&navigator.vibrate)navigator.vibrate(20)}catch(e){}}
-  document.addEventListener('touchstart',ev=>{aan=false;trek=false;p=0;if(ev.touches.length!==1||!kan()||ev.target.closest('input,select,textarea,.veil'))return;y0=ev.touches[0].clientY;x0=ev.touches[0].clientX;aan=true},{passive:true});
+  document.addEventListener('touchstart',ev=>{aan=false;trek=false;p=0;if(ev.touches.length!==1||!kan()||ev.target.closest('input,select,textarea,.veil,.dgreep'))return;y0=ev.touches[0].clientY;x0=ev.touches[0].clientX;aan=true},{passive:true});
   document.addEventListener('touchmove',ev=>{if(!aan)return;const dy=ev.touches[0].clientY-y0,dx=ev.touches[0].clientX-x0;
     if(!trek){if(Math.abs(dx)>12&&Math.abs(dx)>dy){aan=false;return}if(dy>8&&dy>Math.abs(dx)*1.2&&kan())trek=true;else{if(dy<-4)aan=false;return}}
     if(ev.cancelable)ev.preventDefault();p=Math.max(0,Math.min(130,dy*.45));
@@ -4351,7 +4367,7 @@ document.addEventListener('click',ev=>{
     // één week tegelijk open: een andere week openen klapt de vorige dicht
     if(o){document.querySelectorAll('.wkcard.open .fold-h[data-fold]:not(.man)').forEach(h=>{const c=h.closest('.wkcard');if(c===kaart)return;foldOpen.delete(h.dataset.fold);c.classList.remove('open');h.setAttribute('aria-expanded','false')});foldOpen.add(w)}else foldOpen.delete(w);kaart.classList.toggle('open',o);t.setAttribute('aria-expanded',o)}
   else if(t.dataset.mbar){mOpen=!mOpen;const b=t.closest('.mbar');b.classList.toggle('open',mOpen);t.setAttribute('aria-expanded',mOpen);const kb=document.querySelector('.kbb');if(kb)kb.setAttribute('aria-expanded',mOpen)}
-  else if(t.dataset.q==='dash'){S.dashKort=!S.dashKort;mOpen=false;save();render()}
+  else if(t.dataset.q==='dash'){dashWissel()}
   else if(t.dataset.q==='kbel'){mOpen=!mOpen;document.querySelector('.mbar').classList.toggle('open',mOpen);document.querySelector('.mbh').setAttribute('aria-expanded',mOpen);t.setAttribute('aria-expanded',mOpen)}
   else if(t.dataset.q==='excel'){$('#export').click()}
   else if(t.dataset.q==='afsluit'){openAfsluit()}
