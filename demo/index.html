@@ -1781,7 +1781,7 @@ const BOL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFcAAABXCAYAAABxyNlsAAB
 const themeOf=()=>S.theme==='light'||S.theme==='dark'?S.theme:'auto';
 function applyTheme(){const t=themeOf(),r=document.documentElement;if(t==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);
   const dk=t==='dark'||(t==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.querySelectorAll('meta[name=theme-color]').forEach(m=>{if(t==='auto'){m.setAttribute('content',m.getAttribute('media').includes('dark')?'#0F0F10':'#E6E6E8')}else m.setAttribute('content',dk?'#0F0F10':'#E6E6E8')})}
-const APP_VERSION='7.7',APP_DATE='22 december 2026',APP_BUILD='2026-12-22c';
+const APP_VERSION='7.8',APP_DATE='23 december 2026',APP_BUILD='2026-12-23a';
 // laatste build waarvoor een open app 'Tik om te vernieuwen' laat zien; bij een kleine update niet aanpassen (die komt vanzelf mee bij een volgende keer openen)
 const APP_MELD='2026-12-22c';
 // niet inzoomen: knijpen (iOS) en dubbeltikken tegenhouden
@@ -4585,6 +4585,7 @@ function celebDue(){
 // klein:true = er zijn ook kleine verbeteringen, die komen als één regel in de lijst. Een versie met items:[] en klein:true geeft geen melding bij het openen.
 const NEWS_KLEIN=['🔧','Op de achtergrond zijn wat <b>kleine verbeteringen</b> gedaan.'];
 const NEWS=[
+ {v:'7.8',d:'23 december 2026',items:[],klein:true},
  {v:'7.7',d:'22 december 2026',items:[['🔐','<b>Veiliger:</b> je toegangscode heeft voortaan 6 cijfers. Heb je er nu een van 4? Dan kies je na het openen meteen een nieuwe.'],['🛡️','De tekst bij <b>Privacy</b> is bijgewerkt. Je leest er precies wat JobTijd bewaart en wie het kan zien.'],['↕️','Meer ruimte voor je agenda: tik op het <b>pijltje onder het bovenste blok</b> en je ziet alleen nog een korte samenvatting.'],['📧','Je kiest nu zelf <b>hoe vaak</b> je een back-up in je mail krijgt: van elke maand tot elk jaar. Zet het aan bij Instellingen → Back-up.']]},
  {v:'7.6',d:'22 december 2026',items:[['🔐','Nieuw: <b>Handig</b>. Alle vestigingen bij elkaar: bel ze of start de route met één tik. Je bewaart er ook de pincodes van je tankpassen, beveiligd met Face ID of een eigen code. Zet het aan bij Instellingen → Beveiliging.']]},
  {v:'7.5',d:'21 december 2026',items:[['📧','Krijg <b>elke maand vanzelf een back-up in je mail</b>. Zet het aan bij Instellingen → Back-up. Je krijgt dan één keer per maand je back-upbestand als bijlage.']]},
