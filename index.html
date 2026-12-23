@@ -3879,10 +3879,10 @@ function vhBalk(){if(!OUD_ADRES||document.getElementById('vhbalk'))return;const 
 // ---- trek de hoofdpagina naar beneden: het JobTrans-logo draait en de klok tikt de uren rond ----
 (function(){let y0=0,x0=0,aan=false,trek=false,p=0;const DREMPEL=80;
   const kan=()=>!S.noFun&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)&&!$('#layer').innerHTML&&!$('#lockv')&&!document.getElementById('splash')&&(window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0)<=0;
-  const logo=()=>document.querySelector('#app .bol.tl'),app=()=>$('#app');
+  const logo=()=>document.querySelector('#app .bol.tl'),delenPag=()=>[$('#app'),$('#foot')].filter(Boolean); // het JobTijd-blok onderaan beweegt mee, anders schuift de planning eroverheen
   const delen=l=>({ring:l.querySelector('.tl-ring'),bal:l.querySelector('.tl-bal'),mh:l.querySelector('.tl-mh'),uh:l.querySelector('.tl-uh')});
   const zet=(l,q)=>{const d=delen(l);if(d.ring)d.ring.style.transform=`rotate(${q*3}deg)`;if(d.bal)d.bal.style.transform=`rotate(${q*3}deg)`;if(d.mh)d.mh.style.transform=`rotate(${q*9}deg)`;if(d.uh)d.uh.style.transform=`rotate(${q*.75}deg)`};
-  const terug=()=>{const a=app();if(a){a.style.transition='transform .35s cubic-bezier(.2,1.4,.4,1)';a.style.transform='';setTimeout(()=>{a.style.transition=''},380)}};
+  const terug=()=>delenPag().forEach(a=>{a.style.transition='transform .35s cubic-bezier(.2,1.4,.4,1)';a.style.transform='';setTimeout(()=>{a.style.transition=''},380)});
   function draai(q){const l=logo();if(!l)return;l.style.setProperty('--r0',q*3+'deg');l.style.setProperty('--m0',q*9+'deg');l.style.setProperty('--u0',q*.75+'deg');
     const d=delen(l);Object.values(d).forEach(e=>{if(e)e.style.transform=''});l.classList.remove('ptr-go');void l.getBoundingClientRect();l.classList.add('ptr-go');setTimeout(()=>l.classList.remove('ptr-go'),1350);
     try{if(!S.noVib&&navigator.vibrate)navigator.vibrate(20)}catch(e){}}
@@ -3890,7 +3890,7 @@ function vhBalk(){if(!OUD_ADRES||document.getElementById('vhbalk'))return;const 
   document.addEventListener('touchmove',ev=>{if(!aan)return;const dy=ev.touches[0].clientY-y0,dx=ev.touches[0].clientX-x0;
     if(!trek){if(Math.abs(dx)>12&&Math.abs(dx)>dy){aan=false;return}if(dy>8&&dy>Math.abs(dx)*1.2&&kan())trek=true;else{if(dy<-4)aan=false;return}}
     if(ev.cancelable)ev.preventDefault();p=Math.max(0,Math.min(130,dy*.45));
-    const a=app(),l=logo();if(a)a.style.transform=`translateY(${p}px)`;if(l)zet(l,p)},{passive:false});
+    const l=logo();delenPag().forEach(a=>{a.style.transform=`translateY(${p}px)`});if(l)zet(l,p)},{passive:false});
   const eind=()=>{if(!aan)return;aan=false;if(!trek)return;trek=false;const q=p,ver=p>=DREMPEL;p=0;terug();const l=logo();
     if(ver)draai(q);else if(l){const d=delen(l);Object.values(d).forEach(e=>{if(!e)return;e.style.transition='transform .35s ease-out';e.style.transform='';setTimeout(()=>{e.style.transition=''},380)})}};
   document.addEventListener('touchend',eind,{passive:true});document.addEventListener('touchcancel',eind,{passive:true});
