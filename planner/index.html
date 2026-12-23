@@ -180,6 +180,7 @@ table.t2 td.bz{white-space:normal;min-width:10rem;color:var(--muted);font-size:.
 .note,.info,.good{border-radius:.6rem;padding:.55rem .75rem;font-size:.82rem}
 .note{background:var(--sun);color:var(--sun-ink)}.info{background:var(--bluesoft);color:var(--blue)}.good{background:var(--oksoft);color:var(--ok)}
 .thread{display:grid;gap:.4rem;max-height:22rem;overflow-y:auto;padding-right:.2rem}
+.vstand{margin-top:.7rem;padding:.6rem .8rem;border:1px solid var(--edge);border-left:4px solid var(--action,#F07800);border-radius:.6rem;font-size:.82rem}.vstand ul{list-style:none;margin:.3rem 0 0;padding:0;display:grid;gap:.2rem;color:var(--muted)}.vstand .ok{color:var(--fg)}
 .reply{display:grid;gap:.45rem;margin-top:.7rem;padding-top:.7rem;border-top:1px solid var(--line)}
 .msg{max-width:85%;padding:.45rem .65rem;border-radius:.75rem;font-size:.84rem}
 .msg.p{background:var(--soft);justify-self:end;border-bottom-right-radius:.2rem}.msg.c{background:var(--bg);border-bottom-left-radius:.2rem}
@@ -493,7 +494,7 @@ function naarApp(){$('#login').style.display='none';$('#app').classList.add('on'
 async function haal(stil){if(!PRIV)return;
  try{const j=await post('pl/p/lijst');IK=j.ik;const dir={};j.dir.forEach(x=>dir[x.m]=x);
   let items=[];
-  for(const it of j.items){const o={id:it.id,m:it.m,type:it.type,per:it.per,st:it.st,t:it.t,u:it.u,v:it.v,nP:it.nP,ev:[],cor:{},afw:{},open:false};
+  for(const it of j.items){const o={id:it.id,m:it.m,type:it.type,per:it.per,st:it.st,t:it.t,u:it.u,v:it.v,nP:it.nP,vr:it.vr||null,ev:[],cor:{},afw:{},open:false};
    try{if(!it.key)throw 0;o.K=await JTC.unwrap(it.key,PRIV);o.data=schoonData(await JTC.lees(o.K,it.env));o.open=true}catch(x){o.open=false}
    for(const e of it.ev){const r={t:e.t,w:e.w,by:e.by||'',st:e.st,x:e.x||'',soort:e.soort||''};
     // beoordeling van een afwijking in de planning: alleen voor planners, niet in het gesprek
@@ -581,9 +582,13 @@ function detail(x){const open=x.st==='wacht'||x.st==='vraag',kan=kanActie(),dis=
   <div class="act">${open?`<button class="btn ok" data-ok="${x.id}"${dis}>${IC.check}Goedkeuren</button><button class="btn ghost" data-vr${dis}>Vraag stellen</button>`:`<button class="btn ghost" data-terug="${x.id}"${dis}>${IC.undo}Terugdraaien</button>`}${x.open?`<button class="btn ghost" data-xl="${x.id}">${IC.xls}Excel</button>`:''}</div></div></div>`;
  if(!x.open)return kop+`<div class="note">Deze uren kun je niet openen. Ze zijn ingediend voordat jij toegang had, of met een eerder sleutelwoord. Vraag ${esc(vn(x))} om ze opnieuw te versturen vanuit de app.</div>`+logGesprek(x);
  return kop+urenTabel(x)+logGesprek(x)}
+// hoe staat het met de laatste vraag: gemaild, gelezen, beantwoord
+const vraagOpen=x=>!!(x.st==='vraag'&&!(x.vr&&x.vr.ant));
+function vraagStand(x){const v=x.vr;if(!v||v.ant||x.st!=='vraag')return '';const d=Math.floor((Date.now()-v.t)/864e5),r=(ok,t)=>`<li class="${ok?'ok':''}"><span aria-hidden="true">${ok?'✓':'○'}</span> ${t}</li>`;
+ return `<div class="vstand"><b>Wacht op antwoord van ${esc(vn(x))}${d?' · '+d+(d===1?' dag':' dagen'):''}</b><ul>${v.mail?r(1,'Mail verstuurd '+tijd(v.mail)):r(0,'Mail volgt nog')}${v.gel?r(1,'Gelezen in de app '+tijd(v.gel)):r(0,'Nog niet gelezen in de app')}${v.her?r(1,'Herinnering gemaild '+tijd(v.her)):r(0,'Na 2 dagen zonder antwoord gaat er vanzelf één herinnering')}</ul></div>`}
 function logGesprek(x){const msgs=x.ev.filter(e=>(e.w==='p'&&e.soort==='msg')||e.w==='c');
- const draad=`<div class="card" id="gesprek"><h2>Gesprek met ${esc(vn(x))}</h2>${msgs.length?`<div class="thread">${msgs.map(m=>`<div class="msg ${m.w==='p'?'p':'c'}">${esc(m.x)}<small>${m.w==='p'?esc(m.by||'Planner'):esc(vn(x))} · ${tijd(m.t)}</small></div>`).join('')}</div>`:'<p class="hint" style="margin:0 0 .3rem">Nog geen berichten.</p>'}
-  ${kanActie()&&x.open?`<form class="reply" id="rf"><textarea class="t" id="rt" rows="2" placeholder="Schrijf een reactie aan ${esc(vn(x))}…"></textarea><div class="act" style="justify-content:space-between">${x.st==='wacht'||x.st==='vraag'?`<label class="chk"><input type="checkbox" id="rw" ${x.st==='vraag'?'checked':''}>Wacht op antwoord (status: Vraag gesteld)</label>`:'<span></span>'}<button class="btn sm" type="submit">Verstuur</button></div></form><p class="hint">${esc(vn(x))} krijgt een melding en antwoordt in de app. Enter verstuurt, Shift+Enter is een nieuwe regel.</p>`:`<p class="hint">${IK.aan?'Als meekijker kun je niet reageren.':'Reageren kan zodra de planneromgeving aan staat.'}</p>`}</div>`;
+ const draad=`<div class="card" id="gesprek"><h2>Gesprek met ${esc(vn(x))}</h2>${msgs.length?`<div class="thread">${msgs.map(m=>`<div class="msg ${m.w==='p'?'p':'c'}">${esc(m.x)}<small>${m.w==='p'?esc(m.by||'Planner'):esc(vn(x))} · ${tijd(m.t)}</small></div>`).join('')}</div>`:'<p class="hint" style="margin:0 0 .3rem">Nog geen berichten.</p>'}${vraagStand(x)}
+  ${kanActie()&&x.open?`<form class="reply" id="rf"><textarea class="t" id="rt" rows="2" placeholder="Schrijf een reactie aan ${esc(vn(x))}…"></textarea><div class="act" style="justify-content:space-between">${x.st==='wacht'||x.st==='vraag'?`<label class="chk"><input type="checkbox" id="rw" ${vraagOpen(x)?'checked':''}>Wacht op antwoord (status: Vraag gesteld)</label>`:'<span></span>'}<button class="btn sm" type="submit">Verstuur</button></div></form><p class="hint">${esc(vn(x))} ziet je bericht in de app. Bij een vraag gaat er ook een mail, en blijft de vraag staan tot er antwoord is. Enter verstuurt, Shift+Enter is een nieuwe regel.</p>`:`<p class="hint">${IK.aan?'Als meekijker kun je niet reageren.':'Reageren kan zodra de planneromgeving aan staat.'}</p>`}</div>`;
  const log=x.ev.slice().reverse().map(e=>{const w=e.w==='s'?({wacht:e.x||'ingediend',vraag:'vraag gesteld',ok:'goedgekeurd',no:'afgewezen'}[e.st]||e.st)+(e.by?' door '+e.by:'')+(e.x==='teruggedraaid'&&e.st==='wacht'?' (teruggedraaid)':''):e.w==='c'?vn(x)+' reageerde':e.cor?(e.by||'Planner')+(e.cor.weg?' haalde de correctie van '+dg(e.cor.k)+' weg':' corrigeerde '+dg(e.cor.k)+': '+e.cor.s+'–'+e.cor.e+(e.cor.reden?' ('+e.cor.reden+')':'')):e.soort==='reden'?(e.by||'Planner')+': '+e.x:(e.by||'Planner')+' stuurde een bericht';return `<li>${tijd(e.t)} · ${esc(w)}</li>`}).join('');
  return `<div class="two">${draad}<div class="card"><h2>Logboek</h2><ul class="log">${log}</ul></div></div>`}
 function urenTabel(x){const rs=regels(x),T=totaal(rs),weken=[];let cur=null;
@@ -913,7 +918,7 @@ function bind(){prodBind();
  $$('[data-cor]').forEach(b=>b.onclick=()=>corrigeer(x,b.dataset.cor));
  const rf=$('#rf');if(rf&&x){$('#rt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();rf.requestSubmit()}};
   rf.onsubmit=async e=>{e.preventDefault();const v=$('#rt').value.trim();if(!v)return;const vraag=$('#rw')&&$('#rw').checked,b=rf.querySelector('button');b.disabled=true;
-   try{await stuurEv(x,{x:v},{soort:'msg',st:vraag&&x.st!=='vraag'?'vraag':(!vraag&&x.st==='vraag'?'wacht':undefined)});toast(`${IC.check}<span>Verstuurd. ${esc(vn(x))} krijgt een melding in de app.</span>`);setTimeout(()=>{const t=$('#rt');if(t)t.focus()},50)}catch(err){toast(`${IC.info}<span>${esc(errTxt(err))}</span>`,6000);b.disabled=false}}}
+   try{await stuurEv(x,{x:v},{soort:'msg',st:vraag&&!vraagOpen(x)?'vraag':(!vraag&&x.st==='vraag'?'wacht':undefined)});toast(`${IC.check}<span>Verstuurd. ${esc(vn(x))} ${vraag?'krijgt een mail en ziet de vraag in de app':'ziet het in de app'}.</span>`);setTimeout(()=>{const t=$('#rt');if(t)t.focus()},50)}catch(err){toast(`${IC.info}<span>${esc(errTxt(err))}</span>`,6000);b.disabled=false}}}
  // beheer
  const bw=$('#bhwf');if(bw){if(document.activeElement===document.body)$('#bhww').focus();bw.onsubmit=e=>{e.preventDefault();BHW=$('#bhww').value;BHS=null;BH=null;render()}}
  const ins=$('#instel');if(ins)ins.onclick=async()=>{const aan=!BH.aan;if(aan&&ins.dataset.z!=='1'){ins.dataset.z='1';toast(`${IC.info}<span><b>Weet je het zeker?</b><br>Vanaf nu zien collega's goedkeuringen, vragen en correcties in hun app. Klik nog een keer om aan te zetten.</span>`,7000);return}
