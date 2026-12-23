@@ -1750,7 +1750,7 @@ const BOL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFcAAABXCAYAAABxyNlsAAB
 const themeOf=()=>S.theme==='light'||S.theme==='dark'?S.theme:'auto';
 function applyTheme(){const t=themeOf(),r=document.documentElement;if(t==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);
   const dk=t==='dark'||(t==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.querySelectorAll('meta[name=theme-color]').forEach(m=>{if(t==='auto'){m.setAttribute('content',m.getAttribute('media').includes('dark')?'#0F0F10':'#E6E6E8')}else m.setAttribute('content',dk?'#0F0F10':'#E6E6E8')})}
-const APP_VERSION='7.9',APP_DATE='23 december 2026',APP_BUILD='2026-12-23e';
+const APP_VERSION='7.9',APP_DATE='23 december 2026',APP_BUILD='2026-12-23f';
 // laatste build waarvoor een open app 'Tik om te vernieuwen' laat zien; bij een kleine update niet aanpassen (die komt vanzelf mee bij een volgende keer openen)
 const APP_MELD='2026-12-23b';
 // niet inzoomen: knijpen (iOS) en dubbeltikken tegenhouden
