@@ -143,7 +143,8 @@ table.t2 .r{text-align:right;white-space:nowrap}table.t2 .c{text-align:center}
 .reply{display:grid;gap:.7rem}
 .log{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;font-size:.875rem;color:var(--muted)}
 @media(max-width:1280px) and (min-width:761px){.zoom{flex-direction:column-reverse;align-self:stretch}.zoom button{width:100%}#app.on{grid-template-columns:6.4rem minmax(0,1fr)}.side{padding:1rem .6rem;align-items:center}.brand{padding:0}.brand .wm,.sfoot .theme,.sfoot .back,.me>span:nth-child(2),.me .av{display:none}nav button{flex-direction:column;gap:.15rem;padding:.5rem .1rem;font-size:.8125rem;position:relative}nav{width:100%}nav .n{position:absolute;top:.1rem;right:.5rem;margin:0}.beo{grid-template-columns:16rem minmax(0,1fr)}}
-@media(max-width:760px){.zoom,.maxi{display:none}}
+@media(max-width:760px){.zoom,.maxi,.sfoot #menudicht{display:none}.side nav button{font-size:.8125rem;padding:.4rem .1rem;position:relative;letter-spacing:-.01em}.side nav .n{position:absolute;top:-.35rem;right:0;margin:0;transform:scale(.85)}}
+@media(max-width:1280px) and (min-width:761px){#menudicht svg{display:none}}
 @media(max-width:900px){.two{grid-template-columns:1fr}}
 @media(max-width:760px){#app.on{grid-template-columns:1fr;grid-template-rows:auto 1fr}.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:.9rem .8rem .7rem;display:grid;grid-template-columns:1fr auto;gap:.7rem}.side nav{grid-column:1/-1;grid-row:2;display:flex}.side nav button{flex:1 1 auto;justify-content:center;padding:.4rem .35rem;gap:.35rem;font-size:.875rem;min-height:2.75rem}.side nav button svg{display:none}nav .n{margin:0;min-width:1.35rem;padding:.05rem .35rem}.sfoot .theme,.sfoot .back,.me>span:nth-child(2),.me .av{display:none}.sfoot{margin:0}
  .beo{display:block;min-height:0}.lijst{position:static;height:auto;border-right:0}.beo:not(.open) .det,.beo.open .lijst{display:none}.naar{display:inline-flex;justify-self:start}.voet .btn{flex:1 1 auto}.voet .r{width:100%;margin:0;text-align:center}}
@@ -155,9 +156,21 @@ table.t2 .r{text-align:right;white-space:nowrap}table.t2 .c{text-align:center}
 
 /* maanden die kloppen */
 .kl{border-top:1px solid var(--line);background:var(--oksoft);padding:1rem 1.25rem;display:grid;gap:.6rem}.kl>b{color:var(--ok-ink)}.kl summary{cursor:pointer;font-size:.875rem;font-weight:600;min-height:2rem;padding-top:.35rem}.kl details[open]{display:grid;gap:.6rem}.kl details .chk{align-items:flex-start;padding:.4rem 0}
+/* menu inklappen: er blijft links een smalle strook met een pijl om het weer te openen */
+.menuop{border:0;border-right:1px solid var(--line);background:var(--surface);color:var(--fg);position:sticky;top:0;height:100dvh;width:100%;padding:.9rem 0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.8rem;font:600 max(.8125rem,12px)/1 var(--font)}.menuop[hidden]{display:none}.menuop:hover{background:var(--fld)}.menuop svg{width:max(1.2rem,18px);height:max(1.2rem,18px)}.menuop .n{background:var(--action);color:var(--on-action);border-radius:99px;min-width:1.5em;padding:.25em .35em;text-align:center}
+@media(min-width:1px){html.zmenu #app.on{grid-template-columns:max(2.2rem,30px) minmax(0,1fr)}html.zmenu .side{display:none}}
+#menudicht{text-align:center;display:flex;align-items:center;justify-content:center;gap:.4rem;width:100%;min-height:max(2.75rem,32px);font-size:max(.875rem,13px)}#menudicht svg{width:1.1em;height:1.1em}
+/* berichten */
+.bz{padding:.2rem 1.25rem .9rem;display:grid;gap:.5rem}.ber .bz .t{width:100%}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ber .lr{align-items:flex-start}.ber .lr>span:nth-child(2){flex:1;min-width:0}.ber .sn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ber .lr .bd{flex:none;margin:0}
+mark{background:light-dark(#FFE08A,#6B5200);color:inherit;border-radius:.2rem}.msg.cor{background:var(--sun);color:var(--sun-ink)}.msg.hit{outline:3px solid var(--action);outline-offset:2px}
+.bres{display:grid;padding-top:.3rem;padding-bottom:.3rem}.bres button{border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;padding:.75rem .2rem;cursor:pointer;display:grid;gap:.15rem}.bres button:first-child{border-top:0}.bres button:hover b{text-decoration:underline}.bres small{color:var(--muted);font-size:.875rem}.bres span{overflow-wrap:anywhere}
+@media(max-width:760px){.ber.zoek .det{display:flex!important}.ber.zoek .lr,.ber.zoek .lijst>.empty{display:none}}
+.ber .det .card>.kop{margin-bottom:.7rem}
+.ber .det .kop h2{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
 /* zoveel mogelijk op het scherm (html.dicht): alles op één regel en minder witruimte, tekst nooit kleiner dan 11px */
 .klein .vw{max-width:none}
-.dicht #main small,.dicht .av,.dicht #main li,.dicht #main .r,.dicht #main label,.dicht #main summary,.dicht .btn.sm,.dicht #main .bz,.dicht .stats,.dicht #main p,.dicht .pill,.dicht .hint,.dicht .dagen .bz,.dicht .dagen th,.dicht .dagen .ip small{font-size:max(.8125rem,11px)}
+.dicht #main small,.dicht .lijst h2,.dicht .av,.dicht #main li,.dicht #main .r,.dicht #main label,.dicht #main summary,.dicht .btn.sm,.dicht #main .bz,.dicht .stats,.dicht #main p,.dicht .pill,.dicht .hint,.dicht .dagen .bz,.dicht .dagen th,.dicht .dagen .ip small{font-size:max(.8125rem,11px)}
 .dicht .vw{padding-top:.9rem;padding-bottom:1rem;gap:.6rem}.dicht .card{padding:.6rem .9rem}.dicht .kop{margin-bottom:.1rem}
 .dicht .lijst{padding-top:.9rem}.dicht .lr{padding:.4rem 1.25rem}.dicht .lr small{margin-bottom:.1rem}.dicht .kl{padding:.6rem 1.25rem;gap:.3rem}
 .dicht .voet{padding-top:.5rem;padding-bottom:.5rem}
@@ -259,10 +272,11 @@ table.t2 .r{text-align:right;white-space:nowrap}table.t2 .c{text-align:center}
 
 <!-- ============ APP ============ -->
 <div id="app">
+  <button class="menuop" id="menuop" aria-label="Menu openen" title="Menu openen" hidden></button>
   <aside class="side" id="side">
     <div class="brand"><span class="ic0" id="sbLogo"></span><span class="wm"><b>JobTijd</b><small>Planneromgeving</small></span></div>
     <nav id="nav" aria-label="Hoofdmenu"></nav>
-    <div class="sfoot"><button class="back" id="ntf" hidden>Meldingen op deze computer aanzetten</button><button class="maxi" id="maxi" title="Zoveel mogelijk op het scherm, nog goed leesbaar">Alles in beeld</button><div class="zoom" id="zoom" role="group" aria-label="Grootte van het scherm"></div><div class="theme" id="theme" role="group" aria-label="Weergave"></div>
+    <div class="sfoot"><button class="back" id="ntf" hidden>Meldingen op deze computer aanzetten</button><button class="back" id="menudicht" title="Menu inklappen, meer ruimte">Menu inklappen</button><button class="maxi" id="maxi" title="Zoveel mogelijk op het scherm, nog goed leesbaar">Alles in beeld</button><div class="zoom" id="zoom" role="group" aria-label="Grootte van het scherm"></div><div class="theme" id="theme" role="group" aria-label="Weergave"></div>
       <div class="me"><span class="av s" id="meAv"></span><span><b id="meNaam"></b><small id="meRol"></small></span><button class="rond" id="uit" title="Op slot" aria-label="Scherm op slot zetten"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div></div>
   </aside>
   <main id="main"></main>
@@ -334,7 +348,7 @@ function drawnLogo(){const n=++lgN;return `<svg class="dlogo" viewBox="54 56 424
  <path class="dl-tip" d="M412.9 297.2 L398.6 240.8 L465.5 272.3 Z" fill="#D7001A" stroke="#D7001A" stroke-width="8" stroke-linejoin="round"/></svg>`}
 $('#lgLogo').innerHTML=drawnLogo();$('#lgMini').innerHTML=drawnLogo();
 const sv=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-const IC={chart:sv('<path d="M3 21h18"/><rect x="5" y="11" width="3" height="7" rx="1"/><rect x="10.5" y="6" width="3" height="12" rx="1"/><rect x="16" y="9" width="3" height="9" rx="1"/>'),uren:sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),home:sv('<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'),inbox:sv('<path d="M4 13l3-8h10l3 8v6H4z"/><path d="M4 13h5l1 3h4l1-3h5"/>'),
+const IC={chat:sv('<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/>'),chart:sv('<path d="M3 21h18"/><rect x="5" y="11" width="3" height="7" rx="1"/><rect x="10.5" y="6" width="3" height="12" rx="1"/><rect x="16" y="9" width="3" height="9" rx="1"/>'),uren:sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),home:sv('<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'),inbox:sv('<path d="M4 13l3-8h10l3 8v6H4z"/><path d="M4 13h5l1 3h4l1-3h5"/>'),
  ppl:sv('<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5a3 3 0 0 1 0 6M18 14c2 .8 3 3 3 6"/>'),shield:sv('<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>'),
  lock:sv('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),pen:sv('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>'),back:sv('<path d="M15 5l-7 7 7 7"/>'),verder:sv('<path d="M9 5l7 7-7 7"/>'),stuur:sv('<path d="M21 3L3 10l7 3 3 7z"/><path d="M10 13l5-5"/>'),
  xls:sv('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8l8 8M16 8l-8 8"/>'),sun:sv('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
@@ -394,7 +408,12 @@ function zoom(){const z=innerWidth<=760?1:ZM/100,t=z===1?'':z*100+'%';
 $('#zoom').onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;const d=+b.dataset.z;ZM=d?ZST[Math.max(0,Math.min(ZST.length-1,ZST.indexOf(ZM)+d))]:100;ls.set('jtp-zoom',ZM);zoom();const n=$(`#zoom [data-z="${d}"]`);(n.disabled?$('#zoom .zp'):n).focus()};
 $('#maxi').onclick=()=>{if(DICHT){const[a,b]=DICHT.split(',');ZM=ZST.includes(+a)?+a:100;MAANDV=b==='1';DICHT=''}else{DICHT=ZM+','+(MAANDV?1:0);ZM=Math.min(ZM,ZLEES);MAANDV=true}
  ls.set('jtp-dicht',DICHT);ls.set('jtp-zoom',ZM);ls.set('jtp-maand',MAANDV?'1':'0');zoom();if(PRIV)render()};
-addEventListener('resize',zoom);zoom();
+let MDICHT=ls.get('jtp-menu')==='1';
+function menu(){const z=MDICHT&&innerWidth>760;document.documentElement.classList.toggle('zmenu',z);$('#menuop').hidden=!z;const n=PRIV?teDoen().length+ongelezen().length:0;
+ $('#menuop').innerHTML=IC.verder+(n?`<span class="n">${n}</span>`:'');$('#menudicht').innerHTML=IC.back+'<span>Menu inklappen</span>'}
+$('#menudicht').onclick=()=>{MDICHT=true;ls.set('jtp-menu','1');menu();$('#menuop').focus()};
+$('#menuop').onclick=()=>{MDICHT=false;ls.set('jtp-menu','0');menu();$('#menudicht').focus()};
+addEventListener('resize',()=>{zoom();menu()});zoom();
 
 // ===================== gegevens ophalen en openen =====================
 let V='beo',sel=null,coll=null,ctab='over',bekend=new Set(),eerste=true,LSIG='',LOOPT=null;
@@ -463,17 +482,18 @@ const teDoen=()=>items().filter(isDoen);
 const kanActie=()=>IK&&IK.aan&&IK.rol!=='kijk';
 function toast(h,ms){const t=$('#toast');t.innerHTML=h;t.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>t.hidden=true,ms||4200)}
 const magPlan=()=>IK&&(IK.rol==='beh'||(IK.deel||[]).includes('plan'));
-const NAV=()=>[['beo','Beoordelen','check']].concat(magPlan()?[['prod','Overzicht','chart']]:[],[['coll',"Collega's",'ppl']],IK&&IK.rol==='beh'?[['beheer','Beheer','shield']]:[]);
-function go(v,arg){V=v;ALK=0;if(v==='beo'){AFW=null;sel=arg||null;if(arg)gezien(arg)}if(v==='coll'){if((arg||null)!==coll)ctab='over';coll=arg||null}render();scrollTo(0,0)}
+const NAV=()=>[['beo','Beoordelen','check']].concat(magPlan()?[['prod','Overzicht','chart']]:[],[['ber','Berichten','chat'],['coll',"Collega's",'ppl']],IK&&IK.rol==='beh'?[['beheer','Beheer','shield']]:[]);
+function go(v,arg){V=v;ALK=0;if(v==='beo'){AFW=null;sel=arg||null;if(arg)gezien(arg)}if(v==='ber'){if(arg){BSEL=arg;BQ='';BHIT='';berGezien(arg)}else{BSEL=null;const l=berAlle().pop();if(l&&!zoekW().length&&innerWidth>760){BSEL=l.m;berGezien(l.m)}}}if(v==='coll'){if((arg||null)!==coll)ctab='over';coll=arg||null}render();scrollTo(0,0)}
 function gezien(id){const x=items().find(y=>y.id===id);if(x&&x.nP){x.nP=false;post('pl/p/actie',{id,gezien:1}).catch(()=>{})}}
 // tekenen zonder de plek, de cursor en getypte tekst kwijt te raken
 function render(){if(!IK)return;
  const a=document.activeElement,f=a&&a.id&&$('#main').contains(a)?{id:a.id,s:a.selectionStart,e:a.selectionEnd,v:a.type!=='password'&&'value' in a&&a.tagName!=='SELECT'?a.value:null}:null,ly=$('.lijst')?$('.lijst').scrollTop:0,open=$$('#main details[open]').map(d=>d.id);
- const n=teDoen().length;
- $('#nav').innerHTML=NAV().map(([v,t,i])=>`<button data-go="${v}" class="${V===v?'on':''}"${V===v?' aria-current="page"':''}>${IC[i]}<span>${t}</span>${v==='beo'&&n?`<span class="n" aria-label="${n} te beoordelen">${n}</span>`:''}</button>`).join('');
+ const n=teDoen().length,nb=ongelezen().length;
+ $('#nav').innerHTML=NAV().map(([v,t,i])=>`<button data-go="${v}" class="${V===v?'on':''}"${V===v?' aria-current="page"':''}>${IC[i]}<span>${t}</span>${v==='beo'&&n?`<span class="n" aria-label="${n} te beoordelen">${n}</span>`:v==='ber'&&nb?`<span class="n" aria-label="${nb} nieuw">${nb}</span>`:''}</button>`).join('');
+  menu();
  document.title=(n?'('+n+') ':'')+'JobTijd planner';
  const proef=IK.aan||V==='beheer'?'':`<div class="proef">${IC.info}<span><b>Proefmodus.</b> Je kunt alles bekijken en de Excel maken. Goedkeuren, vragen en corrigeren kan zodra de beheerder de planneromgeving aanzet. Tot die tijd merken collega's hier niets van.</span></div>`;
- $('#main').innerHTML=proef+(!DATA?'<p class="empty">Uren ophalen en openen…</p>':V==='beo'?beoV():`<div class="vw">${({coll:collV,beheer:beheerV,prod:()=>magPlan()?prodV():''}[V])()}</div>`);
+ $('#main').innerHTML=proef+(!DATA?'<p class="empty">Uren ophalen en openen…</p>':V==='beo'?beoV():V==='ber'?berV():`<div class="vw">${({coll:collV,beheer:beheerV,prod:()=>magPlan()?prodV():''}[V])()}</div>`);
  open.forEach(id=>{const d=id&&document.getElementById(id);if(d)d.open=true});if($('.lijst'))$('.lijst').scrollTop=ly;
  if(!DATA)return;bind();
  if(f){const e=document.getElementById(f.id);if(e){if(f.v!==null&&e.value!==f.v&&!['rt','red'].includes(f.id)&&e.type!=='range'&&e.type!=='checkbox')e.value=f.v;e.focus({preventScroll:true});try{if(f.s!=null)e.setSelectionRange(f.s,f.e)}catch(x){}}}}
@@ -522,6 +542,39 @@ function beoV(){const doen=teDoen().sort((a,b)=>a.per.localeCompare(b.per)||a.na
  <div class="nogn"><h2>Nog niet ingediend</h2><div class="mk"><button class="rond" data-mnd="-1" aria-label="Vorige maand">${IC.back}</button><span>${esc(perNaam(mnd))}</span><button class="rond" data-mnd="1" aria-label="Volgende maand">${IC.verder}</button></div>
  ${IK.her&&IK.aan?'<p class="hint" style="margin:0">Collega\'s krijgen vanzelf een herinnering over vorige maand.</p>':''}${niet.length?`<ul>${niet.map(d=>`<li>${esc(mailNaam(d.mail))}${d.m===IK.m?' (jij)':d.pub?'':' (app nog niet bijgewerkt)'}</li>`).join('')}</ul>${kanActie()&&mail?`<button class="btn ghost" id="her" ${HER===mnd+'!'?'disabled':''}>${HER===mnd+'!'?'Herinnering verstuurd':HER===mnd?'Klik nog eens om '+mail+(mail===1?' collega':" collega's")+' te mailen':'Stuur herinnering'}</button>`:''}<p class="hint" style="margin:0">Wie de Excel zelf mailt, staat hier ook.</p>`:'<p class="hint" style="margin:0">Iedereen heeft ingediend.</p>'}</div></section>
  <section class="det" aria-label="Uren bekijken">${x?detail(x):`<div class="vw"><p class="empty">${items().length?'Kies links een collega.':'Er zijn nog geen uren ingediend.'}</p></div>`}</section></div>`}
+
+// ===================== berichten: alle gesprekken per collega, over alle maanden, met zoeken =====================
+// Zoeken gebeurt hier in de browser: de berichten zijn versleuteld en de server kan ze niet lezen.
+let BSEL=null,BQ='',BHIT='';
+const ongelezen=()=>(DATA?DATA.alle:[]).filter(x=>{if(!x.nP)return false;const l=x.ev.filter(e=>e.w!=='s');return l.length&&l[l.length-1].w==='c'});
+function berGezien(m){ongelezen().filter(x=>x.m===m).forEach(x=>{x.nP=false;post('pl/p/actie',{id:x.id,gezien:1}).catch(()=>{})})}
+const vlak=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const zoekW=()=>vlak(BQ).split(/\s+/).filter(Boolean);
+// alle berichten en correcties, oudste eerst
+function berAlle(){const uit=[];for(const x of DATA?DATA.alle:[])x.ev.forEach((e,i)=>{let t='';if(e.cor)t=e.cor.weg?'Correctie van '+dg(e.cor.k)+' weggehaald':'Correctie '+dg(e.cor.k)+': '+e.cor.s+' – '+e.cor.e+(e.cor.reden?'. '+e.cor.reden:'');else if(e.x&&(e.w==='c'||(e.w==='p'&&(e.soort==='msg'||e.soort==='reden'))))t=e.x;
+  if(t)uit.push({id:x.id+'-'+i,x,m:x.m,naam:x.naam,per:x.per,t:e.t,c:e.w==='c',cor:!!e.cor,by:e.w==='c'?vn(x):e.by||'Planner',tx:t})});
+ return uit.sort((a,b)=>a.t-b.t)}
+const raak=(b,w)=>{const h=vlak(b.naam+' '+b.by+' '+b.tx+' '+perNaam(b.per));return w.every(y=>h.includes(y))};
+// gevonden woorden geel maken; per teken vergelijken, zodat accenten de plek niet verschuiven
+function geel(t,w){t=String(t);if(!w.length)return esc(t);const l=[...t],h=l.map(c=>vlak(c).slice(0,1)||' ').join(''),aan=new Array(l.length).fill(false);
+ w.forEach(y=>{for(let i=h.indexOf(y);i>=0;i=h.indexOf(y,i+1))aan.fill(true,i,i+y.length)});
+ let u='',o=false;l.forEach((c,i)=>{if(aan[i]!==o){u+=aan[i]?'<mark>':'</mark>';o=aan[i]}u+=esc(c)});return u+(o?'</mark>':'')}
+const berDatum=t=>new Date(t).toLocaleDateString('nl-NL',new Date(t).getFullYear()===new Date().getFullYear()?{day:'numeric',month:'short'}:{day:'numeric',month:'short',year:'numeric'});
+function berV(){const alle=berAlle(),w=zoekW(),per=new Map();alle.forEach(b=>{const o=per.get(b.m)||{m:b.m,naam:b.naam,l:[],h:0};o.l.push(b);if(!w.length||raak(b,w))o.h++;o.naam=b.naam;per.set(b.m,o)});
+ const nieuw=new Set(ongelezen().map(x=>x.m)),l=[...per.values()].filter(o=>o.h).sort((a,b)=>b.l[b.l.length-1].t-a.l[a.l.length-1].t),smal=matchMedia('(max-width:760px)').matches;
+ const o=per.get(BSEL),raakt=w.length?alle.filter(b=>raak(b,w)).reverse():[];
+ return `<div class="beo ber${smal&&o?' open':smal&&w.length?' zoek':''}"><section class="lijst" aria-label="Gesprekken"><div class="kopl"><h1>Berichten</h1><p>${w.length?raakt.length+(raakt.length===1?' bericht gevonden':' berichten gevonden'):per.size+(per.size===1?' gesprek':' gesprekken')}</p></div>
+ <div class="bz"><label class="sr" for="bq">Zoek op naam of tekst</label><input class="t" type="search" id="bq" placeholder="Zoek op naam of tekst" autocomplete="off" value="${esc(BQ)}">${w.length&&BSEL?`<button class="btn ghost sm" id="bterug">${IC.back}Alle resultaten</button>`:''}</div>
+ ${l.map(y=>{const e=y.l[y.l.length-1];return `<button class="lr${y.m===BSEL?' on':''}" data-ber="${esc(y.m)}"${y.m===BSEL?' aria-current="true"':''}>${av(y)}<span><b>${geel(y.naam,w)}</b><small class="sn">${e.c?'':'Planner: '}${esc(e.tx.slice(0,70))}</small>${w.length?`<span class="pill grijs">${y.h} gevonden</span>`:nieuw.has(y.m)?'<span class="pill wacht">Nieuw</span>':''}</span><small class="bd">${berDatum(e.t)}</small></button>`}).join('')||`<p class="empty">${w.length?'Niets gevonden.':'Er zijn nog geen berichten.'}</p>`}</section>
+ <section class="det" aria-label="Gesprek">${o?berDraad(o,w):raakt.length?`<div class="vw"><div class="kop"><h1>Gevonden</h1></div><section class="card bres">${raakt.slice(0,100).map(b=>`<button data-hit="${b.id}" data-m="${esc(b.m)}"><b>${geel(b.naam,w)}</b><small>${geel(perNaam(b.per),w)}, ${b.c?'':esc(b.by)+', '}${tijd(b.t)}</small><span>${geel(b.tx,w)}</span></button>`).join('')}${raakt.length>100?'<p class="hint">De nieuwste 100 staan hier. Zoek iets preciezer voor de rest.</p>':''}</section></div>`:`<div class="vw"><p class="empty">${w.length?'Geen bericht gevonden. Probeer een ander woord.':'Kies links een gesprek.'}</p></div>`}</section></div>`}
+function berDraad(o,w){const mnd=[...new Set(o.l.map(b=>b.per))].sort(),x=items().filter(y=>y.m===o.m).sort((a,b)=>b.per.localeCompare(a.per))[0];
+ return `<div class="vw"><button class="back naar" id="bnaar">${IC.back}Alle gesprekken</button><div class="kop"><div><h1>${geel(o.naam,w)}</h1><p>${o.l.length===1?'1 bericht':o.l.length+' berichten'}, ${mnd.length===1?perNaam(mnd[0]):perNaam(mnd[0])+' tot en met '+perNaam(mnd[mnd.length-1])}</p></div></div>
+ ${mnd.map(p=>{const l=o.l.filter(b=>b.per===p),y=items().find(z=>z.m===o.m&&z.per===p);return `<section class="card"><div class="kop"><h2>${esc(perNaam(p))} ${y?pill(y.st):''}</h2>${y?`<button class="btn ghost sm" data-open="${esc(y.id)}">Bekijk uren</button>`:''}</div><div class="thread">${l.map(b=>`<div class="msg ${b.c?'c':'p'}${b.cor?' cor':''}${BHIT===b.id?' hit':''}" id="b-${b.id}">${geel(b.tx,w)}<small>${esc(b.by)}, ${tijd(b.t)}</small></div>`).join('')}</div></section>`}).join('')}
+ ${x&&kanActie()&&x.open?`<section class="card"><form class="reply" id="rf" data-x="${esc(x.id)}"><label class="f" for="rt">Bericht aan ${esc(vn(x))}, bij ${esc(perNaam(x.per))}</label><textarea class="t" id="rt" rows="2" placeholder="Schrijf ${esc(vn(x))} een bericht">${esc(CON[x.id]||'')}</textarea><div class="act"><button class="btn ghost" type="submit" name="v" value="0">${IC.stuur}Bericht sturen</button><span class="hint" id="cst" role="status" style="margin:0">${CON[x.id]?'Concept bewaard':''}</span></div></form></section>`:''}</div>`}
+function berBind(){const q=$('#bq');if(!q)return;q.oninput=()=>{BQ=q.value;BSEL=null;BHIT='';render()};
+ $$('[data-ber]').forEach(b=>b.onclick=()=>{BSEL=b.dataset.ber;BHIT='';berGezien(BSEL);render();scrollTo(0,0)});
+ $$('[data-hit]').forEach(b=>b.onclick=()=>{BSEL=b.dataset.m;BHIT=b.dataset.hit;berGezien(BSEL);render();const e=document.getElementById('b-'+BHIT);if(e)e.scrollIntoView({block:'center'})});
+ if($('#bterug'))$('#bterug').onclick=()=>{BSEL=null;render()};if($('#bnaar'))$('#bnaar').onclick=()=>{BSEL=null;if(zoekW().length&&!BHIT)BQ='';BHIT='';render()}}
 
 function detail(x){const kan=kanActie(),dis=kan?'':` disabled title="${IK.rol==='kijk'?'Als meekijker kun je alleen kijken':'Kan nog niet in de proefmodus'}"`,open=x.st==='wacht'||x.st==='vraag',o=valtOp(x),T=x.open?totaal(regels(x)):null,rest=teDoen().filter(y=>y.id!==x.id).length;
  const kern=!x.open?`<div class="note">${IC.info}<span>Deze uren kun je niet openen. Ze zijn ingediend voordat jij toegang had, of met een eerder sleutelwoord. Vraag ${esc(vn(x))} om ze opnieuw te versturen vanuit de app.</span></div>`
@@ -866,9 +919,9 @@ function prodBind(){pBind(document.getElementById('main'));
  $$('[data-pregw]').forEach(b=>b.onclick=()=>pInstel({regels:inst().regels.filter(x=>x[0]!==b.dataset.pregw)}));
  const t=$('#ptoon');if(t)t.onclick=()=>{PTOON=!PTOON;render()};
  const a=$('#pall');if(a)a.onclick=async()=>{a.disabled=true;const l=bronnen().flatMap(b=>dagenVan(b).flatMap(d=>d.af)).filter(x=>!x.st);for(const x of l){const st=AOPT[x.type][0][0];const v=await JTC.zet(x.b.doel.K,{afw:{key:x.key,st}});await post('pl/p/actie',{id:x.b.doel.id,soort:'afw',iv:v.iv,ct:v.ct});x.b.doel.afw=x.b.doel.afw||{};x.b.doel.afw[x.key]={st,t:Date.now(),by:IK.naam}}render();haal(true)}}
-function bind(){prodBind();if($('#colNieuw'))$('#colNieuw').onclick=colNieuw;
+function bind(){prodBind();berBind();if($('#colNieuw'))$('#colNieuw').onclick=colNieuw;
  $$('[data-ctab]').forEach(b=>b.onclick=()=>{ctab=b.dataset.ctab;render()});
- const x=V==='beo'?items().find(y=>y.id===sel):null,kl=(s,f)=>$$(s).forEach(b=>b.onclick=()=>f(b));
+ const x=V==='beo'?items().find(y=>y.id===sel):V==='ber'&&$('#rf')?items().find(y=>y.id===$('#rf').dataset.x):null,kl=(s,f)=>$$(s).forEach(b=>b.onclick=()=>f(b));
  kl('#alles',()=>{ALLES=true;render()});kl('[data-mnd]',b=>{MND=schuif(MND||vorigeMaand(),+b.dataset.mnd);HER='';render()});
  if($('#alk'))$('#alk').onclick=()=>{const l=teDoen().filter(klopt);if(ALK!==l.length){ALK=l.length;render();return}ALK=0;$('#alk').disabled=true;keurAlles(l.map(x=>x.id))};
  if($('#marge')){$('#marge').onchange=()=>{ALK=0;pInstel({marge:+$('#marge').value})};if($('#toel'))$('#toel').onchange=()=>{ALK=0;pInstel({toel:$('#toel').checked})}}
@@ -885,7 +938,7 @@ function bind(){prodBind();if($('#colNieuw'))$('#colNieuw').onclick=colNieuw;
     const v=await JTC.zet(x.K,{x:'Afgewezen: '+r});beoordeel(x,'no',{tekst:'Afgewezen: '+r,pak:{soort:'reden',iv:v.iv,ct:v.ct}})}}
   const rf=$('#rf');if(rf){const rt=$('#rt');rt.oninput=()=>{if(rt.value)CON[x.id]=rt.value;else delete CON[x.id];$('#cst').textContent=rt.value?'Concept bewaard':''};
    rf.onsubmit=async e=>{e.preventDefault();const t=rt.value.trim();if(!t){rt.focus();return}const vraag=!!(e.submitter&&e.submitter.value==='1'),bs=rf.querySelectorAll('button');bs.forEach(b=>b.disabled=true);
-    try{const v=await JTC.zet(x.K,{x:t});await post('pl/p/actie',{id:x.id,v:x.v,soort:'msg',iv:v.iv,ct:v.ct,st:vraag&&!vraagOpen(x)?'vraag':undefined});delete CON[x.id];await haal(true);if(sel===x.id&&$('#rt')&&!CON[x.id])$('#rt').value='';toast(`${IC.check}<span>Verstuurd. ${esc(vn(x))} ${vraag?'krijgt een mail en ziet de vraag in de app':'ziet het in de app'}.</span>`)}
+    try{const v=await JTC.zet(x.K,{x:t});await post('pl/p/actie',{id:x.id,v:x.v,soort:'msg',iv:v.iv,ct:v.ct,st:vraag&&!vraagOpen(x)?'vraag':undefined});delete CON[x.id];await haal(true);if((sel===x.id||V==='ber')&&$('#rt')&&!CON[x.id])$('#rt').value='';toast(`${IC.check}<span>Verstuurd. ${esc(vn(x))} ${vraag?'krijgt een mail en ziet de vraag in de app':'ziet het in de app'}.</span>`)}
     catch(err){toast(`${IC.info}<span>${esc(errTxt(err))}</span>`,6000);bs.forEach(b=>b.disabled=false)}}}}
  // beheer
  const bw=$('#bhwf');if(bw){if(document.activeElement===document.body)$('#bhww').focus();bw.onsubmit=e=>{e.preventDefault();BHW=$('#bhww').value;BHS=null;BH=null;render()}}
