@@ -477,7 +477,7 @@ const klopt=x=>{if(!x.open||x.st!=='wacht')return false;const o=valtOp(x);return
 let ALK=0;
 function kloptBlok(doen){if(!magPlan()||!kanActie()||!doen.length)return '';const l=doen.filter(klopt);
  return `<div class="kl">${l.length?`<b>${l.length===1?'1 maand klopt':l.length+' maanden kloppen'}</b><button class="btn ghost" id="alk">${IC.check}${ALK===l.length?'Klik nog eens om goed te keuren':l.length===1?'Deze goedkeuren':'Alle '+l.length+' goedkeuren'}</button>`:'<b>Geen maand klopt helemaal</b>'}
- <details id="dklopt"><summary>Wanneer klopt een maand?</summary><label class="f">Verschil met de planning<select class="t" id="marge">${[15,30,45,60].map(m=>`<option value="${m}" ${inst().marge===m?'selected':''}>Tot ${m===60?'een uur':m===15?'een kwartier':m+' minuten'} is goed</option>`).join('')}</select></label><label class="chk"><input type="checkbox" id="toel" ${inst().toel?'checked':''}>Een dag met uitleg van de collega is ook goed</label><p class="hint" style="margin:0">Dit geldt alleen voor jou. Zonder planning kijk je een maand altijd zelf na.</p></details></div>`}
+ <details id="dklopt"><summary>Wanneer klopt een maand?</summary><label class="f">Verschil met de planning<select class="t" id="marge">${[15,30,45,60].map(m=>`<option value="${m}" ${inst().marge===m?'selected':''}>Tot ${m===60?'een uur':m===15?'een kwartier':m+' minuten'} is goed</option>`).join('')}</select></label>${items().some(x=>x.data&&x.data.rows.some(r=>r.ul))?`<label class="chk"><input type="checkbox" id="toel" ${inst().toel?'checked':''}>Een dag met uitleg van de collega is ook goed</label>`:''}<p class="hint" style="margin:0">Dit geldt alleen voor jou. Zonder planning kijk je een maand altijd zelf na.</p></details></div>`}
 async function keurAlles(ids){verstuurWachtrij();const l=ids.map(id=>items().find(x=>x.id===id)).filter(x=>x&&klopt(x));let ok=0;const mis=[];
  for(const x of l){try{await post('pl/p/actie',{id:x.id,st:'ok',v:x.v});ok++}catch(e){mis.push(x.naam)}}
  sel=null;await haal(true);LSIG='';render();
@@ -845,7 +845,7 @@ function bind(){prodBind();if($('#colNieuw'))$('#colNieuw').onclick=colNieuw;
  const x=V==='beo'?items().find(y=>y.id===sel):null,kl=(s,f)=>$$(s).forEach(b=>b.onclick=()=>f(b));
  kl('#alles',()=>{ALLES=true;render()});kl('[data-mnd]',b=>{MND=schuif(MND||vorigeMaand(),+b.dataset.mnd);HER='';render()});
  if($('#alk'))$('#alk').onclick=()=>{const l=teDoen().filter(klopt);if(ALK!==l.length){ALK=l.length;render();return}ALK=0;$('#alk').disabled=true;keurAlles(l.map(x=>x.id))};
- if($('#marge')){$('#marge').onchange=()=>{ALK=0;pInstel({marge:+$('#marge').value})};$('#toel').onchange=()=>{ALK=0;pInstel({toel:$('#toel').checked})}}
+ if($('#marge')){$('#marge').onchange=()=>{ALK=0;pInstel({marge:+$('#marge').value})};if($('#toel'))$('#toel').onchange=()=>{ALK=0;pInstel({toel:$('#toel').checked})}}
  kl('#her',async b=>{const mnd=MND||vorigeMaand();if(HER!==mnd){HER=mnd;render();return}b.disabled=true;
   const in_=new Set(items().filter(y=>y.per===mnd).map(y=>y.m)),ms=DATA.dir.filter(d=>!in_.has(d.m)&&d.m!==IK.m).map(d=>d.m);
   try{const j=await post('pl/p/herinner',{per:mnd,ms});HER=mnd+'!';render();toast(`${IC.check}<span>${j.verstuurd===1?'1 herinnering verstuurd.':j.verstuurd+' herinneringen verstuurd.'}${j.al?` ${j.al} ${j.al===1?'kreeg':'kregen'} er de afgelopen 3 dagen al een.`:''}${j.mis?` ${j.mis} niet gelukt.`:''}</span>`,7000)}catch(e){HER='';render();toast(`${IC.info}<span>${esc(errTxt(e))}</span>`,6000)}});
