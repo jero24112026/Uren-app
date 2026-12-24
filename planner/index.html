@@ -79,7 +79,7 @@ input[type=range]{accent-color:var(--action);width:100%}
 
 /* opbouw */
 .maxi{border:1px solid var(--line);background:var(--surface);color:var(--fg);font:600 max(.875rem,13px)/1.2 var(--font);border-radius:max(.7rem,10px);min-height:max(2.6rem,34px);padding:.3rem .5rem;cursor:pointer;width:100%}.maxi[aria-pressed=true]{background:var(--fg);color:var(--surface);border-color:var(--fg)}
-.mgreep .n[hidden]{display:none}
+
 /* zoom: alles is in rem, dus de letterhoogte van de pagina bepaalt hoeveel er past. De knoppen zelf worden nooit te klein. */
 .zoom{display:flex;align-items:center;background:var(--fld);border-radius:max(.7rem,10px);padding:3px;font-size:max(.875rem,13px)}.zoom button{border:0;background:none;color:var(--fg);font:inherit;font-weight:600;min-height:max(2.4rem,32px);min-width:max(2.4rem,32px);border-radius:max(.55rem,8px);cursor:pointer;padding:0}.zoom button:hover:not(:disabled){background:var(--surface)}.zoom button:disabled{opacity:.35;cursor:default}.zoom .zp{flex:1;font-variant-numeric:tabular-nums}.zoom .zk{font-size:1.35em;line-height:1}
 #app{display:none;min-height:calc(100dvh - var(--eh));grid-template-columns:13.5rem minmax(0,1fr)}#app.on{display:grid}
@@ -178,7 +178,13 @@ table.t2 .r{text-align:right;white-space:nowrap}table.t2 .c{text-align:center}
 /* menu inklappen: hetzelfde pijltje als onder het bovenste vak in de app, maar dan dwars op de rand van het menu */
 :root{--mb:13.5rem;--sw:13.5rem;--rand:color-mix(in srgb,var(--accent) 24%,var(--surface))}
 @media(max-width:1280px) and (min-width:761px){:root{--mb:6.4rem;--sw:6.4rem}}
-@media(min-width:761px){#app.on{grid-template-columns:var(--mb) minmax(0,1fr)!important}.side{width:var(--sw)}html.zmenu{--mb:max(1.4rem,20px)}html.zmenu .side{margin-left:calc(var(--mb) - var(--sw));visibility:hidden}html.zmenu #app.on{background:linear-gradient(var(--line),var(--line)) calc(var(--mb) - 1px) 0/1px 100% no-repeat,linear-gradient(var(--surface),var(--surface)) 0 0/var(--mb) 100% no-repeat}}
+@media(min-width:761px){#app.on{grid-template-columns:var(--mb) minmax(0,1fr)!important}.side{width:var(--sw)}html.zmenu{--mb:max(3.7rem,52px);--sw:var(--mb)}}
+/* ingeklapt menu: smalle balk met het logo en de naam een kwartslag gedraaid, daaronder alleen de pictogrammen */
+@media(min-width:761px){html.zmenu .side{padding:1rem 0 .8rem;align-items:center;gap:1.1rem;overflow-x:hidden;scrollbar-width:none}
+html.zmenu .brand{writing-mode:vertical-rl;rotate:180deg;padding:0;flex:none}html.zmenu .brand .ic0{rotate:90deg;width:2.3rem;height:2.3rem}html.zmenu .brand .wm{display:block;white-space:nowrap}
+html.zmenu #nav{width:auto;display:grid;gap:.35rem}html.zmenu #nav button{width:max(2.7rem,40px);height:max(2.7rem,40px);min-height:0;padding:0;display:grid;place-items:center;position:relative}
+html.zmenu #nav button>span:not(.n){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}html.zmenu #nav .n{position:absolute;top:-.3rem;right:-.3rem;margin:0;min-width:1.25rem;padding:.05rem .3rem;font-size:max(.72rem,11px)}
+html.zmenu .sfoot>:not(.me),html.zmenu .me>:not(#uit){display:none!important}html.zmenu .sfoot .me{padding:0;border:0;justify-content:center}}
 .wh{display:flex;align-items:center;gap:.6rem}.wis,.wh.leeg{display:none}.wis{place-items:center;flex:none;width:2.75rem;height:2.75rem;border-radius:99px;border:1px solid var(--edge);background:var(--surface);color:var(--accent);cursor:pointer}.wis:hover{background:var(--fld)}.wis .chev{width:20px;height:20px;transition:transform .2s}
 @media(min-width:761px){html.zmenu .wis{display:grid}html.zmenu .wh.leeg{display:flex}html.kies .wis .chev{transform:rotate(180deg)}html.zmenu .beo{grid-template-columns:0 minmax(0,1fr);position:relative}html.zmenu .det{grid-column:2}html.zmenu .beo .vw{max-width:none}
 html.zmenu .lijst{display:none}html.zmenu.kies .lijst{display:block;position:absolute;z-index:7;width:20rem;height:auto;padding:.9rem 0;border:1px solid var(--edge);border-radius:var(--r2);box-shadow:0 14px 34px -8px rgba(0,0,0,.4)}html.zmenu .lijst>.kopl h1,html.zmenu .lijst>.kl{display:none}html.zmenu .lijst>.kopl{padding-bottom:.6rem}}
@@ -186,9 +192,8 @@ html.zmenu .lijst{display:none}html.zmenu.kies .lijst{display:block;position:abs
 .mgreep{align-items:center;--gb:clamp(1rem,2.4vw,1.9rem);--gs:min(22px,calc(var(--gb) - 6px));position:fixed;z-index:6;top:50%;left:calc(var(--mb) + var(--lb,0rem));width:var(--gb);height:96px;margin:-48px 0 0;justify-items:start;padding:0;border:0;background:none;display:grid;align-items:center;cursor:pointer;color:var(--accent);touch-action:none;-webkit-user-select:none;user-select:none}
 .mgreep>span:first-child{display:grid;place-items:center;width:var(--gs);height:64px;border-radius:0 11px 11px 0;background:var(--surface);border:1px solid var(--edge);border-left:0;box-shadow:3px 0 0 var(--rand),7px 0 10px -2px rgba(0,0,0,.32)}
 .mgreep:hover>span:first-child{background:var(--fld)}.mgreep:active>span:first-child{box-shadow:1px 0 0 var(--rand),3px 0 5px -1px rgba(0,0,0,.3);translate:2px 0}
-html.lst:not(.zmenu){--lb:18.5rem}@media(max-width:1280px){html.lst:not(.zmenu){--lb:16rem}}html.zmenu .mgreep{left:0;width:var(--mb);justify-items:center}html.zmenu .mgreep>span:first-child{width:calc(var(--mb) - 4px);border-left:1px solid var(--edge);border-radius:11px;box-shadow:none}.mgreep .chev{width:min(20px,var(--gs));height:min(20px,var(--gs));transform:rotate(90deg);transition:transform .26s}html.zmenu .mgreep .chev{transform:rotate(-90deg)}
-.mgreep .n{position:absolute;top:-10px;left:50%;translate:-50% 0;background:var(--action);color:var(--on-action);border-radius:99px;min-width:22px;padding:4px 5px;text-align:center;font:700 12px/1.1 var(--font)}
-@media(prefers-reduced-motion:no-preference){html.mloop #app.on,html.mloop .beo{transition:grid-template-columns .26s cubic-bezier(.3,.7,.3,1)}html.mloop .side{transition:margin-left .26s cubic-bezier(.3,.7,.3,1),visibility .26s}html.mloop .mgreep{transition:left .26s cubic-bezier(.3,.7,.3,1)}html:not(.zmenu) .mgreep .chev{animation:mwip 4s ease-in-out 1s infinite}@keyframes mwip{0%,30%,100%{translate:0 0}8%,22%{translate:-3px 0}15%{translate:1px 0}}}
+html.lst:not(.zmenu){--lb:18.5rem}@media(max-width:1280px){html.lst:not(.zmenu){--lb:16rem}}.mgreep .chev{width:min(20px,var(--gs));height:min(20px,var(--gs));transform:rotate(90deg);transition:transform .26s}html.zmenu .mgreep .chev{transform:rotate(-90deg)}
+@media(prefers-reduced-motion:no-preference){html.mloop #app.on,html.mloop .beo{transition:grid-template-columns .26s cubic-bezier(.3,.7,.3,1)}html.mloop .side{transition:width .26s cubic-bezier(.3,.7,.3,1)}html.mloop .mgreep{transition:left .26s cubic-bezier(.3,.7,.3,1)}html:not(.zmenu) .mgreep .chev{animation:mwip 4s ease-in-out 1s infinite}@keyframes mwip{0%,30%,100%{translate:0 0}8%,22%{translate:-3px 0}15%{translate:1px 0}}}
 /* berichten */
 .bz{padding:.2rem 1.25rem .9rem;display:grid;gap:.5rem}.ber .bz .t{width:100%}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .ber .lr{align-items:flex-start}.ber .lr>span:nth-child(2){flex:1;min-width:0}.ber .sn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ber .lr .bd{flex:none;margin:0}
@@ -447,9 +452,10 @@ $('#zoom').onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;const d
 $('#maxi').onclick=()=>{if(DICHT){const[a,b]=DICHT.split(',');ZM=ZST.includes(+a)?+a:100;MAANDV=b==='1';DICHT=''}else{DICHT=ZM+','+(MAANDV?1:0);ZM=Math.min(ZM,ZLEES);MAANDV=true}
  ls.set('jtp-dicht',DICHT);ls.set('jtp-zoom',ZM);ls.set('jtp-maand',MAANDV?'1':'0');zoom();if(PRIV)render()};
 let MDICHT=ls.get('jtp-menu')==='1';
-function menu(){const z=MDICHT&&innerWidth>760,n=z&&PRIV?teDoen().length+ongelezen().length:0,g=$('#mgreep'),t=z?'Menu en namen uitklappen':'Menu en namen inklappen';document.documentElement.classList.toggle('zmenu',z);
- if(!g.firstChild)g.innerHTML='<span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="n"></span>';
- g.title=t;g.setAttribute('aria-label',t+(n?', '+n+' te doen':''));g.setAttribute('aria-expanded',!z);g.lastChild.textContent=n||'';g.lastChild.hidden=!n}
+const navTip=()=>{const z=document.documentElement.classList.contains('zmenu');$$('#nav button').forEach(b=>{if(z)b.title=b.querySelector('span').textContent;else b.removeAttribute('title')})};
+function menu(){const z=MDICHT&&innerWidth>760,g=$('#mgreep'),t=z?'Menu en namen uitklappen':'Menu en namen inklappen';document.documentElement.classList.toggle('zmenu',z);navTip();
+ if(!g.firstChild)g.innerHTML='<span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+ g.title=t;g.setAttribute('aria-label',t);g.setAttribute('aria-expanded',!z)}
 // ingeklapt is ook de lijst met collega's weg; het pijltje naast de naam opent die lijst als keuzemenu
 let KIES=false;
 const wis=()=>`<button class="wis" type="button" id="wis" aria-expanded="${KIES}" aria-controls="lijst" aria-label="Andere collega kiezen" title="Andere collega kiezen"><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
@@ -572,7 +578,7 @@ function gezien(id){const x=items().find(y=>y.id===id);if(x&&x.nP){x.nP=false;po
 function render(){if(!IK)return;
  const a=document.activeElement,f=a&&a.id&&$('#main').contains(a)?{id:a.id,s:a.selectionStart,e:a.selectionEnd,v:a.type!=='password'&&'value' in a&&a.tagName!=='SELECT'?a.value:null}:null,ly=$('.lijst')?$('.lijst').scrollTop:0,open=$$('#main details[open]').map(d=>d.id);
  const n=teDoen().length,nb=ongelezen().length;
- $('#nav').innerHTML=NAV().map(([v,t,i])=>`<button data-go="${v}" class="${V===v?'on':''}"${V===v?' aria-current="page"':''}>${IC[i]}<span>${t}</span>${v==='beo'&&n?`<span class="n" aria-label="${n} te beoordelen">${n}</span>`:v==='ber'&&nb?`<span class="n" aria-label="${nb} nieuw">${nb}</span>`:''}</button>`).join('');
+ $('#nav').innerHTML=NAV().map(([v,t,i])=>`<button data-go="${v}" class="${V===v?'on':''}"${V===v?' aria-current="page"':''}>${IC[i]}<span>${t}</span>${v==='beo'&&n?`<span class="n" aria-label="${n} te beoordelen">${n}</span>`:v==='ber'&&nb?`<span class="n" aria-label="${nb} nieuw">${nb}</span>`:''}</button>`).join('');navTip();
   menu();
  document.title=(n?'('+n+') ':'')+'JobTijd planner';
  const proef=IK.aan||V==='beheer'?'':`<div class="proef">${IC.info}<span><b>Proefmodus.</b> Je kunt alles bekijken en de Excel maken. Goedkeuren, vragen en corrigeren kan zodra de beheerder de planneromgeving aanzet. Tot die tijd merken collega's hier niets van.</span></div>`;
