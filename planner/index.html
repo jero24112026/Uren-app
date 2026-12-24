@@ -591,9 +591,9 @@ async function maakExcel(x){if(!window.ExcelJS){toast(`${IC.info}<span>De Excel-
 // ===================== collega's =====================
 function collNaam(m){const it=items().find(x=>x.m===m&&x.data);const d=DATA&&DATA.dirM[m];return it?it.naam:d?mailNaam(d.mail):'Collega'}
 function collV(){if(coll)return collDet(coll);const dir=DATA.dir||[];
- return dir.length?`<header class="kop"><div><h1>Collega's</h1><p>${dir.length===1?'1 collega':dir.length+" collega's"}</p></div></header><div class="list">${dir.map(d=>{const l=items().filter(x=>x.m===d.m),open=l.filter(isDoen).length,n=collNaam(d.m);
+ return dir.length?`<header class="kop"><div><h1>Collega's</h1><p>${dir.length===1?'1 collega':dir.length+" collega's"}</p></div>${IK.mag?'<button class="btn" id="colNieuw">+ Collega toevoegen</button>':''}</header><div class="list">${dir.map(d=>{const l=items().filter(x=>x.m===d.m),open=l.filter(isDoen).length,n=collNaam(d.m);
   return `<button class="it" data-go="coll" data-arg="${d.m}"><span class="av">${esc(ini(n))}</span><span><b>${esc(n)}</b><small>${l.length?l.length+' keer ingediend':'Nog niets ingediend'}${d.pub?'':', app nog niet bijgewerkt'}</small></span><span>${open?`<span class="pill wacht">${open} te beoordelen</span>`:''}</span></button>`}).join('')}</div>`
- :`<h1>Collega's</h1><div class="card"><p class="empty">Je ziet nog geen collega's. ${IK.rol==='beh'?'Kies bij Beheer wie je ziet.':'Vraag de beheerder om collega\'s aan je te koppelen.'}</p></div>`}
+ :`<header class="kop"><div><h1>Collega's</h1></div>${IK.mag?'<button class="btn" id="colNieuw">+ Collega toevoegen</button>':''}</header><div class="card"><p class="empty">Je ziet nog geen collega's. ${IK.rol==='beh'?'Kies bij Beheer wie je ziet.':'Vraag de beheerder om collega\'s aan je te koppelen.'}</p></div>`}
 const itemRow=x=>`<button class="it" data-open="${x.id}"><span class="av">${IC.uren}</span><span><b>Uren ${esc(perNaam(x.per))}</b><small>${x.v>1?'Versie '+x.v+', ':''}${tijd(x.u)}${x.open?'':', niet te openen'}</small></span>${pill(x.st)}</button>`;
 function collDet(m){const d=DATA.dirM[m]||{mail:''},n=collNaam(m),l=items().filter(x=>x.m===m),logs=l.flatMap(x=>x.ev.map(e=>({x,e}))).sort((a,b)=>b.e.t-a.e.t);
  const tabs=[['over','Overzicht']].concat(magPlan()?[['plan','Planning en reistijd']]:[],[['items',`Ingediend (${l.length})`],['log',`Logboek (${logs.length})`]]);let inh='';
@@ -603,28 +603,39 @@ function collDet(m){const d=DATA.dirM[m]||{mail:''},n=collNaam(m),l=items().filt
  if(ctab==='log')inh=`<div class="card">${logs.length?`<div class="scroll"><table class="t2"><thead><tr><th>Wanneer</th><th>Over</th><th>Wat er gebeurde</th></tr></thead><tbody>${logs.map(({x,e})=>`<tr><td>${tijd(e.t)}</td><td><button class="back" style="min-height:0;padding:0;font-size:.875rem" data-open="${x.id}">Uren ${esc(perNaam(x.per))}</button></td><td style="white-space:normal">${esc(e.w==='s'?({wacht:e.x||'ingediend',vraag:'vraag gesteld',ok:'goedgekeurd',no:'afgewezen'}[e.st]||'')+(e.by?' door '+e.by:''):e.w==='c'?vn({naam:n})+' reageerde':e.cor?(e.by||'Planner')+' corrigeerde '+dg(e.cor.k):(e.by||'Planner')+' stuurde een bericht')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Nog niets gebeurd.</p>'}</div>`;
  return `<div><button class="back" data-go="coll">${IC.back}Alle collega's</button></div><header class="kop"><div><h1>${esc(n)}</h1><p>${esc(d.mail)}</p></div></header><div class="tabs" style="justify-self:start">${tabs.map(([k,t])=>`<button class="${ctab===k?'on':''}" data-ctab="${k}">${t}</button>`).join('')}</div>${inh}`}
 
+// een collega toegang geven tot de app: de hoofdbeheerder, of wie dat recht kreeg
+function colNieuw(){$('#layer').innerHTML=`<div class="modal" role="dialog" aria-modal="true" id="mdl"><form class="mbox" id="kf" novalidate><h3>Collega toevoegen</h3>
+ <p style="margin:0">Je collega kan daarna JobTijd op de telefoon gebruiken.</p><label class="f">Mailadres van JobTrans<input class="t" id="km" type="email" autocomplete="off" placeholder="voornaam.achternaam@jobtrans.nl"></label>
+ <label class="chk"><input type="checkbox" id="ku" checked>Uitnodiging mailen met uitleg</label><div class="lgerr" id="kfe" role="alert"></div>
+ ${IK.rol==='beh'?'':'<p class="hint" style="margin:0">Een collega verwijderen kan alleen de hoofdbeheerder.</p>'}
+ <div class="act"><button class="btn" type="submit">Toevoegen</button><button class="btn ghost" type="button" id="kx">Annuleren</button></div></form></div>`;
+ const dicht=()=>$('#layer').innerHTML='';$('#kx').onclick=dicht;$('#km').focus();
+ $('#kf').onsubmit=async e=>{e.preventDefault();const m=$('#km').value.trim().toLowerCase(),u=$('#ku').checked,b=$('#kf button[type=submit]');if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(m)){$('#kfe').textContent='Vul het mailadres goed in.';$('#km').focus();return}b.disabled=true;
+  try{const j=await post('pl/p/collega',{mail:m,uitnodigen:u});dicht();await haal(true);toast(`${IC.check}<span><b>${esc(mailNaam(m))} is toegevoegd.</b><br>${j.uitgenodigd?'De uitnodiging is gemaild.':u?'De uitnodiging is niet verstuurd. Laat het zelf even weten.':'Er is geen uitnodiging gemaild.'}</span>`,7000)}catch(err){$('#kfe').textContent=errTxt(err);b.disabled=false}}}
+
 // ===================== beheer en rechten =====================
 let BH=null;
-const ROL={beh:['Beheerder','Alles zien en doen, en rechten geven'],pl:['Planner','Beoordelen en corrigeren voor gekoppelde collega\'s'],kijk:['Meekijker','Alleen kijken, niets goedkeuren']};
+const ROL={beh:['Hoofdbeheerder','Alles zien en doen, en rechten geven'],pl:['Planner','Beoordelen en corrigeren voor gekoppelde collega\'s'],kijk:['Meekijker','Alleen kijken, niets goedkeuren']};
 const DEEL=[['uren','Uren'],['plan','Planning'],['verlof','Verlof'],['decl','Declaraties'],['tg','Tegoeden'],['jub','Jubilea']];
 // de hoofdbeheerder vult hier het beheerwachtwoord in; het blijft alleen in het geheugen tot het scherm op slot gaat
 let BHW='',BHS=null;
 async function postB(pad,b){try{return await post(pad,Object.assign({},b,BHW?{wachtwoord:BHW}:{}))}catch(e){if(e.status===401||e.status===429&&/wachtwoord/i.test(e.message)){BHS=BHW||e.status===429?errTxt(e):'';BHW='';BH=null;render()}throw e}}
-function beheerV(){if(BHS!==null)return `<h1>Beheer</h1><section class="card" style="max-width:28rem"><p class="hint" style="margin:0 0 .8rem">Vul het beheerwachtwoord in, ook als je tweede beheerder bent. Het is hetzelfde als bij Beheer in de app.</p><form id="bhwf"><label class="f">Beheerwachtwoord<input class="t" type="password" id="bhww" autocomplete="current-password" required></label><div class="lgerr" role="alert" style="margin:.8rem 0">${esc(BHS)}</div><button class="btn">Verder</button></form></section>`;
+function beheerV(){if(BHS!==null)return `<h1>Beheer</h1><section class="card" style="max-width:28rem"><p class="hint" style="margin:0 0 .8rem">Vul het beheerwachtwoord in. Het is hetzelfde als bij Beheer in de app.</p><form id="bhwf"><label class="f">Beheerwachtwoord<input class="t" type="password" id="bhww" autocomplete="current-password" required></label><div class="lgerr" role="alert" style="margin:.8rem 0">${esc(BHS)}</div><button class="btn">Verder</button></form></section>`;
  if(!BH){postB('pl/p/beheer').then(j=>{BH=j;render()}).catch(e=>{if(BHS===null)toast(`${IC.info}<span>${esc(errTxt(e))}</span>`)});return '<h1>Beheer</h1><p class="empty">Ophalen…</p>'}
  return `<header class="kop"><div><h1>Beheer</h1><p>Wie mag erbij, en wat mag diegene zien</p></div></header><section class="card"><div class="swr"><div><h2 style="margin:0 0 .2rem">Planneromgeving in gebruik</h2><p class="hint" style="margin:0;max-width:60ch">${BH.aan?'<b>Aan.</b> Goedkeuren, vragen en correcties gaan naar de app van de collega. De Excel-mail blijft ook gaan, als vangnet.':'<b>Uit (meeloopmodus).</b> Collega\'s versturen hun uren zoals altijd per mail; de app stuurt ze op de achtergrond ook hierheen. Collega\'s merken niets.'}</p></div>
   <button class="tgl" id="instel" role="switch" aria-checked="${BH.aan}" aria-label="Planneromgeving in gebruik"></button></div></section>
  <section class="card"><div class="h2">Wie mag in de planneromgeving <button class="btn r" id="bhNieuw">+ Persoon toevoegen</button></div>
- <div class="scroll"><table class="t2 wie"><thead><tr><th>Wie</th><th>Niveau</th><th>Ziet collega's</th><th>Mag zien</th><th></th></tr></thead><tbody>
+ <div class="scroll"><table class="t2 wie"><thead><tr><th>Wie</th><th>Niveau</th><th>Ziet collega's</th><th>Mag zien</th><th>Collega's toevoegen</th><th></th></tr></thead><tbody>
  ${BH.planners.map((p,i)=>`<tr><td><span style="display:flex;align-items:center;gap:.45rem"><span class="av s">${esc(ini(p.naam))}</span><span><b>${esc(p.naam)}</b>${p.ik?' (jij)':''}<br><small style="color:var(--muted)">${esc(p.mail)}, ${p.actief?'actief':'nog niet ingelogd'}</small></span></span></td>
-  <td><select class="mini" data-rol="${i}" ${p.vast||p.ik?'disabled':''}>${Object.entries(ROL).map(([k,[l]])=>`<option value="${k}" ${p.rol===k?'selected':''}>${l}</option>`).join('')}</select></td>
-  <td><button class="btn ghost sm" data-zicht="${i}">${p.rol==='beh'?'Iedereen':p.zicht==='alle'?'Alle collega\'s':(p.zicht||[]).length+' gekozen'}</button></td>
-  <td><span class="act" style="gap:.25rem">${DEEL.map(([k,l])=>`<label class="chk"><input type="checkbox" data-deel="${i}:${k}" ${(p.deel||[]).includes(k)||p.rol==='beh'?'checked':''} ${p.rol==='beh'?'disabled':''}>${l}</label>`).join('')}</span></td>
+  <td>${p.vast?'<b>Hoofdbeheerder</b><br><small style="color:var(--muted)">Staat vast</small>':`<select class="mini" data-rol="${i}" aria-label="Niveau van ${esc(p.naam)}">${Object.entries(ROL).filter(([k])=>k!=='beh').map(([k,[l]])=>`<option value="${k}" ${p.rol===k?'selected':''}>${l}</option>`).join('')}</select>`}</td>
+  <td>${p.vast?'Iedereen':`<button class="btn ghost sm" data-zicht="${i}">${p.zicht==='alle'?'Alle collega\'s':(p.zicht||[]).length+' gekozen'}</button>`}</td>
+  <td>${p.vast?'Alles':`<span class="act" style="gap:.25rem">${DEEL.map(([k,l])=>`<label class="chk"><input type="checkbox" data-deel="${i}:${k}" ${(p.deel||[]).includes(k)?'checked':''}>${l}</label>`).join('')}</span>`}</td>
+  <td>${p.vast?'Ja':`<label class="chk"><span class="sw"><input type="checkbox" data-mag="${i}" aria-label="${esc(p.naam)} mag collega's toevoegen" ${p.mag?'checked':''}><span></span></span><span class="mob">Mag collega's toevoegen</span></label>`}</td>
   <td>${p.vast||p.ik?'':`<button class="btn no sm" data-weg="${i}">Verwijderen</button>`}</td></tr>`).join('')}</tbody></table></div>
- <p class="hint">${Object.values(ROL).map(([l,u])=>`<b>${l}</b>: ${u}`).join('. ')}. In deze update werken alleen de uren; verlof, declaraties, tegoeden en jubilea volgen.</p></section>
+ <p class="hint"><b>Hoofdbeheerder</b>: dat ben jij, en dat blijft zo. Niemand anders kan rechten geven, collega's verwijderen of jou eruit halen. ${[ROL.pl,ROL.kijk].map(([l,u])=>`<b>${l}</b>: ${u}`).join('. ')}. <b>Collega's toevoegen</b>: iemand toegang geven tot de app, meer niet. Die persoon heeft het beheerwachtwoord niet nodig. In deze update werken alleen de uren; verlof, declaraties, tegoeden en jubilea volgen.</p></section>
  <section class="two"><div class="card"><h2>Uitnodigen voor de demo</h2><p class="hint" style="margin-top:0">De demo heeft voorbeeldgegevens en verstuurt niets. Ook voor mensen buiten JobTrans.</p>
   <form id="dmf" class="act" style="flex-wrap:nowrap"><input class="t" id="dmm" type="email" placeholder="naam@voorbeeld.nl" required><button class="btn ghost" type="submit">Uitnodigen</button></form><p class="hint" id="dmst"></p></div>
-  <div class="card"><h2>Collega's in de app</h2><p class="hint" style="margin-top:0">${(BH.dir||[]).length} collega's hebben toegang tot de app. Collega's toevoegen en verwijderen doe je in de app: Menu → Beheer → Toegang.</p></div></section>`}
+  <div class="card"><h2>Collega's in de app</h2><p class="hint" style="margin-top:0">${(BH.dir||[]).length} collega's hebben toegang tot de app. Toevoegen kan hier bij Collega's. Verwijderen kun alleen jij, in de app: Menu → Beheer → Toegang.</p></div></section>`}
 function zichtKies(i){const p=BH.planners[i],dir=BH.dir||[],alle=p.zicht==='alle',gek=new Set(Array.isArray(p.zicht)?p.zicht:[]);
  $('#layer').innerHTML=`<div class="modal" role="dialog" aria-modal="true" id="mdl"><form class="mbox" id="zf"><h3>Welke collega's ziet ${esc(p.naam)}?</h3>
  <label class="chk" style="font-size:.875rem"><input type="checkbox" id="zalle" ${alle?'checked':''}>Alle collega's (ook nieuwe)</label>
@@ -635,7 +646,7 @@ function zichtKies(i){const p=BH.planners[i],dir=BH.dir||[],alle=p.zicht==='alle
 async function bhZet(p,extra,msg){try{await postB('pl/p/beheer/zet',Object.assign({mail:p.mail},extra));BH=null;render();toast(`${IC.shield}<span>${esc(msg||'Rechten van '+p.naam+' aangepast.')}</span>`)}catch(e){toast(`${IC.info}<span>${esc(errTxt(e))}</span>`,6000)}}
 function bhNieuw(){$('#layer').innerHTML=`<div class="modal" role="dialog" aria-modal="true" id="mdl"><form class="mbox" id="nf"><h3>Persoon toegang geven</h3>
  <div class="g4"><label class="f">Naam<input class="t" id="nn" required></label><label class="f">Mailadres van JobTrans<input class="t" id="nm" type="email" required placeholder="naam@jobtrans.nl"></label></div>
- <label class="f">Niveau<select class="t" id="nr">${Object.entries(ROL).map(([k,[l,u]])=>`<option value="${k}" ${k==='pl'?'selected':''}>${l}: ${u}</option>`).join('')}</select></label>
+ <label class="f">Niveau<select class="t" id="nr">${Object.entries(ROL).filter(([k])=>k!=='beh').map(([k,[l,u]])=>`<option value="${k}" ${k==='pl'?'selected':''}>${l}: ${u}</option>`).join('')}</select></label>
  <label class="chk" style="font-size:.875rem"><input type="checkbox" id="nu" checked>Uitnodiging mailen met uitleg hoe je inlogt</label>
  <p class="hint" style="margin:0">Daarna kies je welke collega's die persoon ziet.</p><div class="lgerr" id="nfe"></div>
  <div class="act"><button class="btn" type="submit">Toevoegen</button><button class="btn ghost" type="button" id="nx">Annuleren</button></div></form></div>`;
@@ -810,7 +821,7 @@ function prodBind(){pBind(document.getElementById('main'));
  $$('[data-pregw]').forEach(b=>b.onclick=()=>pInstel({regels:inst().regels.filter(x=>x[0]!==b.dataset.pregw)}));
  const t=$('#ptoon');if(t)t.onclick=()=>{PTOON=!PTOON;render()};
  const a=$('#pall');if(a)a.onclick=async()=>{a.disabled=true;const l=bronnen().flatMap(b=>dagenVan(b).flatMap(d=>d.af)).filter(x=>!x.st);for(const x of l){const st=AOPT[x.type][0][0];const v=await JTC.zet(x.b.doel.K,{afw:{key:x.key,st}});await post('pl/p/actie',{id:x.b.doel.id,soort:'afw',iv:v.iv,ct:v.ct});x.b.doel.afw=x.b.doel.afw||{};x.b.doel.afw[x.key]={st,t:Date.now(),by:IK.naam}}render();haal(true)}}
-function bind(){prodBind();
+function bind(){prodBind();if($('#colNieuw'))$('#colNieuw').onclick=colNieuw;
  $$('[data-ctab]').forEach(b=>b.onclick=()=>{ctab=b.dataset.ctab;render()});
  const x=V==='beo'?items().find(y=>y.id===sel):null,kl=(s,f)=>$$(s).forEach(b=>b.onclick=()=>f(b));
  kl('#alles',()=>{ALLES=true;render()});kl('[data-mnd]',b=>{MND=schuif(MND||vorigeMaand(),+b.dataset.mnd);HER='';render()});
@@ -834,6 +845,7 @@ function bind(){prodBind();
  const ins=$('#instel');if(ins)ins.onclick=async()=>{const aan=!BH.aan;if(aan&&ins.dataset.z!=='1'){ins.dataset.z='1';toast(`${IC.info}<span><b>Weet je het zeker?</b><br>Vanaf nu zien collega's goedkeuringen, vragen en correcties in hun app. Klik nog een keer om aan te zetten.</span>`,7000);return}
   try{await postB('pl/p/beheer/instel',{aan});BH=null;IK.aan=aan;render();toast(`${IC.check}<span>Planneromgeving ${aan?'<b>aan</b>':'<b>uit</b> (meeloopmodus)'}.</span>`)}catch(e){toast(`${IC.info}<span>${esc(errTxt(e))}</span>`)}};
  $$('[data-rol]').forEach(s=>s.onchange=()=>bhZet(BH.planners[+s.dataset.rol],{rol:s.value}));
+ $$('[data-mag]').forEach(c=>c.onchange=()=>{const p=BH.planners[+c.dataset.mag];bhZet(p,{mag:c.checked},c.checked?p.naam+' mag nu collega\'s toevoegen.':p.naam+' mag geen collega\'s meer toevoegen.')});
  $$('[data-zicht]').forEach(b=>b.onclick=()=>zichtKies(+b.dataset.zicht));
  $$('[data-deel]').forEach(c=>c.onchange=()=>{const[i,k]=c.dataset.deel.split(':'),p=BH.planners[+i];const d=c.checked?[...new Set([...(p.deel||[]),k])]:(p.deel||[]).filter(z=>z!==k);bhZet(p,{deel:d})});
  $$('[data-weg]').forEach(b=>b.onclick=()=>{if(b.dataset.z!=='1'){b.dataset.z='1';b.textContent='Zeker?';return}const p=BH.planners[+b.dataset.weg];bhZet(p,{weg:1},p.naam+' verwijderd.')});
