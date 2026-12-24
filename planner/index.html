@@ -64,7 +64,7 @@ input[type=range]{accent-color:var(--action);width:100%}
 .lgerr{background:var(--soft);color:var(--accent);border-radius:var(--r2);padding:.6rem .85rem;font-size:.875rem;font-weight:600}.lgerr:empty{display:none}
 
 /* inloggen */
-#login{min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--surface)}
+#login{min-height:calc(100dvh - var(--eh));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--surface)}
 .lg-l{background:radial-gradient(120% 90% at 20% 10%,#FF9A2E 0%,#F07800 35%,#D7001A 100%);color:#fff;padding:clamp(1.5rem,5vw,4rem);display:flex;flex-direction:column;justify-content:center;gap:1.6rem}
 .lg-l .badge{width:clamp(7rem,13vw,10rem);background:#fff;border-radius:2rem;padding:.9rem;box-shadow:0 18px 40px rgba(0,0,0,.18)}
 .lg-l h1{font-size:clamp(1.9rem,3.2vw,2.9rem);line-height:1.05}.lg-l .hand{font:700 clamp(1.6rem,2.4vw,2.1rem)/1 var(--hand)}
@@ -82,8 +82,8 @@ input[type=range]{accent-color:var(--action);width:100%}
 .mgreep .n[hidden]{display:none}
 /* zoom: alles is in rem, dus de letterhoogte van de pagina bepaalt hoeveel er past. De knoppen zelf worden nooit te klein. */
 .zoom{display:flex;align-items:center;background:var(--fld);border-radius:max(.7rem,10px);padding:3px;font-size:max(.875rem,13px)}.zoom button{border:0;background:none;color:var(--fg);font:inherit;font-weight:600;min-height:max(2.4rem,32px);min-width:max(2.4rem,32px);border-radius:max(.55rem,8px);cursor:pointer;padding:0}.zoom button:hover:not(:disabled){background:var(--surface)}.zoom button:disabled{opacity:.35;cursor:default}.zoom .zp{flex:1;font-variant-numeric:tabular-nums}.zoom .zk{font-size:1.35em;line-height:1}
-#app{display:none;min-height:100dvh;grid-template-columns:13.5rem minmax(0,1fr)}#app.on{display:grid}
-.side{background:var(--surface);border-right:1px solid var(--line);padding:1.25rem .85rem;display:flex;flex-direction:column;gap:1.1rem;position:sticky;top:0;height:100dvh;overflow-y:auto}
+#app{display:none;min-height:calc(100dvh - var(--eh));grid-template-columns:13.5rem minmax(0,1fr)}#app.on{display:grid}
+.side{background:var(--surface);border-right:1px solid var(--line);padding:1.25rem .85rem;display:flex;flex-direction:column;gap:1.1rem;position:sticky;top:0;height:calc(100dvh - var(--eh));overflow-y:auto}
 .brand{display:flex;align-items:center;gap:.6rem;padding:0 .4rem}.brand .ic0{width:2.6rem;flex:none}
 nav{display:grid;gap:.25rem}
 nav button{display:flex;align-items:center;gap:.6rem;border:0;background:transparent;border-radius:var(--r2);padding:.5rem .75rem;min-height:3rem;text-align:left;font-weight:600;color:var(--muted)}
@@ -113,8 +113,8 @@ details.card>summary{font-weight:700;cursor:pointer;min-height:1.6rem}details.ca
 .empty{color:var(--muted);text-align:center;padding:1.8rem .6rem;margin:0}
 
 /* beoordelen */
-.beo{display:grid;grid-template-columns:18.5rem minmax(0,1fr);min-height:100dvh}
-.lijst{background:var(--surface);border-right:1px solid var(--line);padding:1.6rem 0;position:sticky;top:0;height:100dvh;overflow-y:auto}
+.beo{display:grid;grid-template-columns:18.5rem minmax(0,1fr);min-height:calc(100dvh - var(--eh))}
+.lijst{background:var(--surface);border-right:1px solid var(--line);padding:1.6rem 0;position:sticky;top:0;height:calc(100dvh - var(--eh));overflow-y:auto}
 .lijst>.kopl{padding:0 1.25rem 1rem}.kopl p{margin:.1rem 0 0;color:var(--muted);font-size:.875rem}
 .lijst h2{padding:1rem 1.25rem .5rem;font-size:.875rem;color:var(--muted)}
 .lr{display:flex;align-items:center;gap:.8rem;width:100%;padding:.85rem 1.25rem;border:0;border-top:1px solid var(--line);background:transparent;text-align:left}
@@ -124,7 +124,7 @@ details.card>summary{font-weight:700;cursor:pointer;min-height:1.6rem}details.ca
 .mk{display:flex;align-items:center;gap:.5rem}.mk span{flex:1;text-align:center;font-weight:600}
 .det{display:flex;flex-direction:column}.det>.vw{flex:1;width:100%}
 .groot{font:700 1.75rem/1.1 var(--display);font-variant-numeric:tabular-nums}
-.voet{position:sticky;bottom:0;z-index:5;background:var(--surface);border-top:1px solid var(--line);padding:.85rem clamp(1rem,2.4vw,1.9rem);display:grid;gap:.7rem}.voet .r{margin-left:auto;color:var(--muted);font-size:.875rem}
+.voet{position:sticky;bottom:var(--eh);z-index:5;background:var(--surface);border-top:1px solid var(--line);padding:.85rem clamp(1rem,2.4vw,1.9rem);display:grid;gap:.7rem}.voet .r{margin-left:auto;color:var(--muted);font-size:.875rem}
 .naar{display:none}
 table.t2{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 table.t2 th{font-size:.8125rem;color:var(--muted);text-align:left;font-weight:600;padding:.6rem .5rem;white-space:nowrap}
@@ -139,6 +139,7 @@ table.t2 .r{text-align:right;white-space:nowrap}table.t2 .c{text-align:center}
 .edit{border:0;background:transparent;border-radius:var(--r1);width:2.5rem;height:2.5rem;margin:-.4rem 0;display:inline-grid;place-items:center;color:var(--muted)}.edit:hover{background:var(--fld);color:var(--fg)}.edit svg{width:1.1rem;height:1.1rem}
 .stats{display:flex;flex-wrap:wrap;gap:.4rem 1.8rem;border-top:1px solid var(--line);margin-top:.4rem;padding-top:.9rem;color:var(--muted)}.stats b{color:var(--fg);font-variant-numeric:tabular-nums}
 .dk{border:1px solid transparent;background:none;border-radius:.5rem;padding:.3rem .45rem;margin:0 -.45rem;min-height:2.25rem;font:inherit;color:inherit;cursor:pointer;white-space:nowrap;text-align:left}.dk:hover{border-color:var(--edge);background:var(--surface)}.dk[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#10131A)}
+.blk{display:flex;align-items:center;gap:.3rem}.blk .plb{flex:1;min-width:0}.bk{flex:none;width:2.25rem;height:2.25rem;display:grid;place-items:center;border-radius:99px;border:1px solid transparent;background:none;color:var(--muted);cursor:pointer}.bk svg{width:1.1rem;height:1.1rem}.bk:hover{border-color:var(--edge);background:var(--surface);color:var(--fg)}.bk[aria-pressed=true]{background:var(--blue);color:light-dark(#fff,#10131A)}.dp small{display:block;color:var(--muted)}.dicht .blk{display:inline-flex;margin-right:.6rem}.dicht .bk{width:1.6rem;height:1.6rem;margin:-.4rem 0}
 .dsb{display:flex;flex-wrap:wrap;gap:.5rem .8rem;align-items:center;padding-bottom:.7rem;margin-bottom:.7rem;border-bottom:1px solid var(--line)}.dsb>span{color:var(--muted);flex:1 1 8rem}
 .dp{display:block;font-size:.875rem;margin-top:.2rem;padding-left:.6rem;border-left:3px solid var(--blue);overflow-wrap:anywhere}.dp.ant{border-color:var(--ok)}.dp.hint{border-color:transparent}
 .msg .da,.msg .dd{display:block}.msg .dd{margin-top:.45rem;padding-top:.45rem;border-top:1px solid var(--edge)}.msg .dd:first-child{margin-top:0;padding-top:0;border-top:0}.msg .dd>*{display:block}.msg q{color:var(--muted);font-size:.875rem}
@@ -150,7 +151,8 @@ table.t2 .r{text-align:right;white-space:nowrap}table.t2 .c{text-align:center}
 .hb{position:relative;width:3.4rem;height:3.4rem;border-radius:99px;border:0;background:var(--blue);color:light-dark(#fff,#10131A);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px -6px rgba(0,0,0,.5)}.hb svg{width:1.7rem;height:1.7rem}.hb:hover{filter:brightness(1.12)}.hb .n{position:absolute;top:-.25rem;right:-.25rem;background:var(--action);color:var(--on-action);border-radius:99px;min-width:1.5rem;padding:.1rem .4rem;font:700 .8125rem/1.3 var(--font);text-align:center}
 .hp{width:min(24rem,calc(100vw - 2.2rem));max-height:calc(100dvh - var(--hb,0px) - 6.6rem);overflow-y:auto;background:var(--surface);border:1px solid var(--edge);border-radius:var(--r2);box-shadow:0 18px 44px -12px rgba(0,0,0,.5);padding:1rem;display:grid;gap:.8rem}.hp .kop{display:flex;align-items:center;justify-content:space-between}.hp .rond{font-size:1.4rem;line-height:1}.hpl{display:grid;gap:1rem;max-height:18rem;overflow-y:auto}.hpl article{display:grid;gap:.45rem}.hpl article>small{color:var(--muted)}.hpl .msg.c{justify-self:end;background:var(--bluesoft)}.hpl .msg.p{justify-self:start;background:var(--fld)}.hr{display:flex;gap:.5rem}.hr .t{flex:1}#hf{display:grid;gap:.55rem;border-top:1px solid var(--line);padding-top:.8rem}#hf .tabs{justify-self:start}.hpl+#hf .t{min-height:3rem}
 #main .vw{padding-bottom:5.5rem}
-.eig{color:var(--muted);font-size:.8125rem;line-height:1.5;margin:1rem 0 0;max-width:46rem}.lijst>.eig{padding:0 1.25rem 5.5rem}.lg-r .eig{max-width:26rem;text-align:center;margin:1.2rem auto 0}
+/* vast onderaan het venster; --eh is de hoogte ervan, en alles wat onderaan staat houdt die ruimte vrij */
+:root{--eh:1.7rem}.eig{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);color:var(--muted);font-size:max(.75rem,11px);line-height:1.35;padding:.3rem 1rem;text-align:center}body{padding-bottom:var(--eh)}
 .thread{display:grid;gap:.5rem;margin-bottom:.9rem}
 .msg{max-width:85%;padding:.6rem .85rem;border-radius:var(--r2);white-space:pre-line;overflow-wrap:anywhere}.msg.p{background:var(--bluesoft);justify-self:end}.msg.c{background:var(--fld);justify-self:start}
 .msg small{display:block;color:var(--muted);font-size:.8125rem;margin-top:.15rem}
@@ -165,7 +167,7 @@ table.t2 .r{text-align:right;white-space:nowrap}table.t2 .c{text-align:center}
 
 /* op een telefoon wordt elke dag, en bij Beheer elke persoon, een blokje onder elkaar */
 @media(max-width:1120px){.dagen{min-width:0;display:block}.dagen thead,.dagen .br{display:none}.dagen tbody{display:block}.dagen tr{display:grid;grid-template-columns:3.6rem minmax(0,1fr) auto 2.5rem;align-items:center;border-top:1px solid var(--line);padding:.55rem .3rem}.dagen tr.som{border-top:2px solid var(--edge)}.dagen td{border:0!important;padding:0 .2rem!important}.dagen td.iv{grid-column:2;grid-row:1;min-width:0}.dagen td.ip{grid-column:2/-1;grid-row:2;min-width:0;padding-top:.35rem!important}.dagen td.tt{grid-column:3}.dagen td.pe{grid-column:4;grid-row:1}.dagen tr.op{background:var(--sun)}.mob{display:block;font-size:.8125rem;font-weight:400;color:var(--muted)}}
-@media(max-width:760px){#toast{left:1rem;right:1rem;bottom:6rem;width:auto}#toast>span{flex:1 1 0;min-width:0}#toast button{flex:none}.voet .txt,.voet .r{display:none}.voet [data-xl]{flex:0 0 auto;padding:.4rem .9rem}
+@media(max-width:760px){#toast{left:1rem;right:1rem;bottom:calc(var(--eh) + 6rem);width:auto}#toast>span{flex:1 1 0;min-width:0}#toast button{flex:none}.voet .txt,.voet .r{display:none}.voet [data-xl]{flex:0 0 auto;padding:.4rem .9rem}
  .wie thead{display:none}.wie,.wie tbody,.wie tr,.wie td{display:block}.wie td{border:0!important;padding:.35rem 0!important}.wie tr{border-top:1px solid var(--line);padding:.8rem 0}}
 
 /* maanden die kloppen */
@@ -177,12 +179,12 @@ table.t2 .r{text-align:right;white-space:nowrap}table.t2 .c{text-align:center}
 .wh{display:flex;align-items:center;gap:.6rem}.wis,.wh.leeg{display:none}.wis{place-items:center;flex:none;width:2.75rem;height:2.75rem;border-radius:99px;border:1px solid var(--edge);background:var(--surface);color:var(--accent);cursor:pointer}.wis:hover{background:var(--fld)}.wis .chev{width:20px;height:20px;transition:transform .2s}
 @media(min-width:761px){html.zmenu .wis{display:grid}html.zmenu .wh.leeg{display:flex}html.kies .wis .chev{transform:rotate(180deg)}html.zmenu .beo{grid-template-columns:0 minmax(0,1fr);position:relative}html.zmenu .det{grid-column:2}html.zmenu .beo .vw{max-width:none}
 html.zmenu .lijst{display:none}html.zmenu.kies .lijst{display:block;position:absolute;z-index:7;width:20rem;height:auto;padding:.9rem 0;border:1px solid var(--edge);border-radius:var(--r2);box-shadow:0 14px 34px -8px rgba(0,0,0,.4)}html.zmenu .lijst>.kopl h1,html.zmenu .lijst>.kl{display:none}html.zmenu .lijst>.kopl{padding-bottom:.6rem}}
-.mgreep{position:fixed;z-index:8;top:50%;left:var(--mb);width:44px;height:96px;margin:-48px 0 0 -22px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:var(--accent);touch-action:none;-webkit-user-select:none;user-select:none}
-.mgreep>span:first-child{display:grid;place-items:center;width:26px;height:64px;border-radius:13px;background:var(--surface);border:1px solid var(--edge);box-shadow:3px 0 0 var(--rand),7px 0 10px -2px rgba(0,0,0,.32)}
+.mgreep{align-items:center;--gb:clamp(1rem,2.4vw,1.9rem);--gs:min(22px,calc(var(--gb) - 6px));position:fixed;z-index:6;top:50%;left:calc(var(--mb) + var(--lb,0rem));width:var(--gb);height:96px;margin:-48px 0 0;justify-items:start;padding:0;border:0;background:none;display:grid;align-items:center;cursor:pointer;color:var(--accent);touch-action:none;-webkit-user-select:none;user-select:none}
+.mgreep>span:first-child{display:grid;place-items:center;width:var(--gs);height:64px;border-radius:0 11px 11px 0;background:var(--surface);border:1px solid var(--edge);border-left:0;box-shadow:3px 0 0 var(--rand),7px 0 10px -2px rgba(0,0,0,.32)}
 .mgreep:hover>span:first-child{background:var(--fld)}.mgreep:active>span:first-child{box-shadow:1px 0 0 var(--rand),3px 0 5px -1px rgba(0,0,0,.3);translate:2px 0}
-.mgreep .chev{width:20px;height:20px;transform:rotate(90deg);transition:transform .26s}html.zmenu .mgreep .chev{transform:rotate(-90deg)}
+html.lst:not(.zmenu){--lb:18.5rem}@media(max-width:1280px){html.lst:not(.zmenu){--lb:16rem}}html.zmenu .mgreep{left:0;width:var(--mb);justify-items:center}html.zmenu .mgreep>span:first-child{width:calc(var(--mb) - 4px);border-left:1px solid var(--edge);border-radius:11px;box-shadow:none}.mgreep .chev{width:min(20px,var(--gs));height:min(20px,var(--gs));transform:rotate(90deg);transition:transform .26s}html.zmenu .mgreep .chev{transform:rotate(-90deg)}
 .mgreep .n{position:absolute;top:-10px;left:50%;translate:-50% 0;background:var(--action);color:var(--on-action);border-radius:99px;min-width:22px;padding:4px 5px;text-align:center;font:700 12px/1.1 var(--font)}
-@media(prefers-reduced-motion:no-preference){html.mloop #app.on,html.mloop .beo{transition:grid-template-columns .26s cubic-bezier(.3,.7,.3,1)}html.mloop .side{transition:margin-left .26s cubic-bezier(.3,.7,.3,1),visibility .26s}html.mloop .mgreep{transition:left .26s cubic-bezier(.3,.7,.3,1)}html:not(.zmenu) .mgreep .chev{animation:mwip 4s ease-in-out 1s infinite}@keyframes mwip{0%,30%,100%{translate:0 0}8%,22%{translate:-5px 0}15%{translate:1px 0}}}
+@media(prefers-reduced-motion:no-preference){html.mloop #app.on,html.mloop .beo{transition:grid-template-columns .26s cubic-bezier(.3,.7,.3,1)}html.mloop .side{transition:margin-left .26s cubic-bezier(.3,.7,.3,1),visibility .26s}html.mloop .mgreep{transition:left .26s cubic-bezier(.3,.7,.3,1)}html:not(.zmenu) .mgreep .chev{animation:mwip 4s ease-in-out 1s infinite}@keyframes mwip{0%,30%,100%{translate:0 0}8%,22%{translate:-3px 0}15%{translate:1px 0}}}
 /* berichten */
 .bz{padding:.2rem 1.25rem .9rem;display:grid;gap:.5rem}.ber .bz .t{width:100%}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .ber .lr{align-items:flex-start}.ber .lr>span:nth-child(2){flex:1;min-width:0}.ber .sn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ber .lr .bd{flex:none;margin:0}
@@ -206,7 +208,7 @@ mark{background:light-dark(#FFE08A,#6B5200);color:inherit;border-radius:.2rem}.m
 .it b{display:block}.it small{color:var(--muted);font-size:.875rem;overflow-wrap:anywhere}
 .tabs{display:flex;gap:.25rem;background:var(--fld);border-radius:var(--r2);padding:3px;flex-wrap:wrap}.tabs button{border:0;background:transparent;border-radius:var(--r1);padding:.35rem .9rem;min-height:2.5rem;font-weight:600;font-size:.875rem;color:var(--muted)}.tabs button.on{background:var(--surface);color:var(--fg)}
 .dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.5rem 1.4rem;margin:0}.dl dt{color:var(--muted)}.dl dd{margin:0;font-weight:600;overflow-wrap:anywhere}
-.toast{position:fixed;left:1rem;bottom:1rem;z-index:60;background:var(--fg);color:var(--surface);padding:.8rem 1.1rem;border-radius:var(--r2);width:max-content;max-width:min(28rem,calc(100vw - 2rem));display:flex;gap:.8rem;align-items:center;font-size:.875rem}
+.toast{position:fixed;left:1rem;bottom:calc(var(--eh) + 1rem);z-index:60;background:var(--fg);color:var(--surface);padding:.8rem 1.1rem;border-radius:var(--r2);width:max-content;max-width:min(28rem,calc(100vw - 2rem));display:flex;gap:.8rem;align-items:center;font-size:.875rem}
 .toast>svg{flex:none;width:1.25rem;height:1.25rem}.toast button{border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;min-height:2.75rem;padding:0 .3rem;white-space:nowrap}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(20,20,22,.5);display:grid;place-items:center;padding:1rem}
 .mbox{background:var(--surface);border-radius:var(--r3);padding:1.3rem;width:min(33rem,100%);display:grid;gap:.9rem;max-height:92dvh;overflow:auto}.mbox h3{font:700 1.375rem/1.2 var(--display)}
@@ -297,7 +299,6 @@ mark{background:light-dark(#FFE08A,#6B5200);color:inherit;border-radius:.2rem}.m
         </div>
       </div>
     </form>
-    <p class="eig">© 2026 Jelle Rotensen, Dwarscode. Alle rechten voorbehouden. Kopiëren of gebruiken mag alleen met schriftelijke toestemming.</p>
   </div>
 </section>
 
@@ -312,6 +313,7 @@ mark{background:light-dark(#FFE08A,#6B5200);color:inherit;border-radius:.2rem}.m
   <button class="mgreep" id="mgreep" aria-controls="side"></button>
   <main id="main"></main>
 </div>
+<footer id="eig" class="eig">© 2026 Jelle Rotensen, Dwarscode. Alle rechten voorbehouden. Kopiëren of gebruiken mag alleen met schriftelijke toestemming.</footer>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <div id="hulp" hidden></div>
 <div id="layer"></div>
@@ -448,7 +450,7 @@ function menu(){const z=MDICHT&&innerWidth>760,n=z&&PRIV?teDoen().length+ongelez
 let KIES=false;
 const wis=()=>`<button class="wis" type="button" id="wis" aria-expanded="${KIES}" aria-controls="lijst" aria-label="Andere collega kiezen" title="Andere collega kiezen"><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
 function kiesPlek(){const w=$('#wis'),l=$('.lijst');if(!w||!l)return;w.setAttribute('aria-expanded',KIES);document.documentElement.classList.toggle('kies',KIES);if(!KIES)return;
- const r=w.getBoundingClientRect(),b=l.parentNode.getBoundingClientRect(),br=l.offsetWidth;l.style.left=Math.max(8,Math.min(r.right-br/2,innerWidth-br-12)-b.left)+'px';l.style.top=(r.bottom-b.top+8)+'px';l.style.maxHeight=Math.max(240,innerHeight-r.bottom-24)+'px'}
+ const r=w.getBoundingClientRect(),b=l.parentNode.getBoundingClientRect(),br=l.offsetWidth;l.style.left=Math.max(8,Math.min(r.right-br/2,innerWidth-br-12)-b.left)+'px';l.style.top=(r.bottom-b.top+8)+'px';l.style.maxHeight=Math.max(240,innerHeight-r.bottom-24-$('#eig').offsetHeight)+'px'}
 function kies(aan){KIES=aan;kiesPlek();if(aan){const l=$('.lijst'),o=l.querySelector('.lr.on')||l.querySelector('.lr');if(o){l.scrollTop=o.offsetTop-l.clientHeight/3;o.focus({preventScroll:true})}}}
 document.addEventListener('click',e=>{const t=e.target;if(t.closest('#wis')){kies(!KIES);return}if(!KIES)return;if(t.closest('.lijst .lr')){KIES=false;setTimeout(()=>{kiesPlek();const w=$('#wis');if(w)w.focus({preventScroll:true})})}else if(!t.closest('.lijst'))kies(false)},true);
 document.addEventListener('keydown',e=>{if(!KIES)return;if(e.key==='Escape'){kies(false);$('#wis').focus()}else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&e.target.closest('.lijst')){const l=$$('.lijst .lr'),n=l[l.indexOf(document.activeElement)+(e.key==='ArrowDown'?1:-1)];if(n){e.preventDefault();n.focus()}}});
@@ -471,8 +473,8 @@ function naarApp(){$('#login').style.display='none';$('#app').classList.add('on'
  V='beo';LSIG='';render();haal()}
 $('#ntf').onclick=()=>Notification.requestPermission().then(()=>{$('#ntf').hidden=true});
 // berichten per datum: alleen datums uit deze maand, en alleen tekst
-function schoonDag(d,per){const uit={};if(!d.d||typeof d.d!=='object')return uit;const l=Object.keys(d.d).filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)&&k.startsWith(per)&&!isNaN(new Date(k+'T12:00:00'))&&d.d[k]).sort().slice(0,31);
- if(l.length){uit.d={};l.forEach(k=>uit.d[k]=String(d.d[k]).slice(0,1000));uit.a=String(d.a||'').slice(0,2000);uit.re=+d.re||0}return uit}
+function schoonDag(d,per){const uit={};if(d.alle&&+d.re){uit.alle=true;uit.re=+d.re;return uit}if(!d.d||typeof d.d!=='object')return uit;const l=Object.keys(d.d).filter(k=>/^\d{4}-\d\d-\d\d(\|\d{1,2})?$/.test(k)&&k.startsWith(per)&&!isNaN(new Date(k.slice(0,10)+'T12:00:00'))&&d.d[k]).sort().slice(0,40);
+ if(l.length){uit.d={};uit.n={};l.forEach(k=>{uit.d[k]=String(d.d[k]).slice(0,1000);if(d.n&&d.n[k])uit.n[k]=String(d.n[k]).slice(0,160)});uit.a=String(d.a||'').slice(0,2000);uit.re=+d.re||0}return uit}
 // een item openen; alleen opnieuw als er iets aan veranderd is
 async function openIt(it,dir){const l=it.ev[it.ev.length-1],sig=[it.v,it.u,it.ev.length,l?l.t:0,!!it.key].join(':'),oud=OPEN.get(it.id);
  if(oud&&oud.sig===sig){Object.assign(oud.o,{st:it.st,nP:it.nP,vr:it.vr||null});return oud.o}
@@ -536,7 +538,7 @@ let HOPEN=false,HL=[],HT0=0,HS='vraag',HTX='',HRE={};
 const HSO={probleem:'Iets werkt niet',vraag:'Vraag',idee:'Idee'},HST={nieuw:'Verstuurd',gelezen:'Gelezen',bezig:'Er wordt aan gewerkt',opgelost:'Opgelost'};
 const hulpAan=()=>!!(IK&&PRIV&&(IK.rol!=='beh'||window.JT_LOS));
 // boven de vaste knoppen onderaan blijven, zodat er niets onder de ballon verdwijnt
-function hulpPlek(){const h=$('#hulp');h.hidden=!hulpAan();const v=$('#main .voet'),r=v&&v.getBoundingClientRect();h.style.setProperty('--hb',(r&&r.height?Math.max(0,innerHeight-r.top):0)+'px')}
+function hulpPlek(){const h=$('#hulp');h.hidden=!hulpAan();const v=$('#main .voet'),r=v&&v.getBoundingClientRect();h.style.setProperty('--hb',Math.max($('#eig').offsetHeight,r&&r.height?innerHeight-r.top:0)+'px')}
 async function hulpHaal(){if(!hulpAan())return;HT0=Date.now();try{const l=(await post('bericht/mijn')).lijst||[],oud=JSON.stringify(HL);HL=l;if(oud!==JSON.stringify(l))hulp(true)}catch(e){}}
 function hulp(zacht){const h=$('#hulp'),n=HL.filter(b=>b.ng).length,a=document.activeElement,f=zacht&&a&&h.contains(a)?{id:a.id,s:a.selectionStart}:null;
  h.innerHTML=`${HOPEN?`<section class="hp" role="dialog" aria-labelledby="hph"><div class="kop"><h2 id="hph">Vraag aan ${BAAS}</h2><button class="rond" type="button" id="hpx" aria-label="Sluiten">×</button></div>
@@ -556,6 +558,7 @@ function hulpZet(aan){HOPEN=aan;hulp();if(aan){$('#ht').focus();HL.filter(b=>b.n
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&HOPEN&&$('#hulp').contains(document.activeElement))hulpZet(false)});
 addEventListener('resize',()=>{if(IK)hulpPlek()});addEventListener('scroll',()=>{if(IK)hulpPlek()},{passive:true});
 setInterval(()=>{if(!document.hidden&&Date.now()-HT0>(HOPEN?25e3:28e4))hulpHaal()},30e3);
+{const e=$('#eig'),z=()=>{document.documentElement.style.setProperty('--eh',e.offsetHeight+'px');if(IK)hulpPlek()};z();new ResizeObserver(z).observe(e)}
 function toast(h,ms){const t=$('#toast');t.innerHTML=h;t.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>t.hidden=true,ms||4200)}
 const magPlan=()=>IK&&(IK.rol==='beh'||(IK.deel||[]).includes('plan'));
 const NAV=()=>[['beo','Beoordelen','check']].concat(magPlan()?[['prod','Overzicht','chart']]:[],[['ber','Berichten','chat'],['coll',"Collega's",'ppl']],IK&&IK.rol==='beh'?[['beheer','Beheer','shield']]:[]);
@@ -570,9 +573,7 @@ function render(){if(!IK)return;
  document.title=(n?'('+n+') ':'')+'JobTijd planner';
  const proef=IK.aan||V==='beheer'?'':`<div class="proef">${IC.info}<span><b>Proefmodus.</b> Je kunt alles bekijken en de Excel maken. Goedkeuren, vragen en corrigeren kan zodra de beheerder de planneromgeving aanzet. Tot die tijd merken collega's hier niets van.</span></div>`;
  $('#main').innerHTML=proef+(!DATA?'<p class="empty">Uren ophalen en openen…</p>':V==='beo'?beoV():V==='ber'?berV():`<div class="vw">${({coll:collV,beheer:beheerV,prod:()=>magPlan()?prodV():''}[V])()}</div>`);
- open.forEach(id=>{const d=id&&document.getElementById(id);if(d)d.open=true});if($('.lijst')){kiesPlek();$('.lijst').scrollTop=ly}else{KIES=false;document.documentElement.classList.remove('kies')}
- // van wie dit systeem is: onderaan elk scherm, met dezelfde tekst als op het inlogscherm
- {const d=$$('#main .vw').pop(),l=$('.lijst'),t=$('#login .eig');[d,innerWidth<=760&&l].forEach(e=>{if(e)e.appendChild(t.cloneNode(true))})}
+ open.forEach(id=>{const d=id&&document.getElementById(id);if(d)d.open=true});document.documentElement.classList.toggle('lst',!!$('.lijst'));if($('.lijst')){kiesPlek();$('.lijst').scrollTop=ly}else{KIES=false;document.documentElement.classList.remove('kies')}
  if(!DATA)return;if(!$('#hb'))hulp();if(!HT0)hulpHaal();hulpPlek();bind();
  if(f){const e=document.getElementById(f.id);if(e){if(f.v!==null&&e.value!==f.v&&!['rt','red'].includes(f.id)&&e.type!=='range'&&e.type!=='checkbox')e.value=f.v;e.focus({preventScroll:true});try{if(f.s!=null)e.setSelectionRange(f.s,f.e)}catch(x){}}}}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go,g.dataset.arg);return}
@@ -685,20 +686,23 @@ function vraagStand(x){const v=x.vr;if(!v||v.ant||x.st!=='vraag')return '';const
 // ===================== vragen per datum =====================
 // Klik op een of meer datums in de uren. Alles gaat in één bericht: per datum een vraag, en als je wilt iets algemeens.
 const DSEL={},DTX={};
-const dLang=k=>dg(k,{weekday:'long',day:'numeric',month:'long'}),dKort=k=>dg(k,{weekday:'short',day:'numeric',month:'short'});
+const dLang=k=>dg(k.slice(0,10),{weekday:'long',day:'numeric',month:'long'}),dKort=k=>dg(k.slice(0,10),{weekday:'short',day:'numeric',month:'short'});
+const opTijd=(a,b)=>a.s.localeCompare(b.s);
+// de naam van een los blok binnen een dag, bijvoorbeeld "Kantoor, 08:00 – 12:00"
+function blokN(x,k){const[p,i]=k.split('|');if(i===undefined)return '';const o=valtOp(x),b=(o.b&&o.b.plan&&o.b.plan[p]||[]).slice().sort(opTijd)[+i];return b?`${b.t||'Zonder omschrijving'}, ${b.s} – ${b.e}`:''}
 const dKeuze=x=>(DSEL[x.id]||[]).slice().sort();
 function dWissel(x,k){const l=DSEL[x.id]=DSEL[x.id]||[],i=l.indexOf(k);if(i<0)l.push(k);else l.splice(i,1)}
 // de inhoud van een bericht; bij een antwoord per datum staat de vraag erbij
-function berInh(e,x,w){w=w||[];if(!e.d)return geel(e.x,w);const q=e.re?x.ev.find(y=>y.t===e.re&&y.d):null;
- return `${e.a?`<span class="da">${geel(e.a,w)}</span>`:''}${Object.keys(e.d).map(k=>`<span class="dd"><b>${geel(dKort(k),w)}</b>${q&&q.d[k]?`<q>${esc(q.d[k])}</q>`:''}<span>${geel(e.d[k],w)}</span></span>`).join('')}`}
+function berInh(e,x,w){w=w||[];if(!e.d)return (e.alle?'<span class="da"><b>Eén antwoord op alle vragen</b></span>':'')+geel(e.x,w);const q=e.re?x.ev.find(y=>y.t===e.re&&y.d):null;
+ return `${e.a?`<span class="da">${geel(e.a,w)}</span>`:''}${Object.keys(e.d).map(k=>`<span class="dd"><b>${geel(dKort(k),w)}${(e.n[k]||q&&q.n[k])?`, ${geel(e.n[k]||q.n[k],w)}`:''}</b>${q&&q.d[k]?`<q>${esc(q.d[k])}</q>`:''}<span>${geel(e.d[k],w)}</span></span>`).join('')}`}
 // wat er per dag gevraagd en geantwoord is, voor bij die dag in de uren
-function dagPraat(x){const o={};x.ev.forEach(e=>{if(e.d&&(e.w==='c'||e.w==='p'))for(const k in e.d)(o[k]=o[k]||[]).push(e)});return o}
-const dagRegel=(x,l)=>{if(!l)return '';const v=[...l].reverse().find(e=>e.w==='p'),a=[...l].reverse().find(e=>e.w==='c'&&(!v||e.t>v.t));return `${v?`<span class="dp"><b>${esc(v.by||'Planner')}:</b> ${esc(v.d[l.k])}</span>`:''}${a?`<span class="dp ant"><b>${esc(vn(x))}:</b> ${esc(a.d[l.k])}</span>`:v&&vraagOpen(x)?'<span class="dp hint">Nog geen antwoord</span>':''}`};
-function dagBalk(x){const l=dKeuze(x);return l.length?`<div class="dsb" role="status"><b>${dagen(l.length)} gekozen</b><span>${l.map(k=>esc(dg(k,{weekday:'short',day:'numeric'}))).join(', ')}</span><button class="btn" id="dsv">${IC.stuur}Bericht over ${l.length===1?'deze dag':'deze dagen'}</button><button class="btn ghost" id="dsx">Keuze wissen</button></div>`:''}
+function dagPraat(x){const o={};x.ev.forEach(e=>{if(e.w!=='p'||!e.d)return;for(const k in e.d){const d=k.slice(0,10);(o[d]=o[d]||{})[k]=e}});return o}
+const dagRegel=(x,l)=>l?Object.keys(l).sort().map(k=>{const v=l[k],a=[...x.ev].reverse().find(e=>e.w==='c'&&e.re===v.t&&(e.alle||e.d&&e.d[k]));return `<span class="dp">${v.n[k]?`<small>${esc(v.n[k])}</small>`:''}<b>${esc(v.by||'Planner')}:</b> ${esc(v.d[k])}</span>${a?`<span class="dp ant"><b>${esc(vn(x))}${a.alle?' (op alles)':''}:</b> ${esc(a.alle?a.x:a.d[k])}</span>`:vraagOpen(x)?'<span class="dp hint">Nog geen antwoord</span>':''}`}).join(''):'';
+function dagBalk(x){const l=dKeuze(x);return l.length?`<div class="dsb" role="status"><b>${l.some(k=>k.includes('|'))?l.length:dagen(l.length)} gekozen</b><span>${l.map(k=>{const n=blokN(x,k);return esc(dg(k.slice(0,10),{weekday:'short',day:'numeric'})+(n?' '+n.split(', ')[0]:''))}).join(', ')}</span><button class="btn" id="dsv">${IC.stuur}${l.length===1?'Vraag hierover stellen':'Vragen hierover stellen'}</button><button class="btn ghost" id="dsx">Keuze wissen</button></div>`:''}
 function dagVraag(x){const open=x.st==='wacht'||x.st==='vraag',T=DTX[x.id]=DTX[x.id]||{a:'',d:{}},rs=regels(x),o=valtOp(x);
  const teken=()=>{const l=dKeuze(x);if(!l.length){dicht();return}
-  $('#layer').innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="dvh" id="mdl"><form class="mbox dvm" id="dvf"><h3 id="dvh">Bericht aan ${esc(vn(x))}</h3><p class="hint" style="margin:0">Alles komt in één bericht aan. ${esc(vn(x))} kan per datum antwoorden.</p>
-  <div class="dvl">${l.map(k=>{const r=rs.find(y=>y.k===k)||{},q=r.r,op=(o.d[k]||[]).map(y=>y.t).join(', ');return `<div class="dvd"><div class="dvk"><b id="dvn-${k}">${esc(dLang(k))}</b><small>${q&&q.s?`${esc(q.s)} – ${esc(q.e)}`:q?(q.ziek?'Ziek':q.fd?'Feestdag':q.vrij?'Vrij':'Niet gewerkt'):'Niets ingevuld'}${op?', '+esc(op.toLowerCase()):''}</small><button class="back" type="button" data-dweg="${k}" aria-label="${esc(dLang(k))} weghalen">Weghalen</button></div><textarea class="t" rows="2" maxlength="500" data-dt="${k}" aria-labelledby="dvn-${k}" placeholder="Je vraag over deze dag">${esc(T.d[k]||'')}</textarea></div>`}).join('')}</div>
+  $('#layer').innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="dvh" id="mdl"><form class="mbox dvm" id="dvf"><h3 id="dvh">Bericht aan ${esc(vn(x))}</h3><p class="hint" style="margin:0">Alles komt in één bericht aan. ${esc(vn(x))} kan op elke vraag apart antwoorden.</p>
+  <div class="dvl">${l.map(k=>{const nb=blokN(x,k),r=rs.find(y=>y.k===k.slice(0,10))||{},q=r.r,op=(o.d[k]||[]).map(y=>y.t).join(', ');return `<div class="dvd"><div class="dvk"><b id="dvn-${k}">${esc(dLang(k))}</b><small>${nb?esc(nb):q&&q.s?`${esc(q.s)} – ${esc(q.e)}`:q?(q.ziek?'Ziek':q.fd?'Feestdag':q.vrij?'Vrij':'Niet gewerkt'):'Niets ingevuld'}${op?', '+esc(op.toLowerCase()):''}</small><button class="back" type="button" data-dweg="${k}" aria-label="${esc(dLang(k))} weghalen">Weghalen</button></div><textarea class="t" rows="2" maxlength="500" data-dt="${k}" aria-labelledby="dvn-${k}" placeholder="Je vraag over deze ${nb?'activiteit':'dag'}">${esc(T.d[k]||'')}</textarea></div>`}).join('')}</div>
   <label class="f">Algemeen, over de hele maand (mag leeg)<textarea class="t" id="dva" rows="2" maxlength="1000">${esc(T.a)}</textarea></label><div class="lgerr" id="dve" role="alert"></div>
   <div class="act">${open?`<button class="btn" type="submit" value="1">${IC.stuur}Vraag stellen</button><button class="btn ghost" type="submit" value="0">Alleen melden</button>`:`<button class="btn" type="submit" value="0">${IC.stuur}Bericht sturen</button>`}<button class="btn ghost" type="button" id="dvx">Annuleren</button></div></form></div>`;
   $$('[data-dt]').forEach(t=>t.oninput=()=>{T.d[t.dataset.dt]=t.value});$('#dva').oninput=()=>{T.a=$('#dva').value};$('#dvx').onclick=dicht;$('#mdl').onclick=e=>{if(e.target.id==='mdl')dicht()};
@@ -707,25 +711,25 @@ function dagVraag(x){const open=x.st==='wacht'||x.st==='vraag',T=DTX[x.id]=DTX[x
  const stuur=async e=>{e.preventDefault();const l=dKeuze(x),a=T.a.trim(),d={};l.forEach(k=>{const t=(T.d[k]||'').trim();if(t)d[k]=t});const ks=Object.keys(d),leeg=l.filter(k=>!d[k]),vraag=!!(e.submitter&&e.submitter.value==='1');
   if(!ks.length&&!a){$('#dve').textContent='Schrijf bij een datum of bij Algemeen wat je wilt vragen.';return}
   // een algemene vraag bij gekozen datums: de datums gaan mee, zodat duidelijk is waar het over gaat
-  if(leeg.length&&!a){$('#dve').textContent='Bij '+leeg.map(dKort).join(', ')+' staat nog niets. Vul het in of haal de datum weg.';return}
-  leeg.forEach(k=>d[k]='Zie het algemene bericht.');const x2=[a,...Object.keys(d).sort().map(k=>'• '+dLang(k)+': '+d[k])].filter(Boolean).join('\n'),bs=$('#dvf').querySelectorAll('button');
+  if(leeg.length&&!a){$('#dve').textContent='Bij '+leeg.map(k=>dKort(k)+(blokN(x,k)?' ('+blokN(x,k).split(', ')[0]+')':'')).join(', ')+' staat nog niets. Vul het in of haal de datum weg.';return}
+  leeg.forEach(k=>d[k]='Zie het algemene bericht.');const n={};Object.keys(d).forEach(k=>{const b=blokN(x,k);if(b)n[k]=b});const x2=[a,...Object.keys(d).sort().map(k=>'• '+dLang(k)+(n[k]?', '+n[k]:'')+': '+d[k])].filter(Boolean).join('\n'),bs=$('#dvf').querySelectorAll('button');
   bs.forEach(b=>b.disabled=true);
-  try{await stuurEv(x,{x:x2,a,d},{soort:'msg',st:vraag&&!vraagOpen(x)?'vraag':undefined});delete DSEL[x.id];delete DTX[x.id];$('#layer').innerHTML='';render();toast(`${IC.check}<span>Verstuurd. ${esc(vn(x))} ${vraag?'krijgt een mail en ziet de vraag in de app':'ziet het in de app'}.</span>`)}
+  try{await stuurEv(x,{x:x2,a,d,n},{soort:'msg',st:vraag&&!vraagOpen(x)?'vraag':undefined});delete DSEL[x.id];delete DTX[x.id];$('#layer').innerHTML='';render();toast(`${IC.check}<span>Verstuurd. ${esc(vn(x))} ${vraag?'krijgt een mail en ziet de vraag in de app':'ziet het in de app'}.</span>`)}
   catch(err){if($('#dve'))$('#dve').textContent=errTxt(err);bs.forEach(b=>b.disabled=false)}};
  teken()}
 function gesprek(x){const msgs=x.ev.filter(e=>(e.w==='p'&&(e.soort==='msg'||e.soort==='reden'))||e.w==='c'),open=x.st==='wacht'||x.st==='vraag';
  const draad=`<section class="card" id="gesprek"><h2>Gesprek met ${esc(vn(x))}</h2>${msgs.length?`<div class="thread">${msgs.map(m=>`<div class="msg ${m.w==='p'?'p':'c'}">${berInh(m,x)}<small>${m.w==='p'?esc(m.by||'Planner'):esc(vn(x))}, ${tijd(m.t)}</small></div>`).join('')}</div>`:''}${vraagStand(x)}
-  ${kanActie()&&x.open?`<form class="reply" id="rf"><label class="f" for="rt">${open?'Vraag of opmerking':'Bericht'}</label><textarea class="t" id="rt" rows="2" placeholder="Schrijf ${esc(vn(x))} een bericht">${esc(CON[x.id]||'')}</textarea><div class="act">${open?`<button class="btn ghost" type="submit" name="v" value="1">${IC.stuur}Vraag stellen</button><button class="btn ghost" type="submit" name="v" value="0">Alleen melden</button>`:`<button class="btn ghost" type="submit" name="v" value="0">${IC.stuur}Bericht sturen</button>`}<span class="hint" id="cst" role="status" style="margin:0">${CON[x.id]?'Concept bewaard':''}</span></div>${open?`<p class="hint" style="margin:0">Bij een vraag krijgt ${esc(vn(x))} ook een mail, en blijft de vraag staan tot er antwoord is. Een vraag over bepaalde dagen? Klik dan in de uren op de datum.</p>`:''}</form>`:msgs.length?'':`<p class="hint" style="margin:0">${IK.rol==='kijk'?'Als meekijker kun je niet reageren.':IK.aan?'Nog geen berichten.':'Reageren kan zodra de planneromgeving aan staat.'}</p>`}</section>`;
+  ${kanActie()&&x.open?`<form class="reply" id="rf"><label class="f" for="rt">${open?'Vraag of opmerking':'Bericht'}</label><textarea class="t" id="rt" rows="2" placeholder="Schrijf ${esc(vn(x))} een bericht">${esc(CON[x.id]||'')}</textarea><div class="act">${open?`<button class="btn ghost" type="submit" name="v" value="1">${IC.stuur}Vraag stellen</button><button class="btn ghost" type="submit" name="v" value="0">Alleen melden</button>`:`<button class="btn ghost" type="submit" name="v" value="0">${IC.stuur}Bericht sturen</button>`}<span class="hint" id="cst" role="status" style="margin:0">${CON[x.id]?'Concept bewaard':''}</span></div>${open?`<p class="hint" style="margin:0">Bij een vraag krijgt ${esc(vn(x))} ook een mail, en blijft de vraag staan tot er antwoord is. Een vraag over bepaalde dagen? Klik dan in de uren op de datum, of op het ballonnetje bij een activiteit.</p>`:''}</form>`:msgs.length?'':`<p class="hint" style="margin:0">${IK.rol==='kijk'?'Als meekijker kun je niet reageren.':IK.aan?'Nog geen berichten.':'Reageren kan zodra de planneromgeving aan staat.'}</p>`}</section>`;
  const log=x.ev.slice().reverse().map(e=>{const w=e.w==='s'?({wacht:e.x||'ingediend',vraag:'vraag gesteld',ok:'goedgekeurd',no:'afgewezen'}[e.st]||e.st)+(e.by?' door '+e.by:''):e.w==='c'?vn(x)+' reageerde':e.cor?(e.by||'Planner')+(e.cor.weg?' haalde de correctie van '+dg(e.cor.k)+' weg':' corrigeerde '+dg(e.cor.k)+': '+e.cor.s+'–'+e.cor.e+(e.cor.reden?' ('+e.cor.reden+')':'')):e.soort==='reden'?(e.by||'Planner')+' gaf een reden':(e.by||'Planner')+' stuurde een bericht';return `<li>${tijd(e.t)}: ${esc(w)}</li>`}).join('');
  return draad+`<details class="card" id="logb"><summary>Logboek (${x.ev.length})</summary><ul class="log">${log}</ul></details>`}
 function urenTabel(x,o){const rs=regels(x),T=totaal(rs),kan=kanActie(),wks=[...new Set(rs.map(r=>wkNr(r.k)))],vol=w=>rs.some(r=>r.r&&wkNr(r.k)===w);
  // eerste keer: de week met de eerste dag die opvalt, anders de eerste week met uren
  if(!wks.includes(WKK[x.id])){const k=Object.keys(o.d).sort().find(k=>o.d[k].some(y=>y.open));WKK[x.id]=k?wkNr(k):wks.find(vol)||wks[0]}
  const wk=WKK[x.id],i=wks.indexOf(wk),zie=MAANDV?rs:rs.filter(r=>wkNr(r.k)===wk),S=totaal(zie),kol=o.plan;
- const DP=dagPraat(x),dsl=DSEL[x.id]||[],dk=(r,b)=>{const t=dg(r.k,{weekday:'short',day:'numeric'}),n=b?`<b>${t}</b>`:t;return kan&&x.open?`<button class="dk" data-dk="${r.k}" aria-pressed="${dsl.includes(r.k)}" aria-label="${esc(dLang(r.k))} kiezen voor een bericht" title="Kies deze dag voor een bericht">${n}</button>`:n},dpr=r=>{const l=DP[r.k];if(!l)return '';l.k=r.k;return dagRegel(x,l)};
+ const DP=dagPraat(x),dsl=DSEL[x.id]||[],dk=(r,b)=>{const t=dg(r.k,{weekday:'short',day:'numeric'}),n=b?`<b>${t}</b>`:t;return kan&&x.open?`<button class="dk" data-dk="${r.k}" aria-pressed="${dsl.includes(r.k)}" aria-label="${esc(dLang(r.k))} kiezen voor een bericht" title="Kies deze dag voor een bericht">${n}</button>`:n},dpr=r=>dagRegel(x,DP[r.k]),bk=(r,b,i)=>{const k=r.k+'|'+i;return kan&&x.open?`<button class="bk" data-dk="${k}" aria-pressed="${dsl.includes(k)}" aria-label="${esc((b.t||'Blok')+', '+dLang(r.k))} kiezen voor een bericht" title="Vraag over deze activiteit">${IC.chat}</button>`:''};
  const rij=r=>{const we=[0,6].includes(new Date(r.k+'T12:00:00').getDay()),cb=kan&&!(we&&!r.r)?`<button class="edit" data-cor="${r.k}" aria-label="${dg(r.k)} corrigeren" title="Corrigeren">${IC.pen}</button>`:'',v=o.d[r.k]||[],op=v.some(y=>y.open);
   // waar de collega op ingepland stond: per blok de opdracht, met tijd en plaats
-  const bl=(kol&&o.b.plan[r.k]||[]).slice().sort((a,b)=>a.s.localeCompare(b.s)),pt=bl.length,pl=kol?`<td class="ip">${pt?`<button class="plb" data-pdag="${x.m}|${r.k}" title="Bekijk deze dag">${bl.map(b=>`<span>${esc(b.t||'Zonder omschrijving')}</span><small>${esc(b.s)} – ${esc(b.e)}${b.l?', '+esc(b.l):''}</small>`).join('')}</button>`:'<small>Niets ingepland</small>'}</td>`:'';
+  const bl=(kol&&o.b.plan[r.k]||[]).slice().sort((a,b)=>a.s.localeCompare(b.s)),pt=bl.length,pl=kol?`<td class="ip">${pt?bl.map((b,i)=>`<div class="blk"><button class="plb" data-pdag="${x.m}|${r.k}" title="Bekijk deze dag"><span>${esc(b.t||'Zonder omschrijving')}</span><small>${esc(b.s)} – ${esc(b.e)}${b.l?', '+esc(b.l):''}</small></button>${bk(r,b,i)}</div>`).join(''):'<small>Niets ingepland</small>'}</td>`:'';
   const vl=v.map(y=>`<span class="vo${y.open?'':' oud'}">${esc(y.t)}</span>`).join('')+(r.bz?`<span class="bz">${esc(r.bz)}</span>`:'')+dpr(r);
   if(!r.r)return we&&!pt?'':`<tr class="${op?'op':'we'}"><td>${dk(r)}</td>${pl}<td class="iv" colspan="5">${op?vl:'Niets ingevuld'+dpr(r)}</td><td class="c pe">${cb}</td></tr>`;
   if(r.r.vrij||r.r.ziek||r.r.fd||r.r.off)return `<tr class="vrij"><td>${dk(r)}</td>${pl}<td class="iv" colspan="3">${r.r.ziek?'Ziek':r.r.fd?'Feestdag':r.r.vrij?'Vrij':'Niet gewerkt'}${vl}</td><td class="r tt">${r.c&&r.c.tot?nl(r.c.tot):''}</td><td class="br"></td><td class="c pe">${cb}</td></tr>`;
