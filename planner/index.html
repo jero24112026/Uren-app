@@ -79,6 +79,7 @@ input[type=range]{accent-color:var(--action);width:100%}
 
 /* opbouw */
 .maxi{border:1px solid var(--line);background:var(--surface);color:var(--fg);font:600 max(.875rem,13px)/1.2 var(--font);border-radius:max(.7rem,10px);min-height:max(2.6rem,34px);padding:.3rem .5rem;cursor:pointer;width:100%}.maxi[aria-pressed=true]{background:var(--fg);color:var(--surface);border-color:var(--fg)}
+.mgreep .n[hidden]{display:none}
 /* zoom: alles is in rem, dus de letterhoogte van de pagina bepaalt hoeveel er past. De knoppen zelf worden nooit te klein. */
 .zoom{display:flex;align-items:center;background:var(--fld);border-radius:max(.7rem,10px);padding:3px;font-size:max(.875rem,13px)}.zoom button{border:0;background:none;color:var(--fg);font:inherit;font-weight:600;min-height:max(2.4rem,32px);min-width:max(2.4rem,32px);border-radius:max(.55rem,8px);cursor:pointer;padding:0}.zoom button:hover:not(:disabled){background:var(--surface)}.zoom button:disabled{opacity:.35;cursor:default}.zoom .zp{flex:1;font-variant-numeric:tabular-nums}.zoom .zk{font-size:1.35em;line-height:1}
 #app{display:none;min-height:100dvh;grid-template-columns:13.5rem minmax(0,1fr)}#app.on{display:grid}
@@ -143,8 +144,7 @@ table.t2 .r{text-align:right;white-space:nowrap}table.t2 .c{text-align:center}
 .reply{display:grid;gap:.7rem}
 .log{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;font-size:.875rem;color:var(--muted)}
 @media(max-width:1280px) and (min-width:761px){.zoom{flex-direction:column-reverse;align-self:stretch}.zoom button{width:100%}#app.on{grid-template-columns:6.4rem minmax(0,1fr)}.side{padding:1rem .6rem;align-items:center}.brand{padding:0}.brand .wm,.sfoot .theme,.sfoot .back,.me>span:nth-child(2),.me .av{display:none}nav button{flex-direction:column;gap:.15rem;padding:.5rem .1rem;font-size:.8125rem;position:relative}nav{width:100%}nav .n{position:absolute;top:.1rem;right:.5rem;margin:0}.beo{grid-template-columns:16rem minmax(0,1fr)}}
-@media(max-width:760px){.zoom,.maxi,.sfoot #menudicht{display:none}.side nav button{font-size:.8125rem;padding:.4rem .1rem;position:relative;letter-spacing:-.01em}.side nav .n{position:absolute;top:-.35rem;right:0;margin:0;transform:scale(.85)}}
-@media(max-width:1280px) and (min-width:761px){#menudicht svg{display:none}}
+@media(max-width:760px){.zoom,.maxi,.mgreep{display:none!important}.side nav button{font-size:.8125rem;padding:.4rem .1rem;position:relative;letter-spacing:-.01em}.side nav .n{position:absolute;top:-.35rem;right:0;margin:0;transform:scale(.85)}}
 @media(max-width:900px){.two{grid-template-columns:1fr}}
 @media(max-width:760px){#app.on{grid-template-columns:1fr;grid-template-rows:auto 1fr}.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:.9rem .8rem .7rem;display:grid;grid-template-columns:1fr auto;gap:.7rem}.side nav{grid-column:1/-1;grid-row:2;display:flex}.side nav button{flex:1 1 auto;justify-content:center;padding:.4rem .35rem;gap:.35rem;font-size:.875rem;min-height:2.75rem}.side nav button svg{display:none}nav .n{margin:0;min-width:1.35rem;padding:.05rem .35rem}.sfoot .theme,.sfoot .back,.me>span:nth-child(2),.me .av{display:none}.sfoot{margin:0}
  .beo{display:block;min-height:0}.lijst{position:static;height:auto;border-right:0}.beo:not(.open) .det,.beo.open .lijst{display:none}.naar{display:inline-flex;justify-self:start}.voet .btn{flex:1 1 auto}.voet .r{width:100%;margin:0;text-align:center}}
@@ -156,10 +156,16 @@ table.t2 .r{text-align:right;white-space:nowrap}table.t2 .c{text-align:center}
 
 /* maanden die kloppen */
 .kl{border-top:1px solid var(--line);background:var(--oksoft);padding:1rem 1.25rem;display:grid;gap:.6rem}.kl>b{color:var(--ok-ink)}.kl summary{cursor:pointer;font-size:.875rem;font-weight:600;min-height:2rem;padding-top:.35rem}.kl details[open]{display:grid;gap:.6rem}.kl details .chk{align-items:flex-start;padding:.4rem 0}
-/* menu inklappen: er blijft links een smalle strook met een pijl om het weer te openen */
-.menuop{border:0;border-right:1px solid var(--line);background:var(--surface);color:var(--fg);position:sticky;top:0;height:100dvh;width:100%;padding:.9rem 0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.8rem;font:600 max(.8125rem,12px)/1 var(--font)}.menuop[hidden]{display:none}.menuop:hover{background:var(--fld)}.menuop svg{width:max(1.2rem,18px);height:max(1.2rem,18px)}.menuop .n{background:var(--action);color:var(--on-action);border-radius:99px;min-width:1.5em;padding:.25em .35em;text-align:center}
-@media(min-width:1px){html.zmenu #app.on{grid-template-columns:max(2.2rem,30px) minmax(0,1fr)}html.zmenu .side{display:none}}
-#menudicht{text-align:center;display:flex;align-items:center;justify-content:center;gap:.4rem;width:100%;min-height:max(2.75rem,32px);font-size:max(.875rem,13px)}#menudicht svg{width:1.1em;height:1.1em}
+/* menu inklappen: hetzelfde pijltje als onder het bovenste vak in de app, maar dan dwars op de rand van het menu */
+:root{--mb:13.5rem;--sw:13.5rem;--rand:color-mix(in srgb,var(--accent) 24%,var(--surface))}
+@media(max-width:1280px) and (min-width:761px){:root{--mb:6.4rem;--sw:6.4rem}}
+@media(min-width:761px){#app.on{grid-template-columns:var(--mb) minmax(0,1fr)!important}.side{width:var(--sw)}html.zmenu{--mb:max(1.4rem,20px)}html.zmenu .side{margin-left:calc(var(--mb) - var(--sw));visibility:hidden}html.zmenu #app.on{background:linear-gradient(var(--line),var(--line)) calc(var(--mb) - 1px) 0/1px 100% no-repeat,linear-gradient(var(--surface),var(--surface)) 0 0/var(--mb) 100% no-repeat}}
+.mgreep{position:fixed;z-index:8;top:50%;left:var(--mb);width:44px;height:96px;margin:-48px 0 0 -22px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:var(--accent);touch-action:none;-webkit-user-select:none;user-select:none}
+.mgreep>span:first-child{display:grid;place-items:center;width:26px;height:64px;border-radius:13px;background:var(--surface);border:1px solid var(--edge);box-shadow:3px 0 0 var(--rand),7px 0 10px -2px rgba(0,0,0,.32)}
+.mgreep:hover>span:first-child{background:var(--fld)}.mgreep:active>span:first-child{box-shadow:1px 0 0 var(--rand),3px 0 5px -1px rgba(0,0,0,.3);translate:2px 0}
+.mgreep .chev{width:20px;height:20px;transform:rotate(90deg);transition:transform .26s}html.zmenu .mgreep .chev{transform:rotate(-90deg)}
+.mgreep .n{position:absolute;top:-10px;left:50%;translate:-50% 0;background:var(--action);color:var(--on-action);border-radius:99px;min-width:22px;padding:4px 5px;text-align:center;font:700 12px/1.1 var(--font)}
+@media(prefers-reduced-motion:no-preference){html.mloop #app.on{transition:grid-template-columns .26s cubic-bezier(.3,.7,.3,1)}html.mloop .side{transition:margin-left .26s cubic-bezier(.3,.7,.3,1),visibility .26s}html.mloop .mgreep{transition:left .26s cubic-bezier(.3,.7,.3,1)}html:not(.zmenu) .mgreep .chev{animation:mwip 4s ease-in-out 1s infinite}@keyframes mwip{0%,30%,100%{translate:0 0}8%,22%{translate:-5px 0}15%{translate:1px 0}}}
 /* berichten */
 .bz{padding:.2rem 1.25rem .9rem;display:grid;gap:.5rem}.ber .bz .t{width:100%}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .ber .lr{align-items:flex-start}.ber .lr>span:nth-child(2){flex:1;min-width:0}.ber .sn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ber .lr .bd{flex:none;margin:0}
@@ -272,13 +278,13 @@ mark{background:light-dark(#FFE08A,#6B5200);color:inherit;border-radius:.2rem}.m
 
 <!-- ============ APP ============ -->
 <div id="app">
-  <button class="menuop" id="menuop" aria-label="Menu openen" title="Menu openen" hidden></button>
   <aside class="side" id="side">
     <div class="brand"><span class="ic0" id="sbLogo"></span><span class="wm"><b>JobTijd</b><small>Planneromgeving</small></span></div>
     <nav id="nav" aria-label="Hoofdmenu"></nav>
-    <div class="sfoot"><button class="back" id="ntf" hidden>Meldingen op deze computer aanzetten</button><button class="back" id="menudicht" title="Menu inklappen, meer ruimte">Menu inklappen</button><button class="maxi" id="maxi" title="Zoveel mogelijk op het scherm, nog goed leesbaar">Alles in beeld</button><div class="zoom" id="zoom" role="group" aria-label="Grootte van het scherm"></div><div class="theme" id="theme" role="group" aria-label="Weergave"></div>
+    <div class="sfoot"><button class="back" id="ntf" hidden>Meldingen op deze computer aanzetten</button><button class="maxi" id="maxi" title="Zoveel mogelijk op het scherm, nog goed leesbaar">Alles in beeld</button><div class="zoom" id="zoom" role="group" aria-label="Grootte van het scherm"></div><div class="theme" id="theme" role="group" aria-label="Weergave"></div>
       <div class="me"><span class="av s" id="meAv"></span><span><b id="meNaam"></b><small id="meRol"></small></span><button class="rond" id="uit" title="Op slot" aria-label="Scherm op slot zetten"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div></div>
   </aside>
+  <button class="mgreep" id="mgreep" aria-controls="side"></button>
   <main id="main"></main>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
@@ -409,10 +415,15 @@ $('#zoom').onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;const d
 $('#maxi').onclick=()=>{if(DICHT){const[a,b]=DICHT.split(',');ZM=ZST.includes(+a)?+a:100;MAANDV=b==='1';DICHT=''}else{DICHT=ZM+','+(MAANDV?1:0);ZM=Math.min(ZM,ZLEES);MAANDV=true}
  ls.set('jtp-dicht',DICHT);ls.set('jtp-zoom',ZM);ls.set('jtp-maand',MAANDV?'1':'0');zoom();if(PRIV)render()};
 let MDICHT=ls.get('jtp-menu')==='1';
-function menu(){const z=MDICHT&&innerWidth>760;document.documentElement.classList.toggle('zmenu',z);$('#menuop').hidden=!z;const n=PRIV?teDoen().length+ongelezen().length:0;
- $('#menuop').innerHTML=IC.verder+(n?`<span class="n">${n}</span>`:'');$('#menudicht').innerHTML=IC.back+'<span>Menu inklappen</span>'}
-$('#menudicht').onclick=()=>{MDICHT=true;ls.set('jtp-menu','1');menu();$('#menuop').focus()};
-$('#menuop').onclick=()=>{MDICHT=false;ls.set('jtp-menu','0');menu();$('#menudicht').focus()};
+function menu(){const z=MDICHT&&innerWidth>760,n=z&&PRIV?teDoen().length+ongelezen().length:0,g=$('#mgreep'),t=z?'Menu uitklappen':'Menu inklappen';document.documentElement.classList.toggle('zmenu',z);
+ if(!g.firstChild)g.innerHTML='<span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="n"></span>';
+ g.title=t;g.setAttribute('aria-label',t+(n?', '+n+' te doen':''));g.setAttribute('aria-expanded',!z);g.lastChild.textContent=n||'';g.lastChild.hidden=!n}
+function menuWissel(){MDICHT=!MDICHT;ls.set('jtp-menu',MDICHT?'1':'0');const h=document.documentElement.classList;h.add('mloop');menu();clearTimeout(menuWissel.k);menuWissel.k=setTimeout(()=>h.remove('mloop'),320)}
+// tikken of vegen: naar links is inklappen, naar rechts is uitklappen
+{const g=$('#mgreep');let x0=null,al=0;g.onclick=()=>{if(Date.now()-al>400)menuWissel()};const los=()=>{x0=null;g.style.transform=''};
+ g.onpointerdown=e=>{if(e.button>0)return;x0=e.clientX;try{g.setPointerCapture(e.pointerId)}catch(x){}};
+ g.onpointermove=e=>{if(x0===null)return;const d=e.clientX-x0,goed=MDICHT?d>0:d<0;if(Math.abs(d)>10)al=Date.now();g.style.transform=goed?`translateX(${Math.max(-14,Math.min(14,d/2))}px)`:'';if(goed&&Math.abs(d)>24){los();al=Date.now();menuWissel()}};
+ g.onpointerup=g.onpointercancel=()=>{los()}}
 addEventListener('resize',()=>{zoom();menu()});zoom();
 
 // ===================== gegevens ophalen en openen =====================
