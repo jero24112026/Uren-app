@@ -78,6 +78,9 @@ input[type=range]{accent-color:var(--action);width:100%}
 @media(max-width:760px){#login{grid-template-columns:1fr;grid-template-rows:auto 1fr}.lg-r{place-items:start center}.lg-l{padding:1.4rem 1.2rem;flex-direction:row;align-items:center;justify-content:flex-start;gap:1rem}.lg-l .badge{width:4.5rem;border-radius:1.2rem;padding:.5rem}.lg-l p{display:none}}
 
 /* opbouw */
+.maxi{border:1px solid var(--line);background:var(--surface);color:var(--fg);font:600 max(.875rem,13px)/1.2 var(--font);border-radius:max(.7rem,10px);min-height:max(2.6rem,34px);padding:.3rem .5rem;cursor:pointer;width:100%}.maxi[aria-pressed=true]{background:var(--fg);color:var(--surface);border-color:var(--fg)}
+/* zoom: alles is in rem, dus de letterhoogte van de pagina bepaalt hoeveel er past. De knoppen zelf worden nooit te klein. */
+.zoom{display:flex;align-items:center;background:var(--fld);border-radius:max(.7rem,10px);padding:3px;font-size:max(.875rem,13px)}.zoom button{border:0;background:none;color:var(--fg);font:inherit;font-weight:600;min-height:max(2.4rem,32px);min-width:max(2.4rem,32px);border-radius:max(.55rem,8px);cursor:pointer;padding:0}.zoom button:hover:not(:disabled){background:var(--surface)}.zoom button:disabled{opacity:.35;cursor:default}.zoom .zp{flex:1;font-variant-numeric:tabular-nums}.zoom .zk{font-size:1.35em;line-height:1}
 #app{display:none;min-height:100dvh;grid-template-columns:13.5rem minmax(0,1fr)}#app.on{display:grid}
 .side{background:var(--surface);border-right:1px solid var(--line);padding:1.25rem .85rem;display:flex;flex-direction:column;gap:1.1rem;position:sticky;top:0;height:100dvh;overflow-y:auto}
 .brand{display:flex;align-items:center;gap:.6rem;padding:0 .4rem}.brand .ic0{width:2.6rem;flex:none}
@@ -139,7 +142,8 @@ table.t2 .r{text-align:right;white-space:nowrap}table.t2 .c{text-align:center}
 .vstand{margin:0 0 .9rem;padding:.8rem 1rem;background:var(--fld);border-radius:var(--r2);font-size:.875rem}.vstand ul{list-style:none;margin:.3rem 0 0;padding:0;display:grid;gap:.2rem;color:var(--muted)}.vstand .ok{color:var(--fg)}
 .reply{display:grid;gap:.7rem}
 .log{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;font-size:.875rem;color:var(--muted)}
-@media(max-width:1280px) and (min-width:761px){#app.on{grid-template-columns:6.4rem minmax(0,1fr)}.side{padding:1rem .6rem;align-items:center}.brand{padding:0}.brand .wm,.sfoot .theme,.sfoot .back,.me>span:nth-child(2),.me .av{display:none}nav button{flex-direction:column;gap:.15rem;padding:.5rem .1rem;font-size:.8125rem;position:relative}nav{width:100%}nav .n{position:absolute;top:.1rem;right:.5rem;margin:0}.beo{grid-template-columns:16rem minmax(0,1fr)}}
+@media(max-width:1280px) and (min-width:761px){.zoom{flex-direction:column-reverse;align-self:stretch}.zoom button{width:100%}#app.on{grid-template-columns:6.4rem minmax(0,1fr)}.side{padding:1rem .6rem;align-items:center}.brand{padding:0}.brand .wm,.sfoot .theme,.sfoot .back,.me>span:nth-child(2),.me .av{display:none}nav button{flex-direction:column;gap:.15rem;padding:.5rem .1rem;font-size:.8125rem;position:relative}nav{width:100%}nav .n{position:absolute;top:.1rem;right:.5rem;margin:0}.beo{grid-template-columns:16rem minmax(0,1fr)}}
+@media(max-width:760px){.zoom,.maxi{display:none}}
 @media(max-width:900px){.two{grid-template-columns:1fr}}
 @media(max-width:760px){#app.on{grid-template-columns:1fr;grid-template-rows:auto 1fr}.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:.9rem .8rem .7rem;display:grid;grid-template-columns:1fr auto;gap:.7rem}.side nav{grid-column:1/-1;grid-row:2;display:flex}.side nav button{flex:1 1 auto;justify-content:center;padding:.4rem .35rem;gap:.35rem;font-size:.875rem;min-height:2.75rem}.side nav button svg{display:none}nav .n{margin:0;min-width:1.35rem;padding:.05rem .35rem}.sfoot .theme,.sfoot .back,.me>span:nth-child(2),.me .av{display:none}.sfoot{margin:0}
  .beo{display:block;min-height:0}.lijst{position:static;height:auto;border-right:0}.beo:not(.open) .det,.beo.open .lijst{display:none}.naar{display:inline-flex;justify-self:start}.voet .btn{flex:1 1 auto}.voet .r{width:100%;margin:0;text-align:center}}
@@ -151,6 +155,13 @@ table.t2 .r{text-align:right;white-space:nowrap}table.t2 .c{text-align:center}
 
 /* maanden die kloppen */
 .kl{border-top:1px solid var(--line);background:var(--oksoft);padding:1rem 1.25rem;display:grid;gap:.6rem}.kl>b{color:var(--ok-ink)}.kl summary{cursor:pointer;font-size:.875rem;font-weight:600;min-height:2rem;padding-top:.35rem}.kl details[open]{display:grid;gap:.6rem}.kl details .chk{align-items:flex-start;padding:.4rem 0}
+/* zoveel mogelijk op het scherm (html.dicht): alles op één regel en minder witruimte, tekst nooit kleiner dan 11px */
+.klein .vw{max-width:none}
+.dicht #main small,.dicht .av,.dicht #main li,.dicht #main .r,.dicht #main label,.dicht #main summary,.dicht .btn.sm,.dicht #main .bz,.dicht .stats,.dicht #main p,.dicht .pill,.dicht .hint,.dicht .dagen .bz,.dicht .dagen th,.dicht .dagen .ip small{font-size:max(.8125rem,11px)}
+.dicht .vw{padding-top:.9rem;padding-bottom:1rem;gap:.6rem}.dicht .card{padding:.6rem .9rem}.dicht .kop{margin-bottom:.1rem}
+.dicht .lijst{padding-top:.9rem}.dicht .lr{padding:.4rem 1.25rem}.dicht .lr small{margin-bottom:.1rem}.dicht .kl{padding:.6rem 1.25rem;gap:.3rem}
+.dicht .voet{padding-top:.5rem;padding-bottom:.5rem}
+@media(min-width:1121px){.dicht .dagen td{padding-top:.12rem!important;padding-bottom:.12rem!important}.dicht .dagen .plb{padding:0;line-height:1.35}.dicht .dagen .plb span,.dicht .dagen .plb small{display:inline!important}.dicht .dagen .plb small{margin-left:.35rem}.dicht .dagen .plb small+span{margin:0 0 0 .9rem}.dicht .dagen .vo,.dicht .dagen .bz{display:inline;margin-left:.6rem}.dicht .dagen td.pe button{min-height:1.55rem;height:1.55rem}.dicht .dagen .ip{width:49%}}
 /* lijsten en vensters */
 .list{display:grid;border:1px solid var(--line);border-radius:var(--r3);overflow:hidden;background:var(--surface)}.card .list{border:0;border-radius:0;margin:0 -1.15rem}
 .it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.8rem;align-items:center;padding:.8rem 1.15rem;border:0;border-top:1px solid var(--line);background:transparent;text-align:left;width:100%}.it:first-child{border-top:0}button.it:hover{background:var(--bg)}
@@ -251,7 +262,7 @@ table.t2 .r{text-align:right;white-space:nowrap}table.t2 .c{text-align:center}
   <aside class="side" id="side">
     <div class="brand"><span class="ic0" id="sbLogo"></span><span class="wm"><b>JobTijd</b><small>Planneromgeving</small></span></div>
     <nav id="nav" aria-label="Hoofdmenu"></nav>
-    <div class="sfoot"><button class="back" id="ntf" hidden>Meldingen op deze computer aanzetten</button><div class="theme" id="theme" role="group" aria-label="Weergave"></div>
+    <div class="sfoot"><button class="back" id="ntf" hidden>Meldingen op deze computer aanzetten</button><button class="maxi" id="maxi" title="Zoveel mogelijk op het scherm, nog goed leesbaar">Alles in beeld</button><div class="zoom" id="zoom" role="group" aria-label="Grootte van het scherm"></div><div class="theme" id="theme" role="group" aria-label="Weergave"></div>
       <div class="me"><span class="av s" id="meAv"></span><span><b id="meNaam"></b><small id="meRol"></small></span><button class="rond" id="uit" title="Op slot" aria-label="Scherm op slot zetten"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div></div>
   </aside>
   <main id="main"></main>
@@ -370,10 +381,25 @@ setInterval(()=>{if(PRIV&&Date.now()-laatst>15*60e3)opSlot('Na 15 minuten niets 
 function opSlot(t){PRIV=null;DATA=null;OPEN.clear();LSIG='';AFW=null;BHW='';BHS=null;BH=null;$('#layer').innerHTML='';$('#toast').hidden=true;$('#main').innerHTML='';$('#app').classList.remove('on');$('#login').style.display='grid';$('#lgLogo').innerHTML=drawnLogo();stap('open',3);if(t)fout(t)}
 $('#uit').onclick=()=>{verstuurWachtrij();opSlot()};
 
+// ===================== zoom (blijft bewaard op deze computer) =====================
+const ZST=[60,70,75,80,90,100,110,125],ZLEES=75;let ZM=+ls.get('jtp-zoom');if(!ZST.includes(ZM))ZM=100;
+// 'Alles in beeld': de kleinste stand die nog goed leest, de hele maand en alles op één regel. Nog een klik zet terug wat je had.
+let DICHT=ls.get('jtp-dicht')||'';
+// de indeling kiest op de breedte die er na het zoomen echt is: uitgezoomd past dus ook de brede indeling eerder
+const ZMQ=[...document.styleSheets].flatMap(x=>{try{return[...x.cssRules]}catch(e){return[]}}).filter(r=>r.media&&/width/.test(r.media.mediaText)).map(r=>[r,r.media.mediaText]);
+function zoom(){const z=innerWidth<=760?1:ZM/100,t=z===1?'':z*100+'%';
+ if(document.documentElement.style.fontSize!==t||zoom.z!==z){zoom.z=z;document.documentElement.style.fontSize=t;ZMQ.forEach(([r,o])=>{r.media.mediaText=z===1?o:o.replace(/([\d.]+)px/g,(m,n)=>Math.round(n*z)+'px')})}
+ const h=document.documentElement.classList;h.toggle('klein',z<1);h.toggle('dicht',!!DICHT&&innerWidth>760);$('#maxi').setAttribute('aria-pressed',!!DICHT);
+ const i=ZST.indexOf(ZM);$('#zoom').innerHTML=`<button class="zk" data-z="-1" aria-label="Kleiner, meer op het scherm" title="Kleiner, meer op het scherm" ${i?'':'disabled'}>−</button><button class="zp" data-z="0" aria-label="Grootte ${ZM}%, klik voor 100%" title="Terug naar 100%">${ZM}%</button><button class="zk" data-z="1" aria-label="Groter" title="Groter" ${i<ZST.length-1?'':'disabled'}>+</button>`}
+$('#zoom').onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;const d=+b.dataset.z;ZM=d?ZST[Math.max(0,Math.min(ZST.length-1,ZST.indexOf(ZM)+d))]:100;ls.set('jtp-zoom',ZM);zoom();const n=$(`#zoom [data-z="${d}"]`);(n.disabled?$('#zoom .zp'):n).focus()};
+$('#maxi').onclick=()=>{if(DICHT){const[a,b]=DICHT.split(',');ZM=ZST.includes(+a)?+a:100;MAANDV=b==='1';DICHT=''}else{DICHT=ZM+','+(MAANDV?1:0);ZM=Math.min(ZM,ZLEES);MAANDV=true}
+ ls.set('jtp-dicht',DICHT);ls.set('jtp-zoom',ZM);ls.set('jtp-maand',MAANDV?'1':'0');zoom();if(PRIV)render()};
+addEventListener('resize',zoom);zoom();
+
 // ===================== gegevens ophalen en openen =====================
 let V='beo',sel=null,coll=null,ctab='over',bekend=new Set(),eerste=true,LSIG='',LOOPT=null;
 const OPEN=new Map(),CON={},WKK={};           // geopende items, getypte berichten en gekozen week per inzending (alleen in het geheugen)
-let AFW=null,MAANDV=false,MND=null,ALLES=false,HER='';
+let AFW=null,MAANDV=ls.get('jtp-maand')==='1',MND=null,ALLES=false,HER='';
 function naarApp(){$('#login').style.display='none';$('#app').classList.add('on');$('#sbLogo').innerHTML=drawnLogo();
  $('#meAv').textContent=ini(IK.naam);$('#meNaam').textContent=IK.naam;$('#meRol').textContent={beh:'Beheerder',pl:'Planner',kijk:'Meekijker'}[IK.rol]||'';laatst=Date.now();
  $('#ntf').hidden=!('Notification' in window&&Notification.permission==='default');
@@ -852,7 +878,7 @@ function bind(){prodBind();if($('#colNieuw'))$('#colNieuw').onclick=colNieuw;
  if(x){
   kl('[data-ok]',()=>beoordeel(x,'ok'));kl('[data-no]',()=>{AFW={id:x.id,t:''};render();$('#red').focus()});
   kl('[data-volg]',()=>{const n=volgende(x);if(n)go('beo',n.id)});kl('[data-terug]',()=>{verstuurWachtrij();terug(x)});kl('[data-xl]',()=>maakExcel(x));kl('[data-cor]',b=>corrigeer(x,b.dataset.cor));
-  kl('[data-wk]',b=>{WKK[x.id]=+b.dataset.wk;render()});kl('#mv',()=>{MAANDV=!MAANDV;render()});kl('.plb',b=>{const[m,k]=b.dataset.pdag.split('|');PPER=x.per;pDag(m,k)});
+  kl('[data-wk]',b=>{WKK[x.id]=+b.dataset.wk;render()});kl('#mv',()=>{MAANDV=!MAANDV;ls.set('jtp-maand',MAANDV?'1':'0');render()});kl('.plb',b=>{const[m,k]=b.dataset.pdag.split('|');PPER=x.per;pDag(m,k)});
   const af=$('#af');if(af){$('#red').oninput=()=>{AFW.t=$('#red').value};$('#afx').onclick=()=>{AFW=null;render()};
    af.onsubmit=async e=>{e.preventDefault();const r=$('#red').value.trim();if(!r){$('#afe').textContent='Vul eerst een reden in.';$('#red').focus();return}
     if(!x.K){$('#afe').textContent='Deze uren kun je niet openen, dus ook niet afwijzen.';return}
