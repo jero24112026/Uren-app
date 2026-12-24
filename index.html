@@ -5388,6 +5388,10 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)updCheck()
 <style>
 .plcard{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;background:var(--surface);border:2px solid var(--action);border-radius:16px;padding:12px 14px;box-shadow:0 2px 8px rgba(240,120,0,.18)}
 .plcard .plic{font-size:24px}.plcard b{display:block;font-size:15px}.plcard small{color:var(--muted);font-size:13px}
+.plcard.plvr{grid-template-columns:auto 1fr;align-items:start;border-color:#C8102E;border-left-width:8px;box-sizing:border-box}
+.plvr p{margin:4px 0 10px;font-size:14.5px;line-height:1.4;overflow-wrap:anywhere}.plvr .plkn{display:grid;grid-template-columns:1fr auto;gap:8px}
+.plvr .plkn button{min-height:46px;border-radius:11px;font:inherit;font-weight:700;font-size:15px;padding:0 16px;cursor:pointer;border:1.5px solid var(--edge);background:var(--surface);color:var(--fg)}
+.plvr .plkn .plja{background:#C8102E;border-color:#C8102E;color:#fff}.plvr small{display:block;margin-top:8px}
 .plsheet .chips{margin-top:-4px}
 .plst-ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
 .plthread{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -5465,7 +5469,7 @@ async function plSync(){if(window.DEMO||!S.wk||!crypto.subtle||plBezig)return;pl
  try{const k=await plSleutel();const r=await postJ('pl/mijn',{},true);S.plAan=!!r.aan;
   if(!r.aan){if(S.plItems&&S.plItems.length){S.plItems=[];save();render()}return}
   const uit=[];let veranderd=false;S.plCorK=S.plCorK||{};
-  for(const it of r.items){const o={id:it.id,type:it.type||'uren',per:it.per,st:it.st,u:it.u,nC:it.nC,ev:[]};let K=null;
+  for(const it of r.items){const o={id:it.id,type:it.type||'uren',per:it.per,st:it.st,u:it.u,nC:it.nC,vr:it.vr||null,ev:[]};let K=null;
    try{K=await JTC.unwrap(it.key,k.priv)}catch(x){}
    for(const e of it.ev){if(e.soort==='afw')continue;const x={t:e.t,w:e.w,by:e.by||'',st:e.st,soort:e.soort||'',x:e.x||''};
     if(e.ct){if(K){try{const d=await JTC.lees(K,e);x.x=d.x||'';x.cor=d.cor||null}catch(y){x.x='(dit bericht kan niet worden geopend)'}}else x.x='(dit bericht is verstuurd naar je vorige telefoon en kan hier niet worden geopend)'}
@@ -5483,11 +5487,18 @@ const plNieuw=()=>(S.plAan&&S.plItems||[]).filter(x=>x.nC);
 const PL_ST={wacht:'Ingediend, wacht op je planner',vraag:'Je planner heeft een vraag',ok:'Goedgekeurd ✓',no:'Afgewezen',info:'Je planner heeft een vraag over je planning'};
 const plWat=x=>(x.type==='plan'?'Planning ':'Uren ')+plPerNaam(x.per);
 // kaartje op het hoofdscherm als er iets nieuws is van de planner
-function plCard(){const n=plNieuw();if(!n.length)return '';const x=n[0],laatst=[...x.ev].reverse().find(e=>e.w==='p'||e.w==='s');
+// een vraag blijft staan tot er antwoord is. "Later" haalt hem even weg: hij komt terug als je de app weer opent, of na een half uur
+const PL_LATER=30*60e3;let plLaterTot=0,plLaterT=0;
+const plOpen=()=>(S.plAan&&S.plItems||[]).filter(x=>x.vr&&!x.vr.ant);
+function plTerug(){if(!plLaterTot)return;plLaterTot=0;clearTimeout(plLaterT);if(!$('#layer').firstElementChild)render()}
+function plLater(){plLaterTot=Date.now()+PL_LATER;clearTimeout(plLaterT);plLaterT=setTimeout(plTerug,PL_LATER);render();toast('De vraag komt terug als je de app weer opent, of over een half uur.')}
+function plVraagKaart(){const l=plOpen();if(!l.length||Date.now()<plLaterTot)return '';const x=l[0],m=[...x.ev].reverse().find(e=>e.w==='p'&&!e.cor&&e.x),t=m?m.x:'',wie=String(x.vr.by||'').split(' ')[0]||'Je planner';
+ return `<div class="plcard plvr" role="group" aria-label="Vraag van je planner"><span class="plic" aria-hidden="true">❓</span><div><b>${esc(wie)} heeft een vraag over je ${x.type==='plan'?'planning':'uren'} van ${esc(plPerNaam(x.per))}</b>${t?`<p>${esc(t.length>160?t.slice(0,157)+'…':t)}</p>`:'<p></p>'}<div class="plkn"><button type="button" class="plja" data-plant="${esc(x.id)}">Beantwoorden</button><button type="button" data-pllater>Later</button></div><small>${l.length>1?'Nog '+(l.length-1)+(l.length===2?' andere vraag':' andere vragen')+' · ':''}Blijft staan tot je hebt geantwoord</small></div></div>`}
+function plCard(){const v=plVraagKaart(),open=plOpen();if(v)return v;const n=plNieuw().filter(x=>!open.includes(x));if(!n.length)return '';const x=n[0],laatst=[...x.ev].reverse().find(e=>e.w==='p'||e.w==='s');
 const t=x.type==='plan'?'Je planner heeft een vraag over je planning van '+plPerNaam(x.per):x.st==='ok'?'Je uren van '+plPerNaam(x.per)+' zijn goedgekeurd':x.st==='vraag'?'Je planner heeft een vraag over '+plPerNaam(x.per):laatst&&laatst.cor?'Je planner heeft je uren aangepast':'Nieuw bericht over je uren van '+plPerNaam(x.per);
  return `<button type="button" class="plcard" id="plcard"><span class="plic" aria-hidden="true">${x.st==='ok'?'✅':x.st==='vraag'||x.type==='plan'?'❓':'💬'}</span><span><b>${esc(t)}</b><small>${n.length>1?n.length+' nieuwe berichten · ':''}tik om te openen</small></span><span class="mi-ch" aria-hidden="true">›</span></button>`}
 function openPlanner(id){const l=(S.plItems||[]);if(!l.length){toast('Nog niets van je planner.');return}
- let x=l.find(y=>y.id===id)||plNieuw()[0]||l[0];
+ let x=l.find(y=>y.id===id)||plNieuw().find(y=>!plOpen().includes(y))||plNieuw()[0]||l[0];
  const rij=e=>{if(e.w==='s')return `<li class="pls">${esc(({wacht:e.x||'ingediend',vraag:'vraag gesteld',ok:'goedgekeurd',no:'afgewezen'}[e.st]||'')+(e.by?' door '+e.by:''))} · ${new Date(e.t).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</li>`;
   if(e.cor)return `<li class="plcor"><b>${esc(e.by||'Je planner')} ${e.cor.weg?'haalde een correctie weg':'paste '+esc(new Date(e.cor.k+'T12:00').toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}))+' aan'}</b>${e.cor.weg?'':`<br>Nu ${esc(e.cor.s)}–${esc(e.cor.e)}${+e.cor.p?', pauze '+e.cor.p+' min':''}${e.cor.reden?'<br><i>'+esc(e.cor.reden)+'</i>':''}`}</li>`;
   return `<li class="plm ${e.w==='c'?'ik':''}">${esc(e.x)}<small>${e.w==='c'?'Jij':esc(e.by||'Je planner')} · ${new Date(e.t).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small></li>`};
@@ -5502,12 +5513,12 @@ function openPlanner(id){const l=(S.plItems||[]);if(!l.length){toast('Nog niets 
   document.querySelectorAll('[data-plk]').forEach(b=>b.onclick=()=>{x=l.find(y=>y.id===b.dataset.plk);gelezen();teken()});
   $('#plgo').onclick=async()=>{const v=$('#plrt').value.trim();if(!v){$('#plrt').focus();return}const b=$('#plgo');b.disabled=true;b.textContent='Bezig…';
    try{const k=await plSleutel(),r=await postJ('pl/mijn',{},true),it=(r.items||[]).find(y=>y.id===x.id);const K=await JTC.unwrap(it.key,k.priv),enc=await JTC.zet(K,{x:v});
-    await postJ('pl/reageer',{id:x.id,iv:enc.iv,ct:enc.ct});x.ev.push({t:Date.now(),w:'c',x:v});teken();okPill('Verstuurd naar je planner');plSync()}
+    await postJ('pl/reageer',{id:x.id,iv:enc.iv,ct:enc.ct});x.ev.push({t:Date.now(),w:'c',x:v});if(x.vr)x.vr.ant=Date.now();save();teken();okPill('Verstuurd naar je planner');plSync()}
    catch(e){const s=$('#plst');s.hidden=false;s.className='sndst bad';s.textContent=errTxt(e);b.disabled=false;b.textContent='Verstuur'}}};
  const gelezen=()=>{if(x.nC){x.nC=false;save();postJ('pl/gelezen',{id:x.id},true).catch(()=>{})}};
  gelezen();teken()}
-document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#plcard'))openPlanner()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(plSync,800)});
+document.addEventListener('click',e=>{if(!e.target.closest)return;if(e.target.closest('#plcard'))return openPlanner();const b=e.target.closest('[data-plant]');if(b)return openPlanner(b.dataset.plant);if(e.target.closest('[data-pllater]'))plLater()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){plTerug();setTimeout(plSync,800)}});
 setTimeout(plSync,2500);
 </script>
 
