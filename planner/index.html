@@ -126,10 +126,10 @@ table.t2{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 table.t2 th{font-size:.8125rem;color:var(--muted);text-align:left;font-weight:600;padding:.6rem .5rem;white-space:nowrap}
 table.t2 td{padding:.65rem .5rem;border-top:1px solid var(--line)}table.t2 tbody:first-child tr:first-child td{border-top:0}
 table.t2 .r{text-align:right;white-space:nowrap}table.t2 .c{text-align:center}
-.dagen{min-width:41rem}.dagen td,.dagen th{padding-left:.4rem!important;padding-right:.4rem!important}.dagen td{white-space:nowrap}.dagen td.bz{white-space:normal;min-width:8.5rem;color:var(--muted);font-size:.875rem}.mob{display:none}.dagen .vo{display:block;color:var(--sun-ink);font-weight:600}.dagen .vo.oud{color:var(--muted);font-weight:400}
+.dagen{min-width:41rem}.dagen td,.dagen th{padding-left:.4rem!important;padding-right:.4rem!important}.dagen td{white-space:nowrap}.dagen .ip{white-space:normal;min-width:11rem}.dagen .iv{white-space:normal;min-width:8rem}.dagen .bz{display:block;color:var(--muted);font-size:.875rem;overflow-wrap:anywhere}.mob{display:none}.dagen .vo{display:block;color:var(--sun-ink);font-weight:600}.dagen .vo.oud{color:var(--muted);font-weight:400}
 .dagen tr.op td{background:var(--sun)}.dagen tr.we td,.dagen tr.vrij td{color:var(--muted)}
 .dagen tr.som td{font-weight:700;border-top:2px solid var(--edge)}
-.dagen .plb{border:0;background:none;padding:.2rem 0;color:var(--muted);text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:3px}
+.dagen .plb{border:0;background:none;padding:.15rem 0;text-align:left;display:block;overflow-wrap:anywhere}.dagen .plb span{display:block;font-weight:600}.dagen .plb:hover span{text-decoration:underline}.dagen .ip small{display:block;color:var(--muted);font-size:.8125rem}.dagen .plb small+span{margin-top:.35rem}
 .was{display:block;font-size:.8125rem;color:var(--muted);text-decoration:line-through}
 .edit{border:0;background:transparent;border-radius:var(--r1);width:2.5rem;height:2.5rem;margin:-.4rem 0;display:inline-grid;place-items:center;color:var(--muted)}.edit:hover{background:var(--fld);color:var(--fg)}.edit svg{width:1.1rem;height:1.1rem}
 .stats{display:flex;flex-wrap:wrap;gap:.4rem 1.8rem;border-top:1px solid var(--line);margin-top:.4rem;padding-top:.9rem;color:var(--muted)}.stats b{color:var(--fg);font-variant-numeric:tabular-nums}
@@ -145,10 +145,12 @@ table.t2 .r{text-align:right;white-space:nowrap}table.t2 .c{text-align:center}
  .beo{display:block;min-height:0}.lijst{position:static;height:auto;border-right:0}.beo:not(.open) .det,.beo.open .lijst{display:none}.naar{display:inline-flex;justify-self:start}.voet .btn{flex:1 1 auto}.voet .r{width:100%;margin:0;text-align:center}}
 
 /* op een telefoon wordt elke dag, en bij Beheer elke persoon, een blokje onder elkaar */
-@media(max-width:1120px){.dagen{min-width:0;display:block}.dagen thead,.dagen .br{display:none}.dagen tbody{display:block}.dagen tr{display:grid;grid-template-columns:3.6rem minmax(0,1fr) auto 2.5rem;align-items:center;border-top:1px solid var(--line);padding:.55rem .3rem}.dagen tr.som{border-top:2px solid var(--edge)}.dagen td{border:0!important;padding:0 .2rem!important}.dagen td.bz{grid-column:2/-1;grid-row:2;min-width:0}.dagen td.bz:empty{display:none}.dagen td.tt{grid-column:3}.dagen td.pe{grid-column:4;grid-row:1}.dagen tr.op{background:var(--sun)}.mob{display:block;font-size:.8125rem;font-weight:400;color:var(--muted)}}
-@media(max-width:760px){.toast{left:1rem;right:1rem;bottom:6rem;width:auto}.voet .txt,.voet .r{display:none}.voet [data-xl]{flex:0 0 auto;padding:.4rem .9rem}
+@media(max-width:1120px){.dagen{min-width:0;display:block}.dagen thead,.dagen .br{display:none}.dagen tbody{display:block}.dagen tr{display:grid;grid-template-columns:3.6rem minmax(0,1fr) auto 2.5rem;align-items:center;border-top:1px solid var(--line);padding:.55rem .3rem}.dagen tr.som{border-top:2px solid var(--edge)}.dagen td{border:0!important;padding:0 .2rem!important}.dagen td.iv{grid-column:2;grid-row:1;min-width:0}.dagen td.ip{grid-column:2/-1;grid-row:2;min-width:0;padding-top:.35rem!important}.dagen td.tt{grid-column:3}.dagen td.pe{grid-column:4;grid-row:1}.dagen tr.op{background:var(--sun)}.mob{display:block;font-size:.8125rem;font-weight:400;color:var(--muted)}}
+@media(max-width:760px){#toast{left:1rem;right:1rem;bottom:6rem;width:auto}#toast>span{flex:1 1 0;min-width:0}#toast button{flex:none}.voet .txt,.voet .r{display:none}.voet [data-xl]{flex:0 0 auto;padding:.4rem .9rem}
  .wie thead{display:none}.wie,.wie tbody,.wie tr,.wie td{display:block}.wie td{border:0!important;padding:.35rem 0!important}.wie tr{border-top:1px solid var(--line);padding:.8rem 0}}
 
+/* maanden die kloppen */
+.kl{border-top:1px solid var(--line);background:var(--oksoft);padding:1rem 1.25rem;display:grid;gap:.6rem}.kl>b{color:var(--ok-ink)}.kl summary{cursor:pointer;font-size:.875rem;font-weight:600;min-height:2rem;padding-top:.35rem}.kl details[open]{display:grid;gap:.6rem}.kl details .chk{align-items:flex-start;padding:.4rem 0}
 /* lijsten en vensters */
 .list{display:grid;border:1px solid var(--line);border-radius:var(--r3);overflow:hidden;background:var(--surface)}.card .list{border:0;border-radius:0;margin:0 -1.15rem}
 .it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.8rem;align-items:center;padding:.8rem 1.15rem;border:0;border-top:1px solid var(--line);background:transparent;text-align:left;width:100%}.it:first-child{border-top:0}button.it:hover{background:var(--bg)}
@@ -286,7 +288,7 @@ const schoonCor=c=>c&&typeof c==='object'&&sD(c.k)?Object.assign({},c,{s:sT(c.s)
 function schoonData(d){d=d&&typeof d==='object'?d:{};const plan={};
  for(const k in d.plan||{})if(sD(k)&&Array.isArray(d.plan[k]))plan[k]=d.plan[k].filter(x=>x&&sT(x.s)&&sT(x.e)).map(x=>({s:x.s,e:x.e,t:String(x.t||'').slice(0,120),l:String(x.l||'').slice(0,60)}));
  const rows=(Array.isArray(d.rows)?d.rows:[]).filter(r=>r&&sD(r.k)).map(r=>{const c=r.c||{},n=v=>v===null||v===undefined?null:sN(v);
-  return{k:r.k,s:sT(r.s),e:sT(r.e),p:sN(r.p),t:sN(r.t),x:sN(r.x),dd:!!r.dd,fd:!!r.fd,vrij:!!r.vrij,ziek:!!r.ziek,off:!!r.off,c:{sub:sN(c.sub),tot:sN(c.tot),s:n(c.s),e:n(c.e),p:sN(c.p),t:sN(c.t)},bz:String(r.bz||'').slice(0,1000)}});
+  return{k:r.k,s:sT(r.s),e:sT(r.e),p:sN(r.p),t:sN(r.t),x:sN(r.x),dd:!!r.dd,fd:!!r.fd,vrij:!!r.vrij,ziek:!!r.ziek,off:!!r.off,c:{sub:sN(c.sub),tot:sN(c.tot),s:n(c.s),e:n(c.e),p:sN(c.p),t:sN(c.t)},ul:!!r.ul,bz:String(r.bz||'').slice(0,1000)}});
  return{v:sN(d.v),naam:String(d.naam||'').slice(0,80),per:String(d.per||'').slice(0,7),deduct:!!d.deduct,at:sN(d.at),rows,plan}}
 const errTxt=e=>{const m=String(e&&e.message||'');return m&&!/fetch|network|load/i.test(m)?m.slice(0,200):'Geen verbinding. Heb je internet?'};
 
@@ -436,7 +438,7 @@ const kanActie=()=>IK&&IK.aan&&IK.rol!=='kijk';
 function toast(h,ms){const t=$('#toast');t.innerHTML=h;t.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>t.hidden=true,ms||4200)}
 const magPlan=()=>IK&&(IK.rol==='beh'||(IK.deel||[]).includes('plan'));
 const NAV=()=>[['beo','Beoordelen','check']].concat(magPlan()?[['prod','Overzicht','chart']]:[],[['coll',"Collega's",'ppl']],IK&&IK.rol==='beh'?[['beheer','Beheer','shield']]:[]);
-function go(v,arg){V=v;if(v==='beo'){AFW=null;sel=arg||null;if(arg)gezien(arg)}if(v==='coll'){if((arg||null)!==coll)ctab='over';coll=arg||null}render();scrollTo(0,0)}
+function go(v,arg){V=v;ALK=0;if(v==='beo'){AFW=null;sel=arg||null;if(arg)gezien(arg)}if(v==='coll'){if((arg||null)!==coll)ctab='over';coll=arg||null}render();scrollTo(0,0)}
 function gezien(id){const x=items().find(y=>y.id===id);if(x&&x.nP){x.nP=false;post('pl/p/actie',{id,gezien:1}).catch(()=>{})}}
 // tekenen zonder de plek, de cursor en getypte tekst kwijt te raken
 function render(){if(!IK)return;
@@ -459,14 +461,29 @@ const dagen=n=>n+(n===1?' dag':' dagen');
 // ===================== beoordelen =====================
 const duur=u=>u<1?Math.round(u*60)+' min':r2(u).toLocaleString('nl-NL')+' uur';
 // wat valt op aan de ingediende uren: verschil met de planning, of een lange dag zonder pauze
-function valtOp(x){const uit={d:{},n:0,plan:false,b:null};if(!x.open)return uit;const b=magPlan()?bron(x.m,x.per):null;uit.plan=!!(b&&Object.keys(b.plan).length);uit.b=b;
- for(const r of regels(x)){if(!r.gewerkt)continue;const l=[];
-  if(uit.plan)dagVan(b,r.k).af.filter(a=>a.type!=='gat').forEach(a=>l.push({t:a.kant==='dag'?'Niet gepland':duur(a.u)+' '+(a.type==='extra'?(a.kant==='begin'?'eerder begonnen':'langer door'):(a.kant==='begin'?'later begonnen':'eerder gestopt')),open:!a.st}));
+function valtOp(x){const uit={d:{},n:0,t:0,plan:false,b:null};if(!x.open)return uit;const b=magPlan()?bron(x.m,x.per):null;uit.plan=!!(b&&Object.keys(b.plan).length);uit.b=b;
+ for(const r of regels(x)){
+  // wel ingepland, maar niets ingevuld
+  if(!r.r&&uit.plan&&(b.plan[r.k]||[]).length){uit.d[r.k]=[{t:'Wel ingepland, niets ingevuld',open:true}];uit.n++;continue}
+  if(!r.gewerkt)continue;const l=[];
+  if(uit.plan)dagVan(b,r.k).af.filter(a=>a.type!=='gat'&&(a.kant==='dag'||a.u*60>inst().marge)).forEach(a=>l.push({t:a.kant==='dag'?'Niet gepland':duur(a.u)+' '+(a.type==='extra'?(a.kant==='begin'?'eerder begonnen':'langer door'):(a.kant==='begin'?'later begonnen':'eerder gestopt')),open:!a.st}));
   if(!r.r.p&&r.c.tot>5.5)l.push({t:'Geen pauze',open:!r.cor});
+  // de collega gaf er zelf uitleg bij: dan is de dag toegelicht
+  if(l.length&&r.org&&r.org.ul&&l.some(y=>y.open)){uit.t++;if(inst().toel)l.forEach(y=>{y.open=false})}
   if(l.length){uit.d[r.k]=l;if(l.some(y=>y.open))uit.n++}}
  return uit}
+// een maand klopt als er een planning is om mee te vergelijken en er niets meer openstaat
+const klopt=x=>{if(!x.open||x.st!=='wacht')return false;const o=valtOp(x);return o.plan&&!o.n};
+let ALK=0;
+function kloptBlok(doen){if(!magPlan()||!kanActie()||!doen.length)return '';const l=doen.filter(klopt);
+ return `<div class="kl">${l.length?`<b>${l.length===1?'1 maand klopt':l.length+' maanden kloppen'}</b><button class="btn ghost" id="alk">${IC.check}${ALK===l.length?'Klik nog eens om goed te keuren':l.length===1?'Deze goedkeuren':'Alle '+l.length+' goedkeuren'}</button>`:'<b>Geen maand klopt helemaal</b>'}
+ <details id="dklopt"><summary>Wanneer klopt een maand?</summary><label class="f">Verschil met de planning<select class="t" id="marge">${[15,30,45,60].map(m=>`<option value="${m}" ${inst().marge===m?'selected':''}>Tot ${m===60?'een uur':m===15?'een kwartier':m+' minuten'} is goed</option>`).join('')}</select></label><label class="chk"><input type="checkbox" id="toel" ${inst().toel?'checked':''}>Een dag met uitleg van de collega is ook goed</label><p class="hint" style="margin:0">Dit geldt alleen voor jou. Zonder planning kijk je een maand altijd zelf na.</p></details></div>`}
+async function keurAlles(ids){verstuurWachtrij();const l=ids.map(id=>items().find(x=>x.id===id)).filter(x=>x&&klopt(x));let ok=0;const mis=[];
+ for(const x of l){try{await post('pl/p/actie',{id:x.id,st:'ok',v:x.v});ok++}catch(e){mis.push(x.naam)}}
+ sel=null;await haal(true);LSIG='';render();
+ toast(`${mis.length?IC.info:IC.check}<span><b>${ok===1?'1 maand is':ok+' maanden zijn'} goedgekeurd.</b>${mis.length?`<br>Niet gelukt: ${esc(mis.join(', '))}. Bekijk die apart.`:''}</span>`,8000)}
 function lijstRij(x,doen){const o=doen&&x.open?valtOp(x):null,T=x.open?totaal(regels(x)):null;
- const p=!doen?pill(x.st):!x.open?'<span class="pill grijs">Niet te openen</span>':x.st==='vraag'?'<span class="pill wacht">Heeft geantwoord</span>':o.n?`<span class="pill wacht">${dagen(o.n)} ${o.n===1?'valt':'vallen'} op</span>`:`<span class="pill ok">${o.plan?'Klopt met planning':'Niets bijzonders'}</span>`;
+ const p=!doen?pill(x.st):!x.open?'<span class="pill grijs">Niet te openen</span>':x.st==='vraag'?'<span class="pill wacht">Heeft geantwoord</span>':o.n?`<span class="pill wacht">${dagen(o.n)} ${o.n===1?'valt':'vallen'} op</span>${o.t?` <span class="pill grijs">${o.t} toegelicht</span>`:''}`:`<span class="pill ok">${o.plan?'Klopt met planning':'Niets bijzonders'}</span>`;
  return `<button class="lr${x.id===sel?' on':''}" data-open="${x.id}"${x.id===sel?' aria-current="true"':''}>${av(x)}<span><b>${esc(x.naam)}</b><small>${esc(perNaam(x.per))}${T?' · '+nl(T.F)+' uur':''}</small>${p}</span></button>`}
 function beoV(){const doen=teDoen().sort((a,b)=>a.per.localeCompare(b.per)||a.naam.localeCompare(b.naam)),wacht=items().filter(x=>x.st==='vraag'&&!isDoen(x)),klaar=items().filter(x=>x.st==='ok'||x.st==='no').sort((a,b)=>b.u-a.u);
  const gekozen=items().some(x=>x.id===sel);if(!gekozen)sel=null;
@@ -475,16 +492,16 @@ function beoV(){const doen=teDoen().sort((a,b)=>a.per.localeCompare(b.per)||a.na
  const x=items().find(y=>y.id===sel),mnd=MND||vorigeMaand(),in_=new Set(items().filter(y=>y.per===mnd).map(y=>y.m)),niet=(DATA.dir||[]).filter(d=>!in_.has(d.m)),mail=niet.filter(d=>d.m!==IK.m).length;
  const kl2=ALLES?klaar:klaar.slice(0,8);
  return `<div class="beo${x&&smal?' open':''}"><section class="lijst" aria-label="Ingediende uren"><div class="kopl"><h1>Beoordelen</h1><p>${doen.length?'Nog '+doen.length+' te gaan':'Alles is beoordeeld'}</p></div>
- ${doen.map(y=>lijstRij(y,1)).join('')}${wacht.length?`<h2>Wacht op antwoord</h2>${wacht.map(y=>lijstRij(y)).join('')}`:''}${klaar.length?`<h2>Beoordeeld</h2>${kl2.map(y=>lijstRij(y)).join('')}${klaar.length>kl2.length?`<div style="padding:.6rem 1.25rem"><button class="btn ghost sm" id="alles">Toon alle ${klaar.length}</button></div>`:''}`:''}
+ ${kloptBlok(doen)} ${doen.map(y=>lijstRij(y,1)).join('')}${wacht.length?`<h2>Wacht op antwoord</h2>${wacht.map(y=>lijstRij(y)).join('')}`:''}${klaar.length?`<h2>Beoordeeld</h2>${kl2.map(y=>lijstRij(y)).join('')}${klaar.length>kl2.length?`<div style="padding:.6rem 1.25rem"><button class="btn ghost sm" id="alles">Toon alle ${klaar.length}</button></div>`:''}`:''}
  <div class="nogn"><h2>Nog niet ingediend</h2><div class="mk"><button class="rond" data-mnd="-1" aria-label="Vorige maand">${IC.back}</button><span>${esc(perNaam(mnd))}</span><button class="rond" data-mnd="1" aria-label="Volgende maand">${IC.verder}</button></div>
- ${niet.length?`<ul>${niet.map(d=>`<li>${esc(mailNaam(d.mail))}${d.m===IK.m?' (jij)':d.pub?'':' (app nog niet bijgewerkt)'}</li>`).join('')}</ul>${kanActie()&&mail?`<button class="btn ghost" id="her" ${HER===mnd+'!'?'disabled':''}>${HER===mnd+'!'?'Herinnering verstuurd':HER===mnd?'Klik nog eens om '+mail+(mail===1?' collega':" collega's")+' te mailen':'Stuur herinnering'}</button>`:''}<p class="hint" style="margin:0">Wie de Excel zelf mailt, staat hier ook.</p>`:'<p class="hint" style="margin:0">Iedereen heeft ingediend.</p>'}</div></section>
+ ${IK.her&&IK.aan?'<p class="hint" style="margin:0">Collega\'s krijgen vanzelf een herinnering over vorige maand.</p>':''}${niet.length?`<ul>${niet.map(d=>`<li>${esc(mailNaam(d.mail))}${d.m===IK.m?' (jij)':d.pub?'':' (app nog niet bijgewerkt)'}</li>`).join('')}</ul>${kanActie()&&mail?`<button class="btn ghost" id="her" ${HER===mnd+'!'?'disabled':''}>${HER===mnd+'!'?'Herinnering verstuurd':HER===mnd?'Klik nog eens om '+mail+(mail===1?' collega':" collega's")+' te mailen':'Stuur herinnering'}</button>`:''}<p class="hint" style="margin:0">Wie de Excel zelf mailt, staat hier ook.</p>`:'<p class="hint" style="margin:0">Iedereen heeft ingediend.</p>'}</div></section>
  <section class="det" aria-label="Uren bekijken">${x?detail(x):`<div class="vw"><p class="empty">${items().length?'Kies links een collega.':'Er zijn nog geen uren ingediend.'}</p></div>`}</section></div>`}
 
 function detail(x){const kan=kanActie(),dis=kan?'':` disabled title="${IK.rol==='kijk'?'Als meekijker kun je alleen kijken':'Kan nog niet in de proefmodus'}"`,open=x.st==='wacht'||x.st==='vraag',o=valtOp(x),T=x.open?totaal(regels(x)):null,rest=teDoen().filter(y=>y.id!==x.id).length;
  const kern=!x.open?`<div class="note">${IC.info}<span>Deze uren kun je niet openen. Ze zijn ingediend voordat jij toegang had, of met een eerder sleutelwoord. Vraag ${esc(vn(x))} om ze opnieuw te versturen vanuit de app.</span></div>`
   :x.st==='vraag'&&!isDoen(x)?''
-  :o.n?`<div class="note">${IC.info}<span>${dagen(o.n)} ${o.n===1?'valt':'vallen'} op: ${Object.keys(o.d).filter(k=>o.d[k].some(y=>y.open)).slice(0,4).map(k=>esc(dg(k,{weekday:'short',day:'numeric'})+': '+o.d[k].filter(y=>y.open).map(y=>y.t.toLowerCase()).join(', '))).join('; ')}${o.n>4?' en meer':''}.</span></div>`
-  :`<div class="good">${IC.check}<span>${o.plan?'Alle dagen kloppen met de planning.':'Er valt niets op. Er is geen planning om mee te vergelijken.'}</span></div>`;
+  :o.n?`<div class="note">${IC.info}<span>${dagen(o.n)} ${o.n===1?'valt':'vallen'} op: ${Object.keys(o.d).filter(k=>o.d[k].some(y=>y.open)).slice(0,4).map(k=>esc(dg(k,{weekday:'short',day:'numeric'})+': '+o.d[k].filter(y=>y.open).map(y=>y.t.toLowerCase()).join(', '))).join('; ')}${o.n>4?' en meer':''}.${o.t?` ${esc(vn(x))} gaf bij ${o.t===1?'1 dag':o.t+' dagen'} uitleg.`:''}</span></div>`
+  :`<div class="good">${IC.check}<span>${o.plan?(Object.keys(o.d).length?'Niets staat meer open. Wat afweek is toegelicht of al bekeken.':'Alle dagen kloppen met de planning.'):'Er valt niets op. Er is geen planning om mee te vergelijken.'}</span></div>`;
  const voet=AFW&&AFW.id===x.id&&open?`<form id="af" style="display:grid;gap:.7rem"><label class="f">Waarom wijs je deze uren af? ${esc(vn(x))} leest dit.<input class="t" id="red" value="${esc(AFW.t)}" maxlength="500" autocomplete="off"></label><div class="lgerr" id="afe" role="alert"></div><div class="act"><button class="btn" type="submit">Afwijzen en terugsturen</button><button class="btn ghost" type="button" id="afx">Annuleren</button></div></form>`
   :open?`<div class="act"><button class="btn" data-ok${dis}>${IC.check}<span>Goedkeuren${rest?'<span class="txt"> en volgende</span>':''}</span></button><button class="btn ghost" data-no${dis}>Afwijzen</button>${x.open?`<button class="btn ghost" data-xl aria-label="Excel maken">${IC.xls}<span class="txt">Excel</span></button>`:''}<span class="r">${teDoen().length?'Nog '+teDoen().length+' te beoordelen':''}</span></div>`
   :`<div class="act"><b>${x.st==='ok'?'Goedgekeurd':'Afgewezen'}</b><button class="btn ghost" data-terug${dis}>Terugdraaien</button>${x.open?`<button class="btn ghost" data-xl aria-label="Excel maken">${IC.xls}<span class="txt">Excel</span></button>`:''}${rest?`<button class="btn" data-volg style="margin-left:auto">Volgende collega</button>`:''}</div>`;
@@ -506,15 +523,17 @@ function urenTabel(x,o){const rs=regels(x),T=totaal(rs),kan=kanActie(),wks=[...n
  if(!wks.includes(WKK[x.id])){const k=Object.keys(o.d).sort().find(k=>o.d[k].some(y=>y.open));WKK[x.id]=k?wkNr(k):wks.find(vol)||wks[0]}
  const wk=WKK[x.id],i=wks.indexOf(wk),zie=MAANDV?rs:rs.filter(r=>wkNr(r.k)===wk),S=totaal(zie),kol=o.plan;
  const rij=r=>{const we=[0,6].includes(new Date(r.k+'T12:00:00').getDay()),cb=kan&&!(we&&!r.r)?`<button class="edit" data-cor="${r.k}" aria-label="${dg(r.k)} corrigeren" title="Corrigeren">${IC.pen}</button>`:'',v=o.d[r.k]||[],op=v.some(y=>y.open);
-  const bl=kol&&o.b.plan[r.k]||[],pt=bl.length?bl.map(b=>b.s).sort()[0]+' – '+bl.map(b=>b.e).sort().pop():'',pl=kol?`<td class="br">${pt?`<button class="plb" data-pdag="${x.m}|${r.k}" title="Bekijk de planning van deze dag">${esc(pt)}</button>`:''}</td>`:'';
-  if(!r.r)return we&&!pt?'':`<tr class="we"><td>${dg(r.k,{weekday:'short',day:'numeric'})}</td>${pl}<td colspan="5">Niets ingevuld</td><td class="bz"></td><td class="c pe">${cb}</td></tr>`;
-  if(r.r.vrij||r.r.ziek||r.r.fd||r.r.off)return `<tr class="vrij"><td>${dg(r.k,{weekday:'short',day:'numeric'})}</td>${pl}<td colspan="3">${r.r.ziek?'Ziek':r.r.fd?'Feestdag':r.r.vrij?'Vrij':'Niet gewerkt'}</td><td class="r tt">${r.c&&r.c.tot?nl(r.c.tot):''}</td><td class="br"></td><td class="bz">${esc(r.bz)}</td><td class="c pe">${cb}</td></tr>`;
+  // waar de collega op ingepland stond: per blok de opdracht, met tijd en plaats
+  const bl=(kol&&o.b.plan[r.k]||[]).slice().sort((a,b)=>a.s.localeCompare(b.s)),pt=bl.length,pl=kol?`<td class="ip">${pt?`<button class="plb" data-pdag="${x.m}|${r.k}" title="Bekijk deze dag">${bl.map(b=>`<span>${esc(b.t||'Zonder omschrijving')}</span><small>${esc(b.s)} – ${esc(b.e)}${b.l?', '+esc(b.l):''}</small>`).join('')}</button>`:'<small>Niets ingepland</small>'}</td>`:'';
+  const vl=v.map(y=>`<span class="vo${y.open?'':' oud'}">${esc(y.t)}</span>`).join('')+(r.bz?`<span class="bz">${esc(r.bz)}</span>`:'');
+  if(!r.r)return we&&!pt?'':`<tr class="${op?'op':'we'}"><td>${dg(r.k,{weekday:'short',day:'numeric'})}</td>${pl}<td class="iv" colspan="5">${op?vl:'Niets ingevuld'}</td><td class="c pe">${cb}</td></tr>`;
+  if(r.r.vrij||r.r.ziek||r.r.fd||r.r.off)return `<tr class="vrij"><td>${dg(r.k,{weekday:'short',day:'numeric'})}</td>${pl}<td class="iv" colspan="3">${r.r.ziek?'Ziek':r.r.fd?'Feestdag':r.r.vrij?'Vrij':'Niet gewerkt'}${vl}</td><td class="r tt">${r.c&&r.c.tot?nl(r.c.tot):''}</td><td class="br"></td><td class="c pe">${cb}</td></tr>`;
   const was=r.cor&&r.org&&r.org.s?`<span class="was">${esc(r.org.s)} – ${esc(r.org.e)}</span>`:'',w2=f=>r.cor&&r.org&&+(r.org[f]||0)!==+(r.cor[f]||0)?`<span class="was">${nl(f==='p'?(+r.org.p||0)/60:+r.org.t||0)}</span>`:'';
-  return `<tr class="${op?'op':''}"><td><b>${dg(r.k,{weekday:'short',day:'numeric'})}</b></td>${pl}<td>${was}${op?'<b>':''}${esc(r.r.s||'')} – ${esc(r.r.e||'')}${op?'</b>':''}<span class="mob">Pauze ${nl(r.c.p)}${r.c.t?', reistijd '+nl(r.c.t):''}</span></td><td class="r br">${w2('p')}${nl(r.c.p)}</td><td class="r br">${w2('t')}${r.c.t?nl(r.c.t):''}</td><td class="r tt"><b>${nl(r.c.tot)}</b></td><td class="r br">${r.J===null?'':sg(r.J)}</td><td class="bz">${v.map(y=>`<span class="vo${y.open?'':' oud'}">${esc(y.t)}</span>`).join('')}${esc(r.bz)}</td><td class="c pe">${cb}</td></tr>`};
+  return `<tr class="${op?'op':''}"><td><b>${dg(r.k,{weekday:'short',day:'numeric'})}</b></td>${pl}<td class="iv">${was}${op?'<b>':''}${esc(r.r.s||'')} – ${esc(r.r.e||'')}${op?'</b>':''}<span class="mob">Pauze ${nl(r.c.p)}${r.c.t?', reistijd '+nl(r.c.t):''}</span>${vl}</td><td class="r br">${w2('p')}${nl(r.c.p)}</td><td class="r br">${w2('t')}${r.c.t?nl(r.c.t):''}</td><td class="r tt"><b>${nl(r.c.tot)}</b></td><td class="r br">${r.J===null?'':sg(r.J)}</td><td class="c pe">${cb}</td></tr>`};
  const nC=Object.keys(x.cor).length;
  return `<section class="card"><div class="kop"><div><h2>${MAANDV?'Hele maand':'Week '+wk}</h2></div>${MAANDV?'':`<div class="act" style="gap:.4rem"><button class="rond" data-wk="${wks[i-1]||''}" aria-label="Vorige week" ${i<1?'disabled':''}>${IC.back}</button><button class="rond" data-wk="${wks[i+1]||''}" aria-label="Volgende week" ${i>=wks.length-1?'disabled':''}>${IC.verder}</button></div>`}<button class="btn ghost sm" id="mv">${MAANDV?'Per week':'Hele maand'}</button></div>
- <div class="scroll" tabindex="0" role="region" aria-label="Dagen"><table class="t2 dagen"><thead><tr><th>Dag</th>${kol?'<th>Planning</th>':''}<th>Ingevuld</th><th class="r">Pauze</th><th class="r">Reistijd</th><th class="r">Totaal</th><th class="r">Over/min</th><th>Opmerking</th><th></th></tr></thead><tbody>${zie.map(rij).join('')}
- <tr class="som"><td>${MAANDV?'Maand':'Week'}</td>${kol?'<td class="br"></td>':''}<td></td><td class="r br">${nl(S.P)}</td><td class="r br">${nl(S.G)}</td><td class="r tt">${nl(S.F)}</td><td class="r br">${sg(S.J)}</td><td class="br"></td><td class="br"></td></tr></tbody></table></div>
+ <div class="scroll" tabindex="0" role="region" aria-label="Dagen"><table class="t2 dagen"><thead><tr><th>Dag</th>${kol?'<th>Ingepland op</th>':''}<th>Ingevuld</th><th class="r">Pauze</th><th class="r">Reistijd</th><th class="r">Totaal</th><th class="r">Over/min</th><th></th></tr></thead><tbody>${zie.map(rij).join('')}
+ <tr class="som"><td>${MAANDV?'Maand':'Week'}</td>${kol?'<td class="br"></td>':''}<td></td><td class="r br">${nl(S.P)}</td><td class="r br">${nl(S.G)}</td><td class="r tt">${nl(S.F)}</td><td class="r br">${sg(S.J)}</td><td class="br"></td></tr></tbody></table></div>
  <div class="stats"><span>Hele maand: werkuren <b>${nl(T.F)}</b></span><span>Reistijd <b>${nl(T.G)}</b></span><span>Over/min <b>${sg(T.J)}</b></span><span>Correcties <b>${nC}</b></span></div></section>`}
 
 // ===================== acties (met 10 seconden om ongedaan te maken) =====================
@@ -623,7 +642,7 @@ async function postB(pad,b){try{return await post(pad,Object.assign({},b,BHW?{wa
 function beheerV(){if(BHS!==null)return `<h1>Beheer</h1><section class="card" style="max-width:28rem"><p class="hint" style="margin:0 0 .8rem">Vul het beheerwachtwoord in. Het is hetzelfde als bij Beheer in de app.</p><form id="bhwf"><label class="f">Beheerwachtwoord<input class="t" type="password" id="bhww" autocomplete="current-password" required></label><div class="lgerr" role="alert" style="margin:.8rem 0">${esc(BHS)}</div><button class="btn">Verder</button></form></section>`;
  if(!BH){postB('pl/p/beheer').then(j=>{BH=j;render()}).catch(e=>{if(BHS===null)toast(`${IC.info}<span>${esc(errTxt(e))}</span>`)});return '<h1>Beheer</h1><p class="empty">Ophalen…</p>'}
  return `<header class="kop"><div><h1>Beheer</h1><p>Wie mag erbij, en wat mag diegene zien</p></div></header><section class="card"><div class="swr"><div><h2 style="margin:0 0 .2rem">Planneromgeving in gebruik</h2><p class="hint" style="margin:0;max-width:60ch">${BH.aan?'<b>Aan.</b> Goedkeuren, vragen en correcties gaan naar de app van de collega. De Excel-mail blijft ook gaan, als vangnet.':'<b>Uit (meeloopmodus).</b> Collega\'s versturen hun uren zoals altijd per mail; de app stuurt ze op de achtergrond ook hierheen. Collega\'s merken niets.'}</p></div>
-  <button class="tgl" id="instel" role="switch" aria-checked="${BH.aan}" aria-label="Planneromgeving in gebruik"></button></div></section>
+  <button class="tgl" id="instel" role="switch" aria-checked="${BH.aan}" aria-label="Planneromgeving in gebruik"></button></div><div class="swr" style="border-top:1px solid var(--line);margin-top:1rem;padding-top:1rem"><div><h2 style="margin:0 0 .2rem">Vanzelf herinneren</h2><p class="hint" style="margin:0;max-width:60ch">Wie de uren van vorige maand nog niet heeft verstuurd, krijgt vanaf de 2e van de maand een mail. Op werkdagen, om de paar dagen en hooguit drie keer.${BH.aan?'':' Werkt zodra de planneromgeving in gebruik is.'}</p></div><button class="tgl" id="hertgl" role="switch" aria-checked="${!!BH.her}" aria-label="Vanzelf herinneren"></button></div></section>
  <section class="card"><div class="h2">Wie mag in de planneromgeving <button class="btn r" id="bhNieuw">+ Persoon toevoegen</button></div>
  <div class="scroll"><table class="t2 wie"><thead><tr><th>Wie</th><th>Niveau</th><th>Ziet collega's</th><th>Mag zien</th><th>Collega's toevoegen</th><th></th></tr></thead><tbody>
  ${BH.planners.map((p,i)=>`<tr><td><span style="display:flex;align-items:center;gap:.45rem"><span class="av s">${esc(ini(p.naam))}</span><span><b>${esc(p.naam)}</b>${p.ik?' (jij)':''}<br><small style="color:var(--muted)">${esc(p.mail)}, ${p.actief?'actief':'nog niet ingelogd'}</small></span></span></td>
@@ -664,7 +683,7 @@ const CATS={train:{l:'Training',kl:'#2E8B3E',prod:true},exam:{l:'Examen of toets
 const VAST=['gat','buiten','gatok'];
 const REG0=[['examen, toets, cbr','exam'],['training, code 95, praktijk, theorie, rijles, les','train'],['kantoor, administratie','kant'],['bijscholing, cursus','bijs'],['wrm','wrm'],['overleg, teamdag, vergadering','overl']];
 let PPER=null,PWK='maand',PREIS=false,PSRT='laag',PDF=null,PTOON=false;
-const inst=()=>Object.assign({norm:75,prod:{},regels:[]},IK&&IK.instel||{});
+const inst=()=>Object.assign({norm:75,prod:{},regels:[],marge:15,toel:false},IK&&IK.instel||{});
 const NORMV=()=>inst().norm;
 function catProd(c){const p=inst().prod;return c in p&&!VAST.includes(c)?!!p[c]:CATS[c].prod}
 const woord=t=>new RegExp('(^|[^a-z\u00e0-\u00ff0-9])'+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
@@ -825,6 +844,8 @@ function bind(){prodBind();if($('#colNieuw'))$('#colNieuw').onclick=colNieuw;
  $$('[data-ctab]').forEach(b=>b.onclick=()=>{ctab=b.dataset.ctab;render()});
  const x=V==='beo'?items().find(y=>y.id===sel):null,kl=(s,f)=>$$(s).forEach(b=>b.onclick=()=>f(b));
  kl('#alles',()=>{ALLES=true;render()});kl('[data-mnd]',b=>{MND=schuif(MND||vorigeMaand(),+b.dataset.mnd);HER='';render()});
+ if($('#alk'))$('#alk').onclick=()=>{const l=teDoen().filter(klopt);if(ALK!==l.length){ALK=l.length;render();return}ALK=0;$('#alk').disabled=true;keurAlles(l.map(x=>x.id))};
+ if($('#marge')){$('#marge').onchange=()=>{ALK=0;pInstel({marge:+$('#marge').value})};$('#toel').onchange=()=>{ALK=0;pInstel({toel:$('#toel').checked})}}
  kl('#her',async b=>{const mnd=MND||vorigeMaand();if(HER!==mnd){HER=mnd;render();return}b.disabled=true;
   const in_=new Set(items().filter(y=>y.per===mnd).map(y=>y.m)),ms=DATA.dir.filter(d=>!in_.has(d.m)&&d.m!==IK.m).map(d=>d.m);
   try{const j=await post('pl/p/herinner',{per:mnd,ms});HER=mnd+'!';render();toast(`${IC.check}<span>${j.verstuurd===1?'1 herinnering verstuurd.':j.verstuurd+' herinneringen verstuurd.'}${j.al?` ${j.al} ${j.al===1?'kreeg':'kregen'} er de afgelopen 3 dagen al een.`:''}${j.mis?` ${j.mis} niet gelukt.`:''}</span>`,7000)}catch(e){HER='';render();toast(`${IC.info}<span>${esc(errTxt(e))}</span>`,6000)}});
@@ -844,6 +865,7 @@ function bind(){prodBind();if($('#colNieuw'))$('#colNieuw').onclick=colNieuw;
  const bw=$('#bhwf');if(bw){if(document.activeElement===document.body)$('#bhww').focus();bw.onsubmit=e=>{e.preventDefault();BHW=$('#bhww').value;BHS=null;BH=null;render()}}
  const ins=$('#instel');if(ins)ins.onclick=async()=>{const aan=!BH.aan;if(aan&&ins.dataset.z!=='1'){ins.dataset.z='1';toast(`${IC.info}<span><b>Weet je het zeker?</b><br>Vanaf nu zien collega's goedkeuringen, vragen en correcties in hun app. Klik nog een keer om aan te zetten.</span>`,7000);return}
   try{await postB('pl/p/beheer/instel',{aan});BH=null;IK.aan=aan;render();toast(`${IC.check}<span>Planneromgeving ${aan?'<b>aan</b>':'<b>uit</b> (meeloopmodus)'}.</span>`)}catch(e){toast(`${IC.info}<span>${esc(errTxt(e))}</span>`)}};
+ const ht=$('#hertgl');if(ht)ht.onclick=async()=>{const her=!BH.her;ht.disabled=true;try{await postB('pl/p/beheer/instel',{her});BH=null;IK.her=her;render();toast(`${IC.check}<span>Vanzelf herinneren staat ${her?'aan':'uit'}.</span>`)}catch(e){ht.disabled=false;toast(`${IC.info}<span>${esc(errTxt(e))}</span>`)}};
  $$('[data-rol]').forEach(s=>s.onchange=()=>bhZet(BH.planners[+s.dataset.rol],{rol:s.value}));
  $$('[data-mag]').forEach(c=>c.onchange=()=>{const p=BH.planners[+c.dataset.mag];bhZet(p,{mag:c.checked},c.checked?p.naam+' mag nu collega\'s toevoegen.':p.naam+' mag geen collega\'s meer toevoegen.')});
  $$('[data-zicht]').forEach(b=>b.onclick=()=>zichtKies(+b.dataset.zicht));
