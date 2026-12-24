@@ -69,7 +69,7 @@ input[type=range]{accent-color:var(--action);width:100%}
 .lg-l .badge{width:clamp(7rem,13vw,10rem);background:#fff;border-radius:2rem;padding:.9rem;box-shadow:0 18px 40px rgba(0,0,0,.18)}
 .lg-l h1{font-size:clamp(1.9rem,3.2vw,2.9rem);line-height:1.05}.lg-l .hand{font:700 clamp(1.6rem,2.4vw,2.1rem)/1 var(--hand)}
 .lg-l p{margin:0;max-width:38ch;font-size:1rem}
-.lg-r{display:grid;place-items:center;padding:2rem 1.2rem}
+.lg-r{display:grid;place-items:center;align-content:center;padding:2rem 1.2rem}
 .lg-card{width:100%;max-width:24rem;display:grid;gap:1.2rem}.lg-card .head{display:flex;align-items:center;gap:.7rem}
 .steps{display:flex;gap:.4rem}.steps i{height:4px;flex:1;border-radius:2px;background:var(--line)}.steps i.on{background:var(--action)}
 .stack{display:grid}.stack>div{grid-area:1/1;display:grid;gap:.9rem;align-content:start}.stack>div.off{visibility:hidden;opacity:0}
@@ -132,11 +132,25 @@ table.t2 td{padding:.65rem .5rem;border-top:1px solid var(--line)}table.t2 tbody
 table.t2 .r{text-align:right;white-space:nowrap}table.t2 .c{text-align:center}
 .dagen{min-width:41rem}.dagen td,.dagen th{padding-left:.4rem!important;padding-right:.4rem!important}.dagen td{white-space:nowrap}.dagen .ip{white-space:normal;min-width:11rem}.dagen .iv{white-space:normal;min-width:8rem}.dagen .bz{display:block;color:var(--muted);font-size:.875rem;overflow-wrap:anywhere}.mob{display:none}.dagen .vo{display:block;color:var(--sun-ink);font-weight:600}.dagen .vo.oud{color:var(--muted);font-weight:400}
 .dagen tr.op td{background:var(--sun)}.dagen tr.we td,.dagen tr.vrij td{color:var(--muted)}
+@media(hover:hover){.dagen tbody tr:not(.som):hover,.dagen tbody tr:not(.som):hover td,.vdt tbody tr:not(.tot):hover td{background:light-dark(#CFE0FB,#2B4474)}.dagen tbody tr:not(.som):hover td:first-child,.vdt tbody tr:not(.tot):hover td:first-child{box-shadow:inset 4px 0 0 var(--blue)}.dagen tbody tr:hover td,.dagen tbody tr:hover small,.dagen tbody tr:hover .bz{color:var(--fg)}}
 .dagen tr.som td{font-weight:700;border-top:2px solid var(--edge)}
 .dagen .plb{border:0;background:none;padding:.15rem 0;text-align:left;display:block;overflow-wrap:anywhere}.dagen .plb span{display:block;font-weight:600}.dagen .plb:hover span{text-decoration:underline}.dagen .ip small{display:block;color:var(--muted);font-size:.8125rem}.dagen .plb small+span{margin-top:.35rem}
 .was{display:block;font-size:.8125rem;color:var(--muted);text-decoration:line-through}
 .edit{border:0;background:transparent;border-radius:var(--r1);width:2.5rem;height:2.5rem;margin:-.4rem 0;display:inline-grid;place-items:center;color:var(--muted)}.edit:hover{background:var(--fld);color:var(--fg)}.edit svg{width:1.1rem;height:1.1rem}
 .stats{display:flex;flex-wrap:wrap;gap:.4rem 1.8rem;border-top:1px solid var(--line);margin-top:.4rem;padding-top:.9rem;color:var(--muted)}.stats b{color:var(--fg);font-variant-numeric:tabular-nums}
+.dk{border:1px solid transparent;background:none;border-radius:.5rem;padding:.3rem .45rem;margin:0 -.45rem;min-height:2.25rem;font:inherit;color:inherit;cursor:pointer;white-space:nowrap;text-align:left}.dk:hover{border-color:var(--edge);background:var(--surface)}.dk[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#10131A)}
+.dsb{display:flex;flex-wrap:wrap;gap:.5rem .8rem;align-items:center;padding-bottom:.7rem;margin-bottom:.7rem;border-bottom:1px solid var(--line)}.dsb>span{color:var(--muted);flex:1 1 8rem}
+.dp{display:block;font-size:.875rem;margin-top:.2rem;padding-left:.6rem;border-left:3px solid var(--blue);overflow-wrap:anywhere}.dp.ant{border-color:var(--ok)}.dp.hint{border-color:transparent}
+.msg .da,.msg .dd{display:block}.msg .dd{margin-top:.45rem;padding-top:.45rem;border-top:1px solid var(--edge)}.msg .dd:first-child{margin-top:0;padding-top:0;border-top:0}.msg .dd>*{display:block}.msg q{color:var(--muted);font-size:.875rem}
+.mbox.dvm{max-width:40rem;max-height:calc(100dvh - 2rem);overflow-y:auto}.dvl{display:grid;gap:.9rem}.dvk{display:flex;flex-wrap:wrap;gap:.1rem .7rem;align-items:center;margin-bottom:.25rem}.dvk small{color:var(--muted);flex:1}.dvk .back{min-height:2rem;font-size:.875rem}.dvd .t{width:100%}@media(max-width:760px){.dvk b{flex:1}.dvk small{order:3;flex:1 0 100%}}
+.niet{background:var(--sun);color:var(--sun-ink);border-bottom:1px solid var(--line)}.niet.klaar{background:var(--surface);color:var(--muted)}.niet>summary{display:flex;align-items:center;gap:.6rem;min-height:2.75rem;padding:.35rem clamp(1rem,2.4vw,1.9rem);cursor:pointer;list-style:none}.niet>summary::-webkit-details-marker{display:none}.niet>summary b{white-space:nowrap;flex:none}.niet>summary svg{width:18px;height:18px;flex:none}.niet .chev{margin-left:auto;transition:transform .2s}.niet[open] .chev{transform:rotate(180deg)}
+.nt{background:var(--action);color:var(--on-action);border-radius:99px;min-width:1.6rem;padding:.15rem .45rem;text-align:center;font-weight:700;font-size:.875rem;flex:none}.niet .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.niet .nogn{background:var(--surface);color:var(--fg);border:0;margin:0;padding:.9rem clamp(1rem,2.4vw,1.9rem) 1.1rem}
+.dicht .nt,.dicht .niet .nm,.dicht .dp,.dicht .eig,.dicht .vdl small,.dicht .dsb{font-size:max(.8125rem,11px)}.dicht .niet>summary{min-height:2.2rem;padding-top:.1rem;padding-bottom:.1rem}
+#hulp{position:fixed;z-index:20;right:1.1rem;bottom:calc(var(--hb,0px) + 1rem);display:grid;gap:.7rem;justify-items:end;pointer-events:none}#hulp[hidden]{display:none}#hulp>*{pointer-events:auto}
+.hb{position:relative;width:3.4rem;height:3.4rem;border-radius:99px;border:0;background:var(--blue);color:light-dark(#fff,#10131A);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px -6px rgba(0,0,0,.5)}.hb svg{width:1.7rem;height:1.7rem}.hb:hover{filter:brightness(1.12)}.hb .n{position:absolute;top:-.25rem;right:-.25rem;background:var(--action);color:var(--on-action);border-radius:99px;min-width:1.5rem;padding:.1rem .4rem;font:700 .8125rem/1.3 var(--font);text-align:center}
+.hp{width:min(24rem,calc(100vw - 2.2rem));max-height:calc(100dvh - var(--hb,0px) - 6.6rem);overflow-y:auto;background:var(--surface);border:1px solid var(--edge);border-radius:var(--r2);box-shadow:0 18px 44px -12px rgba(0,0,0,.5);padding:1rem;display:grid;gap:.8rem}.hp .kop{display:flex;align-items:center;justify-content:space-between}.hp .rond{font-size:1.4rem;line-height:1}.hpl{display:grid;gap:1rem;max-height:18rem;overflow-y:auto}.hpl article{display:grid;gap:.45rem}.hpl article>small{color:var(--muted)}.hpl .msg.c{justify-self:end;background:var(--bluesoft)}.hpl .msg.p{justify-self:start;background:var(--fld)}.hr{display:flex;gap:.5rem}.hr .t{flex:1}#hf{display:grid;gap:.55rem;border-top:1px solid var(--line);padding-top:.8rem}#hf .tabs{justify-self:start}.hpl+#hf .t{min-height:3rem}
+#main .vw{padding-bottom:5.5rem}
+.eig{color:var(--muted);font-size:.8125rem;line-height:1.5;margin:1rem 0 0;max-width:46rem}.lijst>.eig{padding:0 1.25rem 5.5rem}.lg-r .eig{max-width:26rem;text-align:center;margin:1.2rem auto 0}
 .thread{display:grid;gap:.5rem;margin-bottom:.9rem}
 .msg{max-width:85%;padding:.6rem .85rem;border-radius:var(--r2);white-space:pre-line;overflow-wrap:anywhere}.msg.p{background:var(--bluesoft);justify-self:end}.msg.c{background:var(--fld);justify-self:start}
 .msg small{display:block;color:var(--muted);font-size:.8125rem;margin-top:.15rem}
@@ -160,12 +174,15 @@ table.t2 .r{text-align:right;white-space:nowrap}table.t2 .c{text-align:center}
 :root{--mb:13.5rem;--sw:13.5rem;--rand:color-mix(in srgb,var(--accent) 24%,var(--surface))}
 @media(max-width:1280px) and (min-width:761px){:root{--mb:6.4rem;--sw:6.4rem}}
 @media(min-width:761px){#app.on{grid-template-columns:var(--mb) minmax(0,1fr)!important}.side{width:var(--sw)}html.zmenu{--mb:max(1.4rem,20px)}html.zmenu .side{margin-left:calc(var(--mb) - var(--sw));visibility:hidden}html.zmenu #app.on{background:linear-gradient(var(--line),var(--line)) calc(var(--mb) - 1px) 0/1px 100% no-repeat,linear-gradient(var(--surface),var(--surface)) 0 0/var(--mb) 100% no-repeat}}
+.wh{display:flex;align-items:center;gap:.6rem}.wis,.wh.leeg{display:none}.wis{place-items:center;flex:none;width:2.75rem;height:2.75rem;border-radius:99px;border:1px solid var(--edge);background:var(--surface);color:var(--accent);cursor:pointer}.wis:hover{background:var(--fld)}.wis .chev{width:20px;height:20px;transition:transform .2s}
+@media(min-width:761px){html.zmenu .wis{display:grid}html.zmenu .wh.leeg{display:flex}html.kies .wis .chev{transform:rotate(180deg)}html.zmenu .beo{grid-template-columns:0 minmax(0,1fr);position:relative}html.zmenu .det{grid-column:2}html.zmenu .beo .vw{max-width:none}
+html.zmenu .lijst{display:none}html.zmenu.kies .lijst{display:block;position:absolute;z-index:7;width:20rem;height:auto;padding:.9rem 0;border:1px solid var(--edge);border-radius:var(--r2);box-shadow:0 14px 34px -8px rgba(0,0,0,.4)}html.zmenu .lijst>.kopl h1,html.zmenu .lijst>.kl{display:none}html.zmenu .lijst>.kopl{padding-bottom:.6rem}}
 .mgreep{position:fixed;z-index:8;top:50%;left:var(--mb);width:44px;height:96px;margin:-48px 0 0 -22px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:var(--accent);touch-action:none;-webkit-user-select:none;user-select:none}
 .mgreep>span:first-child{display:grid;place-items:center;width:26px;height:64px;border-radius:13px;background:var(--surface);border:1px solid var(--edge);box-shadow:3px 0 0 var(--rand),7px 0 10px -2px rgba(0,0,0,.32)}
 .mgreep:hover>span:first-child{background:var(--fld)}.mgreep:active>span:first-child{box-shadow:1px 0 0 var(--rand),3px 0 5px -1px rgba(0,0,0,.3);translate:2px 0}
 .mgreep .chev{width:20px;height:20px;transform:rotate(90deg);transition:transform .26s}html.zmenu .mgreep .chev{transform:rotate(-90deg)}
 .mgreep .n{position:absolute;top:-10px;left:50%;translate:-50% 0;background:var(--action);color:var(--on-action);border-radius:99px;min-width:22px;padding:4px 5px;text-align:center;font:700 12px/1.1 var(--font)}
-@media(prefers-reduced-motion:no-preference){html.mloop #app.on{transition:grid-template-columns .26s cubic-bezier(.3,.7,.3,1)}html.mloop .side{transition:margin-left .26s cubic-bezier(.3,.7,.3,1),visibility .26s}html.mloop .mgreep{transition:left .26s cubic-bezier(.3,.7,.3,1)}html:not(.zmenu) .mgreep .chev{animation:mwip 4s ease-in-out 1s infinite}@keyframes mwip{0%,30%,100%{translate:0 0}8%,22%{translate:-5px 0}15%{translate:1px 0}}}
+@media(prefers-reduced-motion:no-preference){html.mloop #app.on,html.mloop .beo{transition:grid-template-columns .26s cubic-bezier(.3,.7,.3,1)}html.mloop .side{transition:margin-left .26s cubic-bezier(.3,.7,.3,1),visibility .26s}html.mloop .mgreep{transition:left .26s cubic-bezier(.3,.7,.3,1)}html:not(.zmenu) .mgreep .chev{animation:mwip 4s ease-in-out 1s infinite}@keyframes mwip{0%,30%,100%{translate:0 0}8%,22%{translate:-5px 0}15%{translate:1px 0}}}
 /* berichten */
 .bz{padding:.2rem 1.25rem .9rem;display:grid;gap:.5rem}.ber .bz .t{width:100%}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .ber .lr{align-items:flex-start}.ber .lr>span:nth-child(2){flex:1;min-width:0}.ber .sn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ber .lr .bd{flex:none;margin:0}
@@ -199,6 +216,11 @@ mark{background:light-dark(#FFE08A,#6B5200);color:inherit;border-radius:.2rem}.m
 .sw{position:relative;display:inline-block;width:3.2rem;height:1.9rem;vertical-align:middle}.sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}.sw span{position:absolute;inset:0;background:var(--edge);border-radius:99px}.sw span::after{content:'';position:absolute;left:.2rem;top:.2rem;width:1.5rem;height:1.5rem;border-radius:50%;background:#fff;transition:transform .2s}.sw input:checked+span{background:var(--aan)}.sw input:checked+span::after{transform:translateX(1.3rem)}.sw input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
 
 /* overzicht: planning en productiviteit */
+.vdk{margin:.8rem 0}.vdk .tabs{flex-wrap:wrap}.vdt .pn small{white-space:normal;max-width:16rem}.vdt td.vc{min-width:5.5rem}.vc b{font-variant-numeric:tabular-nums}.vc i{display:block;height:.3rem;margin:.25rem 0 0 auto;border-radius:.2rem;background:var(--k);width:var(--p);min-width:3px}.vdt .tot td{font-weight:700;border-top:2px solid var(--edge)}
+@media(max-width:760px){.vdt .av{display:none}}
+.vdl{display:grid}.vdl details{border-top:1px solid var(--line)}.vdl details:first-child{border-top:0}.vdl summary{display:grid;grid-template-columns:11rem 1fr 3.2rem 5.5rem;gap:.9rem;align-items:center;min-height:2.75rem;cursor:pointer;list-style:none}.vdl summary::-webkit-details-marker{display:none}.vdl summary:hover .vn{text-decoration:underline}.vn{font-weight:600}.vb{height:1rem;border-radius:.3rem;background:var(--fld);overflow:hidden}.vb i{display:block;height:100%;background:var(--k);min-width:3px}.vdl b,.vdl small{text-align:right;font-variant-numeric:tabular-nums}.vdl small{color:var(--muted);font-size:.875rem}
+.vdl ul{list-style:none;margin:0 0 .6rem;padding:0}.vdl li{display:grid;grid-template-columns:1fr 3.2rem 5.5rem;gap:.9rem;padding:.3rem 0 .3rem .9rem;color:var(--muted)}.vdl li span{overflow-wrap:anywhere}.uitl{margin-top:.6rem}.uitl summary{cursor:pointer;min-height:2rem;font-size:.875rem;font-weight:600}
+@media(max-width:760px){.vdl summary{grid-template-columns:1fr 3rem 5rem;gap:.3rem .6rem;padding:.5rem 0}.vb{grid-column:1/-1;grid-row:2}.vdl li{grid-template-columns:1fr 3rem 5rem;gap:.6rem}}
 .held{display:grid;grid-template-columns:minmax(11rem,1fr) 3fr;gap:1.2rem 2.2rem;align-items:center}.held .pct{font:700 3.5rem/1 var(--display)}.onder{color:var(--sun-ink);font-weight:600}.ngoed{color:var(--ok-ink);font-weight:600}
 .pbar{position:relative;display:flex;height:1.25rem;border-radius:.4rem;background:var(--fld);gap:2px}.pbar.groot{height:2.25rem;font:inherit}
 .sg{border:0;padding:0;background:var(--k);min-width:3px;cursor:pointer}.pbar>.sg:first-child{border-radius:.4rem 0 0 .4rem}.pbar>.sg:nth-last-child(2){border-radius:0 .4rem .4rem 0}.pbar>.sg:first-child:nth-last-child(2){border-radius:.4rem}.sg:hover{filter:brightness(1.12)}
@@ -275,6 +297,7 @@ mark{background:light-dark(#FFE08A,#6B5200);color:inherit;border-radius:.2rem}.m
         </div>
       </div>
     </form>
+    <p class="eig">© 2026 Jelle Rotensen, Dwarscode. Alle rechten voorbehouden. Kopiëren of gebruiken mag alleen met schriftelijke toestemming.</p>
   </div>
 </section>
 
@@ -290,6 +313,7 @@ mark{background:light-dark(#FFE08A,#6B5200);color:inherit;border-radius:.2rem}.m
   <main id="main"></main>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<div id="hulp" hidden></div>
 <div id="layer"></div>
 
 <script src="../exceljs.min.js" defer></script>
@@ -400,7 +424,7 @@ $('#lgvergeten').onclick=()=>{if($('#lgvergeten').dataset.z!=='1'){$('#lgvergete
 // op slot na 15 minuten niets doen
 let laatst=Date.now();['pointerdown','keydown','scroll'].forEach(t=>addEventListener(t,()=>{laatst=Date.now()},{passive:true}));
 setInterval(()=>{if(PRIV&&Date.now()-laatst>15*60e3)opSlot('Na 15 minuten niets doen is het scherm op slot gegaan.')},30e3);
-function opSlot(t){PRIV=null;DATA=null;OPEN.clear();LSIG='';AFW=null;BHW='';BHS=null;BH=null;$('#layer').innerHTML='';$('#toast').hidden=true;$('#main').innerHTML='';$('#app').classList.remove('on');$('#login').style.display='grid';$('#lgLogo').innerHTML=drawnLogo();stap('open',3);if(t)fout(t)}
+function opSlot(t){PRIV=null;DATA=null;OPEN.clear();LSIG='';AFW=null;BHW='';BHS=null;BH=null;$('#layer').innerHTML='';HOPEN=false;HL=[];HT0=0;HTX='';HRE={};$('#hulp').innerHTML='';$('#hulp').hidden=true;$('#toast').hidden=true;$('#main').innerHTML='';$('#app').classList.remove('on');$('#login').style.display='grid';$('#lgLogo').innerHTML=drawnLogo();stap('open',3);if(t)fout(t)}
 $('#uit').onclick=()=>{verstuurWachtrij();opSlot()};
 
 // ===================== zoom (blijft bewaard op deze computer) =====================
@@ -417,10 +441,19 @@ $('#zoom').onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;const d
 $('#maxi').onclick=()=>{if(DICHT){const[a,b]=DICHT.split(',');ZM=ZST.includes(+a)?+a:100;MAANDV=b==='1';DICHT=''}else{DICHT=ZM+','+(MAANDV?1:0);ZM=Math.min(ZM,ZLEES);MAANDV=true}
  ls.set('jtp-dicht',DICHT);ls.set('jtp-zoom',ZM);ls.set('jtp-maand',MAANDV?'1':'0');zoom();if(PRIV)render()};
 let MDICHT=ls.get('jtp-menu')==='1';
-function menu(){const z=MDICHT&&innerWidth>760,n=z&&PRIV?teDoen().length+ongelezen().length:0,g=$('#mgreep'),t=z?'Menu uitklappen':'Menu inklappen';document.documentElement.classList.toggle('zmenu',z);
+function menu(){const z=MDICHT&&innerWidth>760,n=z&&PRIV?teDoen().length+ongelezen().length:0,g=$('#mgreep'),t=z?'Menu en namen uitklappen':'Menu en namen inklappen';document.documentElement.classList.toggle('zmenu',z);
  if(!g.firstChild)g.innerHTML='<span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="n"></span>';
  g.title=t;g.setAttribute('aria-label',t+(n?', '+n+' te doen':''));g.setAttribute('aria-expanded',!z);g.lastChild.textContent=n||'';g.lastChild.hidden=!n}
-function menuWissel(){MDICHT=!MDICHT;ls.set('jtp-menu',MDICHT?'1':'0');const h=document.documentElement.classList;h.add('mloop');menu();clearTimeout(menuWissel.k);menuWissel.k=setTimeout(()=>h.remove('mloop'),320)}
+// ingeklapt is ook de lijst met collega's weg; het pijltje naast de naam opent die lijst als keuzemenu
+let KIES=false;
+const wis=()=>`<button class="wis" type="button" id="wis" aria-expanded="${KIES}" aria-controls="lijst" aria-label="Andere collega kiezen" title="Andere collega kiezen"><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+function kiesPlek(){const w=$('#wis'),l=$('.lijst');if(!w||!l)return;w.setAttribute('aria-expanded',KIES);document.documentElement.classList.toggle('kies',KIES);if(!KIES)return;
+ const r=w.getBoundingClientRect(),b=l.parentNode.getBoundingClientRect(),br=l.offsetWidth;l.style.left=Math.max(8,Math.min(r.right-br/2,innerWidth-br-12)-b.left)+'px';l.style.top=(r.bottom-b.top+8)+'px';l.style.maxHeight=Math.max(240,innerHeight-r.bottom-24)+'px'}
+function kies(aan){KIES=aan;kiesPlek();if(aan){const l=$('.lijst'),o=l.querySelector('.lr.on')||l.querySelector('.lr');if(o){l.scrollTop=o.offsetTop-l.clientHeight/3;o.focus({preventScroll:true})}}}
+document.addEventListener('click',e=>{const t=e.target;if(t.closest('#wis')){kies(!KIES);return}if(!KIES)return;if(t.closest('.lijst .lr')){KIES=false;setTimeout(()=>{kiesPlek();const w=$('#wis');if(w)w.focus({preventScroll:true})})}else if(!t.closest('.lijst'))kies(false)},true);
+document.addEventListener('keydown',e=>{if(!KIES)return;if(e.key==='Escape'){kies(false);$('#wis').focus()}else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&e.target.closest('.lijst')){const l=$$('.lijst .lr'),n=l[l.indexOf(document.activeElement)+(e.key==='ArrowDown'?1:-1)];if(n){e.preventDefault();n.focus()}}});
+addEventListener('resize',()=>{if(KIES)kiesPlek()});
+function menuWissel(){MDICHT=!MDICHT;KIES=false;kiesPlek();ls.set('jtp-menu',MDICHT?'1':'0');const h=document.documentElement.classList;h.add('mloop');menu();clearTimeout(menuWissel.k);menuWissel.k=setTimeout(()=>h.remove('mloop'),320)}
 // tikken of vegen: naar links is inklappen, naar rechts is uitklappen
 {const g=$('#mgreep');let x0=null,al=0;g.onclick=()=>{if(Date.now()-al>400)menuWissel()};const los=()=>{x0=null;g.style.transform=''};
  g.onpointerdown=e=>{if(e.button>0)return;x0=e.clientX;try{g.setPointerCapture(e.pointerId)}catch(x){}};
@@ -437,6 +470,9 @@ function naarApp(){$('#login').style.display='none';$('#app').classList.add('on'
  $('#ntf').hidden=!('Notification' in window&&Notification.permission==='default');
  V='beo';LSIG='';render();haal()}
 $('#ntf').onclick=()=>Notification.requestPermission().then(()=>{$('#ntf').hidden=true});
+// berichten per datum: alleen datums uit deze maand, en alleen tekst
+function schoonDag(d,per){const uit={};if(!d.d||typeof d.d!=='object')return uit;const l=Object.keys(d.d).filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)&&k.startsWith(per)&&!isNaN(new Date(k+'T12:00:00'))&&d.d[k]).sort().slice(0,31);
+ if(l.length){uit.d={};l.forEach(k=>uit.d[k]=String(d.d[k]).slice(0,1000));uit.a=String(d.a||'').slice(0,2000);uit.re=+d.re||0}return uit}
 // een item openen; alleen opnieuw als er iets aan veranderd is
 async function openIt(it,dir){const l=it.ev[it.ev.length-1],sig=[it.v,it.u,it.ev.length,l?l.t:0,!!it.key].join(':'),oud=OPEN.get(it.id);
  if(oud&&oud.sig===sig){Object.assign(oud.o,{st:it.st,nP:it.nP,vr:it.vr||null});return oud.o}
@@ -445,7 +481,7 @@ async function openIt(it,dir){const l=it.ev[it.ev.length-1],sig=[it.v,it.u,it.ev
  for(const e of it.ev){const r={t:e.t,w:e.w,by:e.by||'',st:e.st,x:e.x||'',soort:e.soort||''};
   // beoordeling van een afwijking in de planning: alleen voor planners, niet in het gesprek
   if(e.soort==='afw'){if(o.K){try{const d=await JTC.lees(o.K,e);if(d.afw&&d.afw.key){if(d.afw.st)o.afw[d.afw.key]={st:d.afw.st,t:e.t,by:e.by||''};else delete o.afw[d.afw.key]}}catch(x){}}continue}
-  if(e.ct&&o.K){try{const d=await JTC.lees(o.K,e);Object.assign(r,{x:String(d.x||''),cor:e.w==='p'?schoonCor(d.cor):null})}catch(x){r.x='(niet te openen)'}}
+  if(e.ct&&o.K){try{const d=await JTC.lees(o.K,e);Object.assign(r,{x:String(d.x||''),cor:e.w==='p'?schoonCor(d.cor):null},schoonDag(d,it.per))}catch(x){r.x='(niet te openen)'}}
   if(r.cor){if(r.cor.weg)delete o.cor[r.cor.k];else o.cor[r.cor.k]=r.cor}
   o.ev.push(r)}
  o.naam=(o.data&&o.data.naam)||(dir[o.m]?mailNaam(dir[o.m].mail):'Collega');
@@ -493,6 +529,33 @@ const items=()=>DATA?DATA.items:[];
 const isDoen=x=>x.st==='wacht'||(x.st==='vraag'&&(x.nP||!!(x.vr&&x.vr.ant)));
 const teDoen=()=>items().filter(isDoen);
 const kanActie=()=>IK&&IK.aan&&IK.rol!=='kijk';
+// ===================== vraagballon rechtsonder: een bericht aan de beheerder =====================
+// Zelfde berichten als Hulp in de app. De beheerder leest en beantwoordt ze in de app bij Beheer, Berichten.
+const BAAS='Jelle';   // wie de vragen krijgt; bij een ander bedrijf alleen hier aanpassen
+let HOPEN=false,HL=[],HT0=0,HS='vraag',HTX='',HRE={};
+const HSO={probleem:'Iets werkt niet',vraag:'Vraag',idee:'Idee'},HST={nieuw:'Verstuurd',gelezen:'Gelezen',bezig:'Er wordt aan gewerkt',opgelost:'Opgelost'};
+const hulpAan=()=>!!(IK&&PRIV&&(IK.rol!=='beh'||window.JT_LOS));
+// boven de vaste knoppen onderaan blijven, zodat er niets onder de ballon verdwijnt
+function hulpPlek(){const h=$('#hulp');h.hidden=!hulpAan();const v=$('#main .voet'),r=v&&v.getBoundingClientRect();h.style.setProperty('--hb',(r&&r.height?Math.max(0,innerHeight-r.top):0)+'px')}
+async function hulpHaal(){if(!hulpAan())return;HT0=Date.now();try{const l=(await post('bericht/mijn')).lijst||[],oud=JSON.stringify(HL);HL=l;if(oud!==JSON.stringify(l))hulp(true)}catch(e){}}
+function hulp(zacht){const h=$('#hulp'),n=HL.filter(b=>b.ng).length,a=document.activeElement,f=zacht&&a&&h.contains(a)?{id:a.id,s:a.selectionStart}:null;
+ h.innerHTML=`${HOPEN?`<section class="hp" role="dialog" aria-labelledby="hph"><div class="kop"><h2 id="hph">Vraag aan ${BAAS}</h2><button class="rond" type="button" id="hpx" aria-label="Sluiten">×</button></div>
+ ${HL.length?`<div class="hpl">${HL.slice().reverse().map(b=>{const eigen=(b.antwoorden||[]).map(y=>y.a).join('\n')||b.onderwerp,op=b.status!=='opgelost';return `<article><small>${esc(HSO[b.soort]||'Vraag')}, ${tijd(b.t)}. ${esc(HST[b.status]||'')}</small><div class="msg c">${esc(eigen)}</div>${(b.draad||[]).filter((y,i)=>i>0&&(y.w==='b'||y.w==='g')).map(y=>`<div class="msg ${y.w==='b'?'p':'c'}">${esc(y.x)}<small>${y.w==='b'?BAAS:'Jij'}, ${tijd(y.t)}</small></div>`).join('')}${op&&(b.draad||[]).some(y=>y.w==='b')?`<form class="hr" data-hr="${esc(b.id)}"><input class="t" id="hr-${esc(b.id)}" aria-label="Antwoord aan ${BAAS}" placeholder="Antwoord" maxlength="1500" autocomplete="off" value="${esc(HRE[b.id]||'')}"><button class="btn ghost sm" type="submit">Stuur</button></form>`:''}</article>`}).join('')}</div>`:''}
+ <form id="hf"><div class="tabs" role="group" aria-label="Soort bericht">${Object.keys(HSO).map(k=>`<button type="button" class="${HS===k?'on':''}" aria-pressed="${HS===k}" data-hs="${k}">${HSO[k]}</button>`).join('')}</div>
+ <label class="f" for="ht">${HL.length?'Nieuw bericht':'Waar loop je tegenaan?'}</label><textarea class="t" id="ht" rows="3" maxlength="1500">${esc(HTX)}</textarea><p class="hint" style="margin:0">${BAAS} ziet ook op welk scherm je was. Zet er liever geen gegevens van collega's in.</p><div class="lgerr" id="hfe" role="alert"></div><button class="btn" type="submit">${IC.stuur}Versturen</button></form></section>`:''}
+ <button class="hb" type="button" id="hb" aria-expanded="${HOPEN}" aria-label="Vraag aan ${BAAS}${n?', '+n+' nieuw antwoord':''}" title="Vraag aan ${BAAS}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M10 9.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9"/><path d="M12 13.6v.01"/></svg>${n?`<span class="n">${n}</span>`:''}</button>`;
+ hulpPlek();const l=$('.hpl');if(l)l.scrollTop=l.scrollHeight;
+ $('#hb').onclick=()=>hulpZet(!HOPEN);if(!HOPEN)return;$('#hpx').onclick=()=>hulpZet(false);$('#ht').oninput=()=>{HTX=$('#ht').value};
+ h.querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>{HS=b.dataset.hs;hulp();$('#ht').focus()});
+ const fout=e=>{if($('#hfe'))$('#hfe').textContent=errTxt(e)};
+ $('#hf').onsubmit=async e=>{e.preventDefault();const t=HTX.trim();if(!t){$('#ht').focus();return}const b=$('#hf button[type=submit]');b.disabled=true;
+  try{await post('bericht/nieuw',{soort:HS,naam:IK.naam,mail:IK.mail,onderwerp:t.split('\n')[0].slice(0,80),antwoorden:[{v:'Bericht uit de planneromgeving',a:t}],tech:{waar:'Planneromgeving',scherm:({beo:'Beoordelen',prod:'Overzicht',ber:'Berichten',coll:"Collega's",beheer:'Beheer'})[V]||V,venster:innerWidth+' x '+innerHeight,zoom:ZM+'%',browser:navigator.userAgent}});HTX='';await hulpHaal();hulp();toast(`${IC.check}<span><b>Verstuurd naar ${BAAS}.</b><br>Het antwoord verschijnt hier.</span>`)}catch(err){b.disabled=false;fout(err)}};
+ h.querySelectorAll('[data-hr]').forEach(q=>{const i=q.querySelector('input');i.oninput=()=>{HRE[q.dataset.hr]=i.value};q.onsubmit=async e=>{e.preventDefault();const x=i.value.trim();if(!x){i.focus();return}q.querySelector('button').disabled=true;try{await post('bericht/reageer',{id:q.dataset.hr,x});delete HRE[q.dataset.hr];await hulpHaal();hulp()}catch(err){q.querySelector('button').disabled=false;fout(err)}}});
+ if(f){const e=document.getElementById(f.id);if(e){e.focus();try{e.setSelectionRange(f.s,f.s)}catch(x){}}}}
+function hulpZet(aan){HOPEN=aan;hulp();if(aan){$('#ht').focus();HL.filter(b=>b.ng).forEach(b=>{b.ng=false;post('bericht/gelezen',{id:b.id}).catch(()=>{})});hulpHaal()}else $('#hb').focus()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&HOPEN&&$('#hulp').contains(document.activeElement))hulpZet(false)});
+addEventListener('resize',()=>{if(IK)hulpPlek()});addEventListener('scroll',()=>{if(IK)hulpPlek()},{passive:true});
+setInterval(()=>{if(!document.hidden&&Date.now()-HT0>(HOPEN?25e3:28e4))hulpHaal()},30e3);
 function toast(h,ms){const t=$('#toast');t.innerHTML=h;t.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>t.hidden=true,ms||4200)}
 const magPlan=()=>IK&&(IK.rol==='beh'||(IK.deel||[]).includes('plan'));
 const NAV=()=>[['beo','Beoordelen','check']].concat(magPlan()?[['prod','Overzicht','chart']]:[],[['ber','Berichten','chat'],['coll',"Collega's",'ppl']],IK&&IK.rol==='beh'?[['beheer','Beheer','shield']]:[]);
@@ -507,8 +570,10 @@ function render(){if(!IK)return;
  document.title=(n?'('+n+') ':'')+'JobTijd planner';
  const proef=IK.aan||V==='beheer'?'':`<div class="proef">${IC.info}<span><b>Proefmodus.</b> Je kunt alles bekijken en de Excel maken. Goedkeuren, vragen en corrigeren kan zodra de beheerder de planneromgeving aanzet. Tot die tijd merken collega's hier niets van.</span></div>`;
  $('#main').innerHTML=proef+(!DATA?'<p class="empty">Uren ophalen en openen…</p>':V==='beo'?beoV():V==='ber'?berV():`<div class="vw">${({coll:collV,beheer:beheerV,prod:()=>magPlan()?prodV():''}[V])()}</div>`);
- open.forEach(id=>{const d=id&&document.getElementById(id);if(d)d.open=true});if($('.lijst'))$('.lijst').scrollTop=ly;
- if(!DATA)return;bind();
+ open.forEach(id=>{const d=id&&document.getElementById(id);if(d)d.open=true});if($('.lijst')){kiesPlek();$('.lijst').scrollTop=ly}else{KIES=false;document.documentElement.classList.remove('kies')}
+ // van wie dit systeem is: onderaan elk scherm, met dezelfde tekst als op het inlogscherm
+ {const d=$$('#main .vw').pop(),l=$('.lijst'),t=$('#login .eig');[d,innerWidth<=760&&l].forEach(e=>{if(e)e.appendChild(t.cloneNode(true))})}
+ if(!DATA)return;if(!$('#hb'))hulp();if(!HT0)hulpHaal();hulpPlek();bind();
  if(f){const e=document.getElementById(f.id);if(e){if(f.v!==null&&e.value!==f.v&&!['rt','red'].includes(f.id)&&e.type!=='range'&&e.type!=='checkbox')e.value=f.v;e.focus({preventScroll:true});try{if(f.s!=null)e.setSelectionRange(f.s,f.e)}catch(x){}}}}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go,g.dataset.arg);return}
  const o=e.target.closest('[data-open]');if(o)go('beo',o.dataset.open)});
@@ -550,11 +615,13 @@ function beoV(){const doen=teDoen().sort((a,b)=>a.per.localeCompare(b.per)||a.na
  const smal=matchMedia('(max-width:760px)').matches;if(!sel&&!smal){const e=doen[0]||wacht[0]||klaar[0];if(e)sel=e.id}
  const x=items().find(y=>y.id===sel),mnd=MND||vorigeMaand(),in_=new Set(items().filter(y=>y.per===mnd).map(y=>y.m)),niet=(DATA.dir||[]).filter(d=>!in_.has(d.m)),mail=niet.filter(d=>d.m!==IK.m).length;
  const kl2=ALLES?klaar:klaar.slice(0,8);
- return `<div class="beo${x&&smal?' open':''}"><section class="lijst" aria-label="Ingediende uren"><div class="kopl"><h1>Beoordelen</h1><p>${doen.length?'Nog '+doen.length+' te gaan':'Alles is beoordeeld'}</p></div>
+ // wie nog moet indienen: altijd bovenaan, ook als de namen zijn ingeklapt (op de telefoon boven de lijst)
+ const nog=`<details class="niet${niet.length?'':' klaar'}" id="dniet"><summary>${niet.length?`<span class="nt">${niet.length}</span><b>Nog niet ingediend</b>`:`${IC.check}<b>Iedereen heeft ingediend</b>`}<span class="nm">${esc(perNaam(mnd))}${niet.length?': '+esc(niet.map(d=>mailNaam(d.mail)).join(', ')):''}</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="nogn"><div class="mk"><button class="rond" data-mnd="-1" aria-label="Vorige maand">${IC.back}</button><span>${esc(perNaam(mnd))}</span><button class="rond" data-mnd="1" aria-label="Volgende maand">${IC.verder}</button></div>
+ ${IK.her&&IK.aan?'<p class="hint" style="margin:0">Collega\'s krijgen vanzelf een herinnering over vorige maand.</p>':''}${niet.length?`<ul>${niet.map(d=>`<li>${esc(mailNaam(d.mail))}${d.m===IK.m?' (jij)':d.pub?'':' (app nog niet bijgewerkt)'}</li>`).join('')}</ul>${kanActie()&&mail?`<button class="btn ghost" id="her" ${HER===mnd+'!'?'disabled':''}>${HER===mnd+'!'?'Herinnering verstuurd':HER===mnd?'Klik nog eens om '+mail+(mail===1?' collega':" collega's")+' te mailen':'Stuur herinnering'}</button>`:''}<p class="hint" style="margin:0">Wie de Excel zelf mailt, staat hier ook.</p>`:'<p class="hint" style="margin:0">Iedereen heeft ingediend.</p>'}</div></details>`;
+ return `<div class="beo${x&&smal?' open':''}"><section class="lijst" id="lijst" aria-label="Ingediende uren"><div class="kopl"><h1>Beoordelen</h1><p>${doen.length?'Nog '+doen.length+' te gaan':'Alles is beoordeeld'}</p></div>${smal?nog:''}
  ${kloptBlok(doen)} ${doen.map(y=>lijstRij(y,1)).join('')}${wacht.length?`<h2>Wacht op antwoord</h2>${wacht.map(y=>lijstRij(y)).join('')}`:''}${klaar.length?`<h2>Beoordeeld</h2>${kl2.map(y=>lijstRij(y)).join('')}${klaar.length>kl2.length?`<div style="padding:.6rem 1.25rem"><button class="btn ghost sm" id="alles">Toon alle ${klaar.length}</button></div>`:''}`:''}
- <div class="nogn"><h2>Nog niet ingediend</h2><div class="mk"><button class="rond" data-mnd="-1" aria-label="Vorige maand">${IC.back}</button><span>${esc(perNaam(mnd))}</span><button class="rond" data-mnd="1" aria-label="Volgende maand">${IC.verder}</button></div>
- ${IK.her&&IK.aan?'<p class="hint" style="margin:0">Collega\'s krijgen vanzelf een herinnering over vorige maand.</p>':''}${niet.length?`<ul>${niet.map(d=>`<li>${esc(mailNaam(d.mail))}${d.m===IK.m?' (jij)':d.pub?'':' (app nog niet bijgewerkt)'}</li>`).join('')}</ul>${kanActie()&&mail?`<button class="btn ghost" id="her" ${HER===mnd+'!'?'disabled':''}>${HER===mnd+'!'?'Herinnering verstuurd':HER===mnd?'Klik nog eens om '+mail+(mail===1?' collega':" collega's")+' te mailen':'Stuur herinnering'}</button>`:''}<p class="hint" style="margin:0">Wie de Excel zelf mailt, staat hier ook.</p>`:'<p class="hint" style="margin:0">Iedereen heeft ingediend.</p>'}</div></section>
- <section class="det" aria-label="Uren bekijken">${x?detail(x):`<div class="vw"><p class="empty">${items().length?'Kies links een collega.':'Er zijn nog geen uren ingediend.'}</p></div>`}</section></div>`}
+</section>
+ <section class="det" aria-label="Uren bekijken">${smal?'':nog}${x?detail(x):`<div class="vw"><div class="wh leeg"><h1>Kies een collega</h1>${wis()}</div><p class="empty">${items().length?'Kies links een collega.':'Er zijn nog geen uren ingediend.'}</p></div>`}</section></div>`}
 
 // ===================== berichten: alle gesprekken per collega, over alle maanden, met zoeken =====================
 // Zoeken gebeurt hier in de browser: de berichten zijn versleuteld en de server kan ze niet lezen.
@@ -567,7 +634,7 @@ const vlak=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLo
 const zoekW=()=>vlak(BQ).split(/\s+/).filter(Boolean);
 // alle berichten en correcties, oudste eerst
 function berAlle(){const uit=[];for(const x of DATA?DATA.alle:[])x.ev.forEach((e,i)=>{let t='';if(e.cor)t=e.cor.weg?'Correctie van '+dg(e.cor.k)+' weggehaald':'Correctie '+dg(e.cor.k)+': '+e.cor.s+' – '+e.cor.e+(e.cor.reden?'. '+e.cor.reden:'');else if(e.x&&(e.w==='c'||(e.w==='p'&&(e.soort==='msg'||e.soort==='reden'))))t=e.x;
-  if(t)uit.push({id:x.id+'-'+i,x,m:x.m,naam:x.naam,per:x.per,t:e.t,c:e.w==='c',cor:!!e.cor,by:e.w==='c'?vn(x):e.by||'Planner',tx:t})});
+  if(t)uit.push({id:x.id+'-'+i,x,m:x.m,naam:x.naam,per:x.per,t:e.t,c:e.w==='c',cor:!!e.cor,by:e.w==='c'?vn(x):e.by||'Planner',tx:t,e})});
  return uit.sort((a,b)=>a.t-b.t)}
 const raak=(b,w)=>{const h=vlak(b.naam+' '+b.by+' '+b.tx+' '+perNaam(b.per)+' '+dagLang(b.t));return w.every(y=>h.includes(y))};
 // gevonden woorden geel maken; per teken vergelijken, zodat accenten de plek niet verschuiven
@@ -578,17 +645,17 @@ const berDatum=t=>new Date(t).toLocaleDateString('nl-NL',new Date(t).getFullYear
 function berV(){const alle=berAlle(),w=zoekW(),per=new Map();alle.forEach(b=>{const o=per.get(b.m)||{m:b.m,naam:b.naam,l:[],h:0};o.l.push(b);if(!w.length||raak(b,w))o.h++;o.naam=b.naam;per.set(b.m,o)});
  const nieuw=new Set(ongelezen().map(x=>x.m)),l=[...per.values()].filter(o=>o.h).sort((a,b)=>b.l[b.l.length-1].t-a.l[a.l.length-1].t),smal=matchMedia('(max-width:760px)').matches;
  const o=per.get(BSEL),raakt=w.length?alle.filter(b=>raak(b,w)).reverse():[];
- return `<div class="beo ber${smal&&o?' open':smal&&w.length?' zoek':''}"><section class="lijst" aria-label="Gesprekken"><div class="kopl"><h1>Berichten</h1><p>${w.length?raakt.length+(raakt.length===1?' bericht gevonden':' berichten gevonden'):per.size+(per.size===1?' gesprek':' gesprekken')}</p></div>
+ return `<div class="beo ber${smal&&o?' open':smal&&w.length?' zoek':''}"><section class="lijst" id="lijst" aria-label="Gesprekken"><div class="kopl"><h1>Berichten</h1><p>${w.length?raakt.length+(raakt.length===1?' bericht gevonden':' berichten gevonden'):per.size+(per.size===1?' gesprek':' gesprekken')}</p></div>
  <div class="bz"><label class="sr" for="bq">Zoek op naam of tekst</label><input class="t" type="search" id="bq" placeholder="Zoek op naam of tekst" autocomplete="off" value="${esc(BQ)}">${w.length&&BSEL?`<button class="btn ghost sm" id="bterug">${IC.back}Alle resultaten</button>`:''}</div>
  ${l.map(y=>{const e=y.l[y.l.length-1];return `<button class="lr${y.m===BSEL?' on':''}" data-ber="${esc(y.m)}"${y.m===BSEL?' aria-current="true"':''}>${av(y)}<span><b>${geel(y.naam,w)}</b><small class="sn">${e.c?'':'Planner: '}${esc(e.tx.slice(0,70))}</small>${w.length?`<span class="pill grijs">${y.h} gevonden</span>`:nieuw.has(y.m)?'<span class="pill wacht">Nieuw</span>':''}</span><small class="bd">${berDatum(e.t)}</small></button>`}).join('')||`<p class="empty">${w.length?'Niets gevonden.':'Er zijn nog geen berichten.'}</p>`}</section>
- <section class="det" aria-label="Gesprek">${o?berDraad(o,w):raakt.length?`<div class="vw"><div class="kop"><h1>Gevonden</h1></div><section class="card bres">${raakt.slice(0,100).map(b=>`<button data-hit="${b.id}" data-m="${esc(b.m)}"><b>${geel(b.naam,w)}</b><small>${geel(perNaam(b.per),w)}, ${b.c?'':esc(b.by)+', '}${tijd(b.t)}</small><span>${geel(b.tx,w)}</span></button>`).join('')}${raakt.length>100?'<p class="hint">De nieuwste 100 staan hier. Zoek iets preciezer voor de rest.</p>':''}</section></div>`:`<div class="vw"><p class="empty">${w.length?'Geen bericht gevonden. Probeer een ander woord.':'Kies links een gesprek.'}</p></div>`}</section></div>`}
+ <section class="det" aria-label="Gesprek">${o?berDraad(o,w):raakt.length?`<div class="vw"><div class="kop"><div class="wh"><h1>Gevonden</h1>${wis()}</div></div><section class="card bres">${raakt.slice(0,100).map(b=>`<button data-hit="${b.id}" data-m="${esc(b.m)}"><b>${geel(b.naam,w)}</b><small>${geel(perNaam(b.per),w)}, ${b.c?'':esc(b.by)+', '}${tijd(b.t)}</small><span>${geel(b.tx,w)}</span></button>`).join('')}${raakt.length>100?'<p class="hint">De nieuwste 100 staan hier. Zoek iets preciezer voor de rest.</p>':''}</section></div>`:`<div class="vw"><div class="wh leeg"><h1>Kies een collega</h1>${wis()}</div><p class="empty">${w.length?'Geen bericht gevonden. Probeer een ander woord.':'Kies links een gesprek.'}</p></div>`}</section></div>`}
 function berLijst(o,w){const dw=vlak(DQ).split(/\s+/).filter(Boolean),aan=dw.length||DV||DT;
  if(aan){const l=o.l.filter(b=>{const k=dagK(b.t);return(!DV||k>=DV)&&(!DT||k<=DT)&&(!dw.length||raak(Object.assign({},b,{naam:''}),dw))}).reverse();
   return `<p class="hint" role="status" style="margin:0">${DV&&DT&&DV>DT?'De begindatum ligt na de einddatum.':l.length?(l.length===1?'1 bericht':l.length+' berichten')+' gevonden. Klik op een bericht om het in het gesprek te zien.':'Niets gevonden in dit gesprek.'}</p>${l.length?`<section class="card bres">${l.map(b=>`<button data-hit="${b.id}" data-m="${esc(b.m)}"><b>${esc(b.by)}</b><small>${geel(dagLang(b.t),dw)}, ${new Date(b.t).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}, bij de uren van ${geel(perNaam(b.per),dw)}</small><span>${geel(b.tx,dw)}</span></button>`).join('')}</section>`:''}`}
  const mnd=[...new Set(o.l.map(b=>b.per))].sort();
- return `${mnd.map(p=>{const l=o.l.filter(b=>b.per===p),y=items().find(z=>z.m===o.m&&z.per===p);return `<section class="card"><div class="kop"><h2>${esc(perNaam(p))} ${y?pill(y.st):''}</h2>${y?`<button class="btn ghost sm" data-open="${esc(y.id)}">Bekijk uren</button>`:''}</div><div class="thread">${l.map(b=>`<div class="msg ${b.c?'c':'p'}${b.cor?' cor':''}${BHIT===b.id?' hit':''}" id="b-${b.id}">${geel(b.tx,w)}<small>${esc(b.by)}, ${tijd(b.t)}</small></div>`).join('')}</div></section>`}).join('')}`}
+ return `${mnd.map(p=>{const l=o.l.filter(b=>b.per===p),y=items().find(z=>z.m===o.m&&z.per===p);return `<section class="card"><div class="kop"><h2>${esc(perNaam(p))} ${y?pill(y.st):''}</h2>${y?`<button class="btn ghost sm" data-open="${esc(y.id)}">Bekijk uren</button>`:''}</div><div class="thread">${l.map(b=>`<div class="msg ${b.c?'c':'p'}${b.cor?' cor':''}${BHIT===b.id?' hit':''}" id="b-${b.id}">${b.e.d?berInh(b.e,b.x,w):geel(b.tx,w)}<small>${esc(b.by)}, ${tijd(b.t)}</small></div>`).join('')}</div></section>`}).join('')}`}
 function berDraad(o,w){const mnd=[...new Set(o.l.map(b=>b.per))].sort(),x=items().filter(y=>y.m===o.m).sort((a,b)=>b.per.localeCompare(a.per))[0];
- return `<div class="vw"><button class="back naar" id="bnaar">${IC.back}Alle gesprekken</button><div class="kop"><div><h1>${geel(o.naam,w)}</h1><p>${o.l.length===1?'1 bericht':o.l.length+' berichten'}, ${mnd.length===1?perNaam(mnd[0]):perNaam(mnd[0])+' tot en met '+perNaam(mnd[mnd.length-1])}</p></div></div>
+ return `<div class="vw"><button class="back naar" id="bnaar">${IC.back}Alle gesprekken</button><div class="kop"><div><div class="wh"><h1>${geel(o.naam,w)}</h1>${wis()}</div><p>${o.l.length===1?'1 bericht':o.l.length+' berichten'}, ${mnd.length===1?perNaam(mnd[0]):perNaam(mnd[0])+' tot en met '+perNaam(mnd[mnd.length-1])}</p></div></div>
  ${o.l.length>1?`<form class="dz" id="dz" role="search" aria-label="Zoek in dit gesprek"><label class="f">Zoek in dit gesprek<input class="t" type="search" id="dq" placeholder="Tekst" autocomplete="off" value="${esc(DQ)}"></label><label class="f">Vanaf<input class="t" type="date" id="dv" value="${DV}"></label><label class="f">Tot en met<input class="t" type="date" id="dt" value="${DT}"></label><button class="btn ghost" type="button" id="dw" ${DQ||DV||DT?'':'hidden'}>Wissen</button></form>`:''}
  <div id="bdr" class="bdr">${berLijst(o,w)}</div>
  ${x&&kanActie()&&x.open?`<section class="card"><form class="reply" id="rf" data-x="${esc(x.id)}"><label class="f" for="rt">Bericht aan ${esc(vn(x))}, bij ${esc(perNaam(x.per))}</label><textarea class="t" id="rt" rows="2" placeholder="Schrijf ${esc(vn(x))} een bericht">${esc(CON[x.id]||'')}</textarea><div class="act"><button class="btn ghost" type="submit" name="v" value="0">${IC.stuur}Bericht sturen</button><span class="hint" id="cst" role="status" style="margin:0">${CON[x.id]?'Concept bewaard':''}</span></div></form></section>`:''}</div>`}
@@ -608,30 +675,62 @@ function detail(x){const kan=kanActie(),dis=kan?'':` disabled title="${IK.rol===
   :open?`<div class="act"><button class="btn" data-ok${dis}>${IC.check}<span>Goedkeuren${rest?'<span class="txt"> en volgende</span>':''}</span></button><button class="btn ghost" data-no${dis}>Afwijzen</button>${x.open?`<button class="btn ghost" data-xl aria-label="Excel maken">${IC.xls}<span class="txt">Excel</span></button>`:''}<span class="r">${teDoen().length?'Nog '+teDoen().length+' te beoordelen':''}</span></div>`
   :`<div class="act"><b>${x.st==='ok'?'Goedgekeurd':'Afgewezen'}</b><button class="btn ghost" data-terug${dis}>Terugdraaien</button>${x.open?`<button class="btn ghost" data-xl aria-label="Excel maken">${IC.xls}<span class="txt">Excel</span></button>`:''}${rest?`<button class="btn" data-volg style="margin-left:auto">Volgende collega</button>`:''}</div>`;
  return `<div class="vw"><button class="back naar" data-go="beo">${IC.back}Alle collega's</button>
- <header class="kop"><div><h1>${esc(x.naam)}, ${esc(perNaam(x.per))}</h1><p>${x.v>1?'Versie '+x.v+', bijgewerkt ':'Ingediend '}${tijd(x.v>1?laatsteIndiening(x):x.t)}</p></div>${T?`<div><span class="groot">${nl(T.F)}</span> <span style="color:var(--muted)">uur</span></div>`:''}</header>
- ${kern}${x.open?urenTabel(x,o):''}${gesprek(x)}</div><div class="voet">${voet}</div>`}
+ <header class="kop"><div><div class="wh"><h1>${esc(x.naam)}, ${esc(perNaam(x.per))}</h1>${wis()}</div><p>${x.v>1?'Versie '+x.v+', bijgewerkt ':'Ingediend '}${tijd(x.v>1?laatsteIndiening(x):x.t)}</p></div>${T?`<div><span class="groot">${nl(T.F)}</span> <span style="color:var(--muted)">uur</span></div>`:''}</header>
+ ${kern}${x.open?urenTabel(x,o):''}${gesprek(x)}</div><div class="voet">${dagBalk(x)}${voet}</div>`}
 const laatsteIndiening=x=>{const e=x.ev.filter(e=>e.w==='s'&&e.st==='wacht'&&!e.by).pop();return e?e.t:x.u};
 // hoe staat het met de laatste vraag: gemaild, gelezen, beantwoord
 const vraagOpen=x=>!!(x.st==='vraag'&&!(x.vr&&x.vr.ant));
 function vraagStand(x){const v=x.vr;if(!v||v.ant||x.st!=='vraag')return '';const d=Math.floor((Date.now()-v.t)/864e5),r=(ok,t)=>`<li class="${ok?'ok':''}"><span aria-hidden="true">${ok?'✓':'○'}</span> ${t}</li>`;
  return `<div class="vstand"><b>Wacht op antwoord van ${esc(vn(x))}${d?', al '+dagen(d):''}</b><ul>${v.mail?r(1,'Mail verstuurd '+tijd(v.mail)):r(0,'Mail volgt nog')}${v.gel?r(1,'Gelezen in de app '+tijd(v.gel)):r(0,'Nog niet gelezen in de app')}${v.her?r(1,'Herinnering gemaild '+tijd(v.her)):r(0,'Na 2 dagen zonder antwoord gaat er vanzelf één herinnering')}</ul></div>`}
+// ===================== vragen per datum =====================
+// Klik op een of meer datums in de uren. Alles gaat in één bericht: per datum een vraag, en als je wilt iets algemeens.
+const DSEL={},DTX={};
+const dLang=k=>dg(k,{weekday:'long',day:'numeric',month:'long'}),dKort=k=>dg(k,{weekday:'short',day:'numeric',month:'short'});
+const dKeuze=x=>(DSEL[x.id]||[]).slice().sort();
+function dWissel(x,k){const l=DSEL[x.id]=DSEL[x.id]||[],i=l.indexOf(k);if(i<0)l.push(k);else l.splice(i,1)}
+// de inhoud van een bericht; bij een antwoord per datum staat de vraag erbij
+function berInh(e,x,w){w=w||[];if(!e.d)return geel(e.x,w);const q=e.re?x.ev.find(y=>y.t===e.re&&y.d):null;
+ return `${e.a?`<span class="da">${geel(e.a,w)}</span>`:''}${Object.keys(e.d).map(k=>`<span class="dd"><b>${geel(dKort(k),w)}</b>${q&&q.d[k]?`<q>${esc(q.d[k])}</q>`:''}<span>${geel(e.d[k],w)}</span></span>`).join('')}`}
+// wat er per dag gevraagd en geantwoord is, voor bij die dag in de uren
+function dagPraat(x){const o={};x.ev.forEach(e=>{if(e.d&&(e.w==='c'||e.w==='p'))for(const k in e.d)(o[k]=o[k]||[]).push(e)});return o}
+const dagRegel=(x,l)=>{if(!l)return '';const v=[...l].reverse().find(e=>e.w==='p'),a=[...l].reverse().find(e=>e.w==='c'&&(!v||e.t>v.t));return `${v?`<span class="dp"><b>${esc(v.by||'Planner')}:</b> ${esc(v.d[l.k])}</span>`:''}${a?`<span class="dp ant"><b>${esc(vn(x))}:</b> ${esc(a.d[l.k])}</span>`:v&&vraagOpen(x)?'<span class="dp hint">Nog geen antwoord</span>':''}`};
+function dagBalk(x){const l=dKeuze(x);return l.length?`<div class="dsb" role="status"><b>${dagen(l.length)} gekozen</b><span>${l.map(k=>esc(dg(k,{weekday:'short',day:'numeric'}))).join(', ')}</span><button class="btn" id="dsv">${IC.stuur}Bericht over ${l.length===1?'deze dag':'deze dagen'}</button><button class="btn ghost" id="dsx">Keuze wissen</button></div>`:''}
+function dagVraag(x){const open=x.st==='wacht'||x.st==='vraag',T=DTX[x.id]=DTX[x.id]||{a:'',d:{}},rs=regels(x),o=valtOp(x);
+ const teken=()=>{const l=dKeuze(x);if(!l.length){dicht();return}
+  $('#layer').innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="dvh" id="mdl"><form class="mbox dvm" id="dvf"><h3 id="dvh">Bericht aan ${esc(vn(x))}</h3><p class="hint" style="margin:0">Alles komt in één bericht aan. ${esc(vn(x))} kan per datum antwoorden.</p>
+  <div class="dvl">${l.map(k=>{const r=rs.find(y=>y.k===k)||{},q=r.r,op=(o.d[k]||[]).map(y=>y.t).join(', ');return `<div class="dvd"><div class="dvk"><b id="dvn-${k}">${esc(dLang(k))}</b><small>${q&&q.s?`${esc(q.s)} – ${esc(q.e)}`:q?(q.ziek?'Ziek':q.fd?'Feestdag':q.vrij?'Vrij':'Niet gewerkt'):'Niets ingevuld'}${op?', '+esc(op.toLowerCase()):''}</small><button class="back" type="button" data-dweg="${k}" aria-label="${esc(dLang(k))} weghalen">Weghalen</button></div><textarea class="t" rows="2" maxlength="500" data-dt="${k}" aria-labelledby="dvn-${k}" placeholder="Je vraag over deze dag">${esc(T.d[k]||'')}</textarea></div>`}).join('')}</div>
+  <label class="f">Algemeen, over de hele maand (mag leeg)<textarea class="t" id="dva" rows="2" maxlength="1000">${esc(T.a)}</textarea></label><div class="lgerr" id="dve" role="alert"></div>
+  <div class="act">${open?`<button class="btn" type="submit" value="1">${IC.stuur}Vraag stellen</button><button class="btn ghost" type="submit" value="0">Alleen melden</button>`:`<button class="btn" type="submit" value="0">${IC.stuur}Bericht sturen</button>`}<button class="btn ghost" type="button" id="dvx">Annuleren</button></div></form></div>`;
+  $$('[data-dt]').forEach(t=>t.oninput=()=>{T.d[t.dataset.dt]=t.value});$('#dva').oninput=()=>{T.a=$('#dva').value};$('#dvx').onclick=dicht;$('#mdl').onclick=e=>{if(e.target.id==='mdl')dicht()};
+  $$('[data-dweg]').forEach(b=>b.onclick=()=>{dWissel(x,b.dataset.dweg);delete T.d[b.dataset.dweg];render();teken()});$('#dvf').onsubmit=stuur;const e=$$('[data-dt]').find(t=>!t.value)||$('#dva');e.focus()};
+ const dicht=()=>{$('#layer').innerHTML='';const b=$('#dsv');if(b)b.focus()};
+ const stuur=async e=>{e.preventDefault();const l=dKeuze(x),a=T.a.trim(),d={};l.forEach(k=>{const t=(T.d[k]||'').trim();if(t)d[k]=t});const ks=Object.keys(d),leeg=l.filter(k=>!d[k]),vraag=!!(e.submitter&&e.submitter.value==='1');
+  if(!ks.length&&!a){$('#dve').textContent='Schrijf bij een datum of bij Algemeen wat je wilt vragen.';return}
+  // een algemene vraag bij gekozen datums: de datums gaan mee, zodat duidelijk is waar het over gaat
+  if(leeg.length&&!a){$('#dve').textContent='Bij '+leeg.map(dKort).join(', ')+' staat nog niets. Vul het in of haal de datum weg.';return}
+  leeg.forEach(k=>d[k]='Zie het algemene bericht.');const x2=[a,...Object.keys(d).sort().map(k=>'• '+dLang(k)+': '+d[k])].filter(Boolean).join('\n'),bs=$('#dvf').querySelectorAll('button');
+  bs.forEach(b=>b.disabled=true);
+  try{await stuurEv(x,{x:x2,a,d},{soort:'msg',st:vraag&&!vraagOpen(x)?'vraag':undefined});delete DSEL[x.id];delete DTX[x.id];$('#layer').innerHTML='';render();toast(`${IC.check}<span>Verstuurd. ${esc(vn(x))} ${vraag?'krijgt een mail en ziet de vraag in de app':'ziet het in de app'}.</span>`)}
+  catch(err){if($('#dve'))$('#dve').textContent=errTxt(err);bs.forEach(b=>b.disabled=false)}};
+ teken()}
 function gesprek(x){const msgs=x.ev.filter(e=>(e.w==='p'&&(e.soort==='msg'||e.soort==='reden'))||e.w==='c'),open=x.st==='wacht'||x.st==='vraag';
- const draad=`<section class="card" id="gesprek"><h2>Gesprek met ${esc(vn(x))}</h2>${msgs.length?`<div class="thread">${msgs.map(m=>`<div class="msg ${m.w==='p'?'p':'c'}">${esc(m.x)}<small>${m.w==='p'?esc(m.by||'Planner'):esc(vn(x))}, ${tijd(m.t)}</small></div>`).join('')}</div>`:''}${vraagStand(x)}
-  ${kanActie()&&x.open?`<form class="reply" id="rf"><label class="f" for="rt">${open?'Vraag of opmerking':'Bericht'}</label><textarea class="t" id="rt" rows="2" placeholder="Schrijf ${esc(vn(x))} een bericht">${esc(CON[x.id]||'')}</textarea><div class="act">${open?`<button class="btn ghost" type="submit" name="v" value="1">${IC.stuur}Vraag stellen</button><button class="btn ghost" type="submit" name="v" value="0">Alleen melden</button>`:`<button class="btn ghost" type="submit" name="v" value="0">${IC.stuur}Bericht sturen</button>`}<span class="hint" id="cst" role="status" style="margin:0">${CON[x.id]?'Concept bewaard':''}</span></div>${open?`<p class="hint" style="margin:0">Bij een vraag krijgt ${esc(vn(x))} ook een mail, en blijft de vraag staan tot er antwoord is.</p>`:''}</form>`:msgs.length?'':`<p class="hint" style="margin:0">${IK.rol==='kijk'?'Als meekijker kun je niet reageren.':IK.aan?'Nog geen berichten.':'Reageren kan zodra de planneromgeving aan staat.'}</p>`}</section>`;
+ const draad=`<section class="card" id="gesprek"><h2>Gesprek met ${esc(vn(x))}</h2>${msgs.length?`<div class="thread">${msgs.map(m=>`<div class="msg ${m.w==='p'?'p':'c'}">${berInh(m,x)}<small>${m.w==='p'?esc(m.by||'Planner'):esc(vn(x))}, ${tijd(m.t)}</small></div>`).join('')}</div>`:''}${vraagStand(x)}
+  ${kanActie()&&x.open?`<form class="reply" id="rf"><label class="f" for="rt">${open?'Vraag of opmerking':'Bericht'}</label><textarea class="t" id="rt" rows="2" placeholder="Schrijf ${esc(vn(x))} een bericht">${esc(CON[x.id]||'')}</textarea><div class="act">${open?`<button class="btn ghost" type="submit" name="v" value="1">${IC.stuur}Vraag stellen</button><button class="btn ghost" type="submit" name="v" value="0">Alleen melden</button>`:`<button class="btn ghost" type="submit" name="v" value="0">${IC.stuur}Bericht sturen</button>`}<span class="hint" id="cst" role="status" style="margin:0">${CON[x.id]?'Concept bewaard':''}</span></div>${open?`<p class="hint" style="margin:0">Bij een vraag krijgt ${esc(vn(x))} ook een mail, en blijft de vraag staan tot er antwoord is. Een vraag over bepaalde dagen? Klik dan in de uren op de datum.</p>`:''}</form>`:msgs.length?'':`<p class="hint" style="margin:0">${IK.rol==='kijk'?'Als meekijker kun je niet reageren.':IK.aan?'Nog geen berichten.':'Reageren kan zodra de planneromgeving aan staat.'}</p>`}</section>`;
  const log=x.ev.slice().reverse().map(e=>{const w=e.w==='s'?({wacht:e.x||'ingediend',vraag:'vraag gesteld',ok:'goedgekeurd',no:'afgewezen'}[e.st]||e.st)+(e.by?' door '+e.by:''):e.w==='c'?vn(x)+' reageerde':e.cor?(e.by||'Planner')+(e.cor.weg?' haalde de correctie van '+dg(e.cor.k)+' weg':' corrigeerde '+dg(e.cor.k)+': '+e.cor.s+'–'+e.cor.e+(e.cor.reden?' ('+e.cor.reden+')':'')):e.soort==='reden'?(e.by||'Planner')+' gaf een reden':(e.by||'Planner')+' stuurde een bericht';return `<li>${tijd(e.t)}: ${esc(w)}</li>`}).join('');
  return draad+`<details class="card" id="logb"><summary>Logboek (${x.ev.length})</summary><ul class="log">${log}</ul></details>`}
 function urenTabel(x,o){const rs=regels(x),T=totaal(rs),kan=kanActie(),wks=[...new Set(rs.map(r=>wkNr(r.k)))],vol=w=>rs.some(r=>r.r&&wkNr(r.k)===w);
  // eerste keer: de week met de eerste dag die opvalt, anders de eerste week met uren
  if(!wks.includes(WKK[x.id])){const k=Object.keys(o.d).sort().find(k=>o.d[k].some(y=>y.open));WKK[x.id]=k?wkNr(k):wks.find(vol)||wks[0]}
  const wk=WKK[x.id],i=wks.indexOf(wk),zie=MAANDV?rs:rs.filter(r=>wkNr(r.k)===wk),S=totaal(zie),kol=o.plan;
+ const DP=dagPraat(x),dsl=DSEL[x.id]||[],dk=(r,b)=>{const t=dg(r.k,{weekday:'short',day:'numeric'}),n=b?`<b>${t}</b>`:t;return kan&&x.open?`<button class="dk" data-dk="${r.k}" aria-pressed="${dsl.includes(r.k)}" aria-label="${esc(dLang(r.k))} kiezen voor een bericht" title="Kies deze dag voor een bericht">${n}</button>`:n},dpr=r=>{const l=DP[r.k];if(!l)return '';l.k=r.k;return dagRegel(x,l)};
  const rij=r=>{const we=[0,6].includes(new Date(r.k+'T12:00:00').getDay()),cb=kan&&!(we&&!r.r)?`<button class="edit" data-cor="${r.k}" aria-label="${dg(r.k)} corrigeren" title="Corrigeren">${IC.pen}</button>`:'',v=o.d[r.k]||[],op=v.some(y=>y.open);
   // waar de collega op ingepland stond: per blok de opdracht, met tijd en plaats
   const bl=(kol&&o.b.plan[r.k]||[]).slice().sort((a,b)=>a.s.localeCompare(b.s)),pt=bl.length,pl=kol?`<td class="ip">${pt?`<button class="plb" data-pdag="${x.m}|${r.k}" title="Bekijk deze dag">${bl.map(b=>`<span>${esc(b.t||'Zonder omschrijving')}</span><small>${esc(b.s)} – ${esc(b.e)}${b.l?', '+esc(b.l):''}</small>`).join('')}</button>`:'<small>Niets ingepland</small>'}</td>`:'';
-  const vl=v.map(y=>`<span class="vo${y.open?'':' oud'}">${esc(y.t)}</span>`).join('')+(r.bz?`<span class="bz">${esc(r.bz)}</span>`:'');
-  if(!r.r)return we&&!pt?'':`<tr class="${op?'op':'we'}"><td>${dg(r.k,{weekday:'short',day:'numeric'})}</td>${pl}<td class="iv" colspan="5">${op?vl:'Niets ingevuld'}</td><td class="c pe">${cb}</td></tr>`;
-  if(r.r.vrij||r.r.ziek||r.r.fd||r.r.off)return `<tr class="vrij"><td>${dg(r.k,{weekday:'short',day:'numeric'})}</td>${pl}<td class="iv" colspan="3">${r.r.ziek?'Ziek':r.r.fd?'Feestdag':r.r.vrij?'Vrij':'Niet gewerkt'}${vl}</td><td class="r tt">${r.c&&r.c.tot?nl(r.c.tot):''}</td><td class="br"></td><td class="c pe">${cb}</td></tr>`;
+  const vl=v.map(y=>`<span class="vo${y.open?'':' oud'}">${esc(y.t)}</span>`).join('')+(r.bz?`<span class="bz">${esc(r.bz)}</span>`:'')+dpr(r);
+  if(!r.r)return we&&!pt?'':`<tr class="${op?'op':'we'}"><td>${dk(r)}</td>${pl}<td class="iv" colspan="5">${op?vl:'Niets ingevuld'+dpr(r)}</td><td class="c pe">${cb}</td></tr>`;
+  if(r.r.vrij||r.r.ziek||r.r.fd||r.r.off)return `<tr class="vrij"><td>${dk(r)}</td>${pl}<td class="iv" colspan="3">${r.r.ziek?'Ziek':r.r.fd?'Feestdag':r.r.vrij?'Vrij':'Niet gewerkt'}${vl}</td><td class="r tt">${r.c&&r.c.tot?nl(r.c.tot):''}</td><td class="br"></td><td class="c pe">${cb}</td></tr>`;
   const was=r.cor&&r.org&&r.org.s?`<span class="was">${esc(r.org.s)} – ${esc(r.org.e)}</span>`:'',w2=f=>r.cor&&r.org&&+(r.org[f]||0)!==+(r.cor[f]||0)?`<span class="was">${nl(f==='p'?(+r.org.p||0)/60:+r.org.t||0)}</span>`:'';
-  return `<tr class="${op?'op':''}"><td><b>${dg(r.k,{weekday:'short',day:'numeric'})}</b></td>${pl}<td class="iv">${was}${op?'<b>':''}${esc(r.r.s||'')} – ${esc(r.r.e||'')}${op?'</b>':''}<span class="mob">Pauze ${nl(r.c.p)}${r.c.t?', reistijd '+nl(r.c.t):''}</span>${vl}</td><td class="r br">${w2('p')}${nl(r.c.p)}</td><td class="r br">${w2('t')}${r.c.t?nl(r.c.t):''}</td><td class="r tt"><b>${nl(r.c.tot)}</b></td><td class="r br">${r.J===null?'':sg(r.J)}</td><td class="c pe">${cb}</td></tr>`};
+  return `<tr class="${op?'op':''}"><td>${dk(r,1)}</td>${pl}<td class="iv">${was}${op?'<b>':''}${esc(r.r.s||'')} – ${esc(r.r.e||'')}${op?'</b>':''}<span class="mob">Pauze ${nl(r.c.p)}${r.c.t?', reistijd '+nl(r.c.t):''}</span>${vl}</td><td class="r br">${w2('p')}${nl(r.c.p)}</td><td class="r br">${w2('t')}${r.c.t?nl(r.c.t):''}</td><td class="r tt"><b>${nl(r.c.tot)}</b></td><td class="r br">${r.J===null?'':sg(r.J)}</td><td class="c pe">${cb}</td></tr>`};
  const nC=Object.keys(x.cor).length;
  return `<section class="card"><div class="kop"><div><h2>${MAANDV?'Hele maand':'Week '+wk}</h2></div>${MAANDV?'':`<div class="act" style="gap:.4rem"><button class="rond" data-wk="${wks[i-1]||''}" aria-label="Vorige week" ${i<1?'disabled':''}>${IC.back}</button><button class="rond" data-wk="${wks[i+1]||''}" aria-label="Volgende week" ${i>=wks.length-1?'disabled':''}>${IC.verder}</button></div>`}<button class="btn ghost sm" id="mv">${MAANDV?'Per week':'Hele maand'}</button></div>
  <div class="scroll" tabindex="0" role="region" aria-label="Dagen"><table class="t2 dagen"><thead><tr><th>Dag</th>${kol?'<th>Ingepland op</th>':''}<th>Ingevuld</th><th class="r">Pauze</th><th class="r">Reistijd</th><th class="r">Totaal</th><th class="r">Over/min</th><th></th></tr></thead><tbody>${zie.map(rij).join('')}
@@ -864,12 +963,13 @@ function prodV(){const ps=perioden();if(!ps.length)return `<h1>Overzicht</h1><di
  rij.sort({laag:(a,c)=>a.x.pct-c.x.pct,hoog:(a,c)=>c.x.pct-a.x.pct,naam:(a,c)=>a.b.naam.localeCompare(c.b.naam),reis:(a,c)=>c.x.reisG-a.x.reisG}[PSRT]);
  const af=rij.flatMap(({b})=>dagenVan(b).flatMap(d=>d.af)).sort((a,c)=>(!!a.st)-(!!c.st)||a.k.localeCompare(c.k)),open=af.filter(a=>!a.st).length;
  const nieuw=[...new Set(rij.flatMap(({b})=>Object.values(b.plan).flat().filter(x=>catVan(x.t)==='ander').map(x=>x.t)))].slice(0,12);
- const n=NORMV();
+ const n=NORMV(),vd=verdAlle();vd.onb.forEach(t=>{if(!nieuw.includes(t)&&nieuw.length<12)nieuw.push(t)});
  return `<header class="kop"><div><h1>Overzicht</h1><p>Planning en productiviteit van ${rij.length===1?'1 collega':rij.length+" collega's"}, ${pTxt()}</p></div>${pKeuze()}</header>
  ${rij.length?`${pHeld(tp,`${nl(T.prod)} van de ${nl(T.besch)} uur is training of examen.`,pStapel(tPer,T.besch,c=>`data-pcat="${c}"`,PREIS?T.reis:0))}
  <section class="card"><div class="h2">Per collega <select class="t sm r" id="psrt" aria-label="Sorteren"><option value="laag" ${PSRT==='laag'?'selected':''}>Laagste eerst</option><option value="hoog" ${PSRT==='hoog'?'selected':''}>Hoogste eerst</option><option value="reis" ${PSRT==='reis'?'selected':''}>Meeste reistijd</option><option value="naam" ${PSRT==='naam'?'selected':''}>Op naam</option></select></div>
   ${rij.map(({b,x})=>`<div class="prow"><button class="pn" data-pplan="${b.m}"><span class="av s">${esc(ini(b.naam))}</span><span><b>${esc(b.naam)}</b><small>${nl(x.besch)} uur${b.u?'':', nog niet ingediend'}</small></span></button>${pBalk(b,x)}<span class="pp"><b>${x.pct}%</b><small class="${zoneV(x.pct)==='ok'?'ngoed':'onder'}">${zoneV(x.pct)==='ok'?'Goed':'Onder de norm'}</small></span></div>`).join('')}
   <p class="hint">De streep is de norm van ${n}%. Klik op een stuk van een balk voor de dagen erachter, of op een naam voor alles van die collega. Vrij, ziek en feestdagen tellen niet mee.</p></section>
+ ${vd.h}
  <section class="card"><div class="h2">Afwijkingen van de planning ${open?`<span class="pill wacht">${open} te bekijken</span>`:'<span class="pill ok">Alles bekeken</span>'}</div>
   ${af.length?`<div class="gl">${(PTOON?af:af.slice(0,5)).map(a=>aRij(a,1)).join('')}</div><div class="act" style="margin-top:.6rem">${af.length>5?`<button class="btn ghost" id="ptoon">${PTOON?'Minder tonen':'Toon alle '+af.length}</button>`:''}${open>1&&IK.rol!=='kijk'?`<button class="btn ghost" id="pall">Alle ${open} voorstellen overnemen</button>`:''}</div><p class="hint">Een gat van meer dan een half uur, of een begin of eind dat meer dan een kwartier verschilt van de planning. Alleen planners zien wat je hier kiest.</p>`:'<p class="empty">Geen afwijkingen in deze periode.</p>'}</section>
  <details class="card" id="dreis"><summary>Reistijd per collega, samen ${nl(T.reis)} uur die meetelt</summary><div class="scroll"><table class="t2 rt"><thead><tr><th>Collega</th><th class="r">Reisdagen</th><th class="r">Ingevuld</th><th class="r">Eerste uur eraf</th><th class="r">Telt als werktijd</th><th class="r">Gemiddeld per dag</th></tr></thead><tbody>
@@ -881,6 +981,48 @@ function prodV(){const ps=perioden();if(!ps.length)return `<h1>Overzicht</h1><di
   ${REG0.map(([w,c])=>`<tr><td>${esc(w)}</td><td><i class="dot" style="--k:${kl(c)}"></i>${CATS[c].l}</td><td class="c"><label class="sw"><input type="checkbox" data-pprod="${c}" aria-label="${CATS[c].l} is productief" ${catProd(c)?'checked':''} ${IK.rol==='kijk'?'disabled':''}><span></span></label></td></tr>`).join('')}
   <tr><td>Al het andere</td><td><i class="dot" style="--k:${kl('ander')}"></i>${CATS.ander.l}</td><td class="c">nee</td></tr><tr><td>Tot een half uur leeg tussen twee blokken</td><td>Pauze</td><td class="c">nee</td></tr><tr><td>Langer leeg tussen twee blokken</td><td><i class="dot" style="--k:${kl('gat')}"></i>Een half uur pauze, de rest kies jij</td><td class="c">jij kiest</td></tr></tbody></table></div>
   <p class="hint">De norm en de indeling gelden alleen voor jouw overzicht.</p></details>`:'<div class="card"><p class="empty">Geen planning in deze periode.</p></div>'}`}
+// ===================== verdeling van het werk =====================
+// Op welk werk stond iemand ingepland, in procenten van de geplande uren. Per week, maand, kalenderjaar of alles wat bekend is.
+// Vrij, ziek en feestdagen tellen niet mee. Een maand telt alleen als de planning ervan is meegestuurd.
+let VP='maand',VK=null;
+const VPN={week:'Week',maand:'Maand',jaar:'Kalenderjaar',alles:'Hele dienstverband'};
+const maandag=k=>{const d=new Date(k+'T12:00:00');d.setDate(d.getDate()-(d.getDay()+6)%7);return dagK(d)};
+const vSl=k=>VP==='week'?maandag(k):VP==='maand'?k.slice(0,7):VP==='jaar'?k.slice(0,4):'alles';
+const vNaam=x=>{if(VP==='week'){const e=new Date(x+'T12:00:00');e.setDate(e.getDate()+6);const o={day:'numeric',month:'short'};return `Week ${wkNr(x)}, ${dg(x,o)} tot en met ${dg(dagK(e),{...o,year:'numeric'})}`}return VP==='maand'?perNaam(x):VP==='jaar'?x:'alles wat bekend is'};
+// alle geplande dagen van een collega, over alle maanden heen
+function werkDagen(m){const uit=[],ps=[...new Set(alleIt().filter(x=>x.m===m&&x.open&&(x.type==='plan'||x.type==='uren')).map(x=>x.per))].sort();
+ for(const per of ps){const b=bron(m,per);if(!b)continue;for(const k in b.plan){if(!k.startsWith(per))continue;const r=b.rows[k]&&b.rows[k].r;if(r&&(r.vrij||r.ziek||r.fd||r.off))continue;
+  const bl=(b.plan[k]||[]).map(x=>({t:String(x.t||'').trim()||'Zonder omschrijving',u:Math.max(0,(mins(x.e)-mins(x.s))/60)})).filter(x=>x.u>0);if(bl.length)uit.push({k,bl})}}
+ return uit.sort((a,c)=>a.k.localeCompare(c.k))}
+// hele procenten die samen altijd 100 zijn
+function pct100(us){const t=us.reduce((a,c)=>a+c,0)||1,r=us.map(u=>u/t*100),h=r.map(Math.floor);let n=Math.round(r.reduce((a,c)=>a+c,0))-h.reduce((a,c)=>a+c,0);r.map((x,i)=>[x-h[i],i]).sort((a,c)=>c[0]-a[0]).forEach(([,i])=>{if(n-->0)h[i]++});return h}
+const pTk=(p,u)=>u>0&&!p?'<1%':p+'%';
+function werkVan(dagen,sl){const d=dagen.filter(x=>vSl(x.k)===sl),per={},soort={},cat=new Map();let tot=0;
+ for(const x of d)for(const b of x.bl){let c=cat.get(b.t);if(!c)cat.set(b.t,c=catVan(b.t));per[c]=(per[c]||0)+b.u;(soort[c]=soort[c]||{})[b.t]=(soort[c][b.t]||0)+b.u;tot+=b.u}
+ return{per,soort,tot,cs:Object.keys(CATS).filter(c=>per[c]>0).sort((a,c)=>(a==='ander')-(c==='ander')||per[c]-per[a]),mnd:[...new Set(d.map(x=>x.k.slice(0,7)))]}}
+// van wanneer tot wanneer is de planning bekend, en welke maanden ontbreken daartussen
+function vBekend(mnd){if(!mnd.length)return '';const a=mnd[0],z=mnd[mnd.length-1],mis=[];for(let d=new Date(a+'-01T12:00:00');dagK(d).slice(0,7)<z;d.setMonth(d.getMonth()+1)){const q=dagK(d).slice(0,7);if(!mnd.includes(q))mis.push(perNaam(q))}
+ return (a===z?perNaam(a):`${perNaam(a)} tot en met ${perNaam(z)}`)+(mis.length?`, zonder ${mis.join(', ')}`:'')}
+function vKies(alle){const ks=VP==='alles'?['alles']:[...new Set(alle.map(d=>vSl(d.k)))].sort().reverse();
+ if(!VK||!ks.includes(VK)){const w=VP==='maand'||VP==='week'?ks.filter(k=>PPER&&(VP==='maand'?k===PPER:k.startsWith(PPER))):[];VK=w[0]||ks.find(k=>k<=(VP==='week'?maandag(dagK(Date.now())):dagK(Date.now())))||ks[0]||null}
+ return `<div class="seg vdk"><div class="tabs" role="group" aria-label="Periode">${Object.keys(VPN).map(k=>`<button class="${VP===k?'on':''}" aria-pressed="${VP===k}" data-vp="${k}">${VPN[k]}</button>`).join('')}</div>${VP==='alles'?'<span class="hint" style="margin:0">Vanaf de eerste maand die JobTijd kent</span>':`<select class="t sm" id="vk" aria-label="Kies ${VPN[VP].toLowerCase()}">${ks.map(k=>`<option value="${k}" ${k===VK?'selected':''}>${vNaam(k)}</option>`).join('')}</select>`}</div>`}
+const kortP=t=>{MAANDEN.forEach(m=>t=t.split(m+' ').join((m==='maart'?'mrt':m.slice(0,3))+' '));return t.replace(/ tot en met /g,' t/m ')};
+const VUIT=`<details class="uitl"><summary>Hoe wordt dit berekend?</summary><p class="hint">De procenten gaan over de uren die in Altus gepland stonden, niet over de gewerkte uren. Vrij, ziek en feestdagen tellen niet mee. De soort werk komt uit de woorden in de omschrijving, zoals "code 95" of "examen". Wat niet herkend wordt, staat onder Overig, nog indelen. Jij kiest de soort bij Norm en indeling van de planning in het Overzicht.</p><p class="hint">JobTijd kent alleen de maanden waarvan de planning is meegestuurd. Hele dienstverband telt dus vanaf de eerste bekende maand, niet vanaf de eerste werkdag.</p></details>`;
+// alle collega's naast elkaar
+function verdAlle(){const l=[...new Set(alleIt().filter(x=>x.open&&(x.type==='plan'||x.type==='uren')).map(x=>x.m))].map(m=>({m,naam:alleIt().find(x=>x.m===m&&x.open).naam,d:werkDagen(m)})),kies=vKies(l.flatMap(a=>a.d));
+ l.forEach(a=>a.w=werkVan(a.d,VK));const met=l.filter(a=>a.w.tot>0).sort((a,c)=>a.naam.localeCompare(c.naam)),geen=l.filter(a=>!a.w.tot),som={};met.forEach(a=>a.w.cs.forEach(c=>som[c]=(som[c]||0)+a.w.per[c]));
+ const cs=Object.keys(CATS).filter(c=>som[c]>0),tot=cs.reduce((t,c)=>t+som[c],0),cel=per=>{const p=pct100(cs.map(c=>per[c]||0));return cs.map((c,i)=>`<td class="r vc" style="--k:${kl(c)};--p:${p[i]}%">${per[c]?`<b>${pTk(p[i],per[c])}</b><i></i>`:'<span class="hint">–</span>'}</td>`).join('')};
+ const lang=VP==='jaar'||VP==='alles';
+ return{onb:[...new Set(met.flatMap(a=>Object.keys(a.w.soort.ander||{})))],h:`<section class="card" id="verd"><h2>Verdeling van het werk</h2>${kies}
+ ${met.length?`<div class="scroll"><table class="t2 vdt"><thead><tr><th>Collega</th>${cs.map(c=>`<th class="r">${CATS[c].l}</th>`).join('')}<th class="r">Gepland</th></tr></thead><tbody>
+ ${met.map(a=>`<tr><td><button class="pn" data-pplan="${a.m}"><span class="av s">${esc(ini(a.naam))}</span><span><b>${esc(a.naam)}</b>${lang?`<small>${kortP(vBekend(a.w.mnd))}</small>`:''}</span></button></td>${cel(a.w.per)}<td class="r">${nl(a.w.tot)} u</td></tr>`).join('')}
+ ${met.length>1?`<tr class="tot"><td>Samen</td>${cel(som)}<td class="r">${nl(tot)} u</td></tr>`:''}</tbody></table></div>`:'<p class="empty">Geen planning in deze periode.</p>'}
+ ${geen.length&&met.length?`<p class="hint">Geen planning bekend van ${esc(geen.map(a=>a.naam).join(', '))}.</p>`:''}${VUIT}</section>`}}
+// een collega: per soort werk, met de omschrijvingen eronder
+function verdEen(m){const d=werkDagen(m);if(!d.length)return '';const kies=vKies(d),w=werkVan(d,VK),p=pct100(w.cs.map(c=>w.per[c]));
+ return `<section class="card" id="verd"><h2>Verdeling van het werk</h2>${kies}
+ ${w.tot?`<div class="vdl">${w.cs.map((c,i)=>{const o=Object.entries(w.soort[c]).sort((a,b)=>b[1]-a[1]),q=o.map(x=>Math.round(x[1]/w.tot*100));return `<details><summary><span class="vn">${CATS[c].l}</span><span class="vb"><i style="--k:${kl(c)};width:${w.per[c]/w.tot*100}%"></i></span><b>${pTk(p[i],w.per[c])}</b><small>${nl(w.per[c])} u</small></summary><ul>${o.map(([t,u],j)=>`<li><span>${esc(t)}</span><b>${pTk(q[j],u)}</b><small>${nl(u)} u</small></li>`).join('')}</ul></details>`}).join('')}</div>
+ <p class="hint">${nl(w.tot)} uur gepland. ${VP==='jaar'||VP==='alles'?`Planning bekend van ${vBekend(w.mnd)}. `:''}Klik op een soort voor de omschrijvingen uit de planning.</p>`:'<p class="empty">Geen planning in deze periode.</p>'}${VUIT}</section>`}
 // per collega: tabblad Planning en reistijd
 function pMini(d){const st=[...d.b.map(x=>({s:x.s,h:`<i style="flex:${x.u};--k:${kl(x.c)}"></i>`})),...d.af.filter(a=>a.type==='gat').map(a=>({s:a.s,h:a.st==='pauze'?`<i style="flex:${a.u};background:transparent"></i>`:`<i style="flex:${a.u};--k:${kl(a.st==='prod'?'gatok':'gat')}"></i>`}))];return st.sort((a,c)=>a.s.localeCompare(c.s)).map(x=>x.h).join('')}
 function planTab(m){const ps=[...new Set(alleIt().filter(x=>x.m===m&&x.open&&(x.type==='plan'||x.type==='uren')).map(x=>x.per))].sort().reverse();
@@ -893,6 +1035,7 @@ function planTab(m){const ps=[...new Set(alleIt().filter(x=>x.m===m&&x.open&&(x.
   return `<button class="cd${d.afw?' afw':''}${uit?' uit':''}" style="grid-column:${Math.min(wd,4)+1}" data-pdag="${m}|${d.k}"><span class="dn">${dn.getDate()}${wd>4?' (weekend)':''}</span>${d.afw?`<small>${d.afw}</small>`:`<span class="mini">${pMini(d)}</span><small>${esc(d.b[0]?d.b[0].t:'niets gepland')}</small>`}${d.r&&d.r.r&&+d.r.r.t?`<em>${nl(+d.r.r.t)} u reis</em>`:''}${d.af.some(a=>!a.st)?'<em class="gw2">afwijking</em>':''}</button>`}).join('');
  return `<div class="kop"><div><b>Planning en reistijd, ${pTxt()}</b><small>${b.u?'Uit de planning en de ingediende uren':'Uit de planning, uren nog niet ingediend'}</small></div><div class="seg"><select class="t sm" id="pper" aria-label="Maand">${ps.map(p=>`<option value="${p}" ${p===PPER?'selected':''}>${perNaam(p)}</option>`).join('')}</select><label class="chk"><input type="checkbox" id="preis" ${PREIS?'checked':''}> Reistijd meetellen als niet-productief</label></div></div>
  ${pHeld(x.pct,`${nl(x.prod)} van de ${nl(x.besch)} uur is training of examen.${x.afw?` ${nl(x.afw)} uur gepland op vrije of zieke dagen telt niet mee.`:''}`,pStapel(x.per,x.besch,c=>`data-pdf="${c}"`,PREIS?x.reisG:0))}
+ ${verdEen(m)}
  <div class="two"><section class="card"><h2>Afwijkingen van de planning</h2>${af.length?`<div class="gl">${(PTOON?af:af.slice(0,5)).map(a=>aRij(a,0)).join('')}</div>${af.length>5?`<button class="btn ghost" id="ptoon" style="margin-top:.6rem">${PTOON?'Minder tonen':'Toon alle '+af.length}</button>`:''}`:'<p class="empty">Geen afwijkingen.</p>'}</section>
  <section class="card"><h2>Reistijd</h2><div class="kpis"><div class="kpi"><b>${nl(x.reis)}</b><span>Ingevuld</span><small>${x.reisD} reisdag${x.reisD===1?'':'en'}</small></div><div class="kpi"><b>−${nl(x.reis-x.reisG)}</b><span>Eerste uur eraf</span><small>per reisdag</small></div><div class="kpi"><b>${nl(x.reisG)}</b><span>Telt als werktijd</span><small>komt in de Excel</small></div></div>
   ${wks.length>1&&rd.length?`<div class="wbars">${wks.map(a=>`<div class="wb"><span class="st"><i class="mee" style="height:${a.g/mx*100}%"></i><i class="af" style="height:${(a.t-a.g)/mx*100}%"></i></span><b>${nl(a.t)}</b><small>wk ${a.w}</small></div>`).join('')}</div><div class="leg"><span><i style="--k:var(--ok)"></i>Telt als werktijd</span><span><i style="--k:var(--edge)"></i>Eerste uur eraf</span></div>`:''}
@@ -934,7 +1077,8 @@ function pBind(root){root=root||document;
  root.querySelectorAll('[data-afw]').forEach(b=>b.onclick=()=>{const p=b.dataset.afw.split('|');pBeoordeel(p[0],p[1]+'|'+p[2],p[3])});
  root.querySelectorAll('tr[data-pplan]').forEach(g=>g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}})}
 function prodBind(){pBind(document.getElementById('main'));
- const o=$('#pper');if(o)o.onchange=()=>{PPER=o.value;PWK='maand';render()};const w=$('#pwk');if(w)w.onchange=()=>{PWK=w.value;render()};
+ $$('[data-vp]').forEach(b=>b.onclick=()=>{VP=b.dataset.vp;VK=null;render();const n=$(`[data-vp="${VP}"]`);if(n)n.focus({preventScroll:true})});const vk=$('#vk');if(vk)vk.onchange=()=>{VK=vk.value;render();$('#vk').focus({preventScroll:true})};
+ const o=$('#pper');if(o)o.onchange=()=>{PPER=o.value;PWK='maand';if(VP==='maand'||VP==='week')VK=null;render()};const w=$('#pwk');if(w)w.onchange=()=>{PWK=w.value;render()};
  const r=$('#preis');if(r)r.onchange=()=>{PREIS=r.checked;render()};const s=$('#psrt');if(s)s.onchange=()=>{PSRT=s.value;render()};
  const n=$('#pnorm');if(n){n.oninput=()=>{$('#pnormv').textContent=n.value+'%'};n.onchange=()=>pInstel({norm:+n.value})}
  $$('[data-pprod]').forEach(c=>c.onchange=()=>{const p=Object.assign({},inst().prod,{[c.dataset.pprod]:c.checked});pInstel({prod:p})});
@@ -954,6 +1098,7 @@ function bind(){prodBind();berBind();if($('#colNieuw'))$('#colNieuw').onclick=co
  if(x){
   kl('[data-ok]',()=>beoordeel(x,'ok'));kl('[data-no]',()=>{AFW={id:x.id,t:''};render();$('#red').focus()});
   kl('[data-volg]',()=>{const n=volgende(x);if(n)go('beo',n.id)});kl('[data-terug]',()=>{verstuurWachtrij();terug(x)});kl('[data-xl]',()=>maakExcel(x));kl('[data-cor]',b=>corrigeer(x,b.dataset.cor));
+  kl('[data-dk]',b=>{const k=b.dataset.dk;dWissel(x,k);render();const n=$(`[data-dk="${k}"]`);if(n)n.focus({preventScroll:true})});kl('#dsv',()=>dagVraag(x));kl('#dsx',()=>{delete DSEL[x.id];delete DTX[x.id];render()});
   kl('[data-wk]',b=>{WKK[x.id]=+b.dataset.wk;render()});kl('#mv',()=>{MAANDV=!MAANDV;ls.set('jtp-maand',MAANDV?'1':'0');render()});kl('.plb',b=>{const[m,k]=b.dataset.pdag.split('|');PPER=x.per;pDag(m,k)});
   const af=$('#af');if(af){$('#red').oninput=()=>{AFW.t=$('#red').value};$('#afx').onclick=()=>{AFW=null;render()};
    af.onsubmit=async e=>{e.preventDefault();const r=$('#red').value.trim();if(!r){$('#afe').textContent='Vul eerst een reden in.';$('#red').focus();return}
