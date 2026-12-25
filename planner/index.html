@@ -81,7 +81,12 @@ input[type=range]{accent-color:var(--action);width:100%}
 .maxi{border:1px solid var(--line);background:var(--surface);color:var(--fg);font:600 max(.875rem,13px)/1.2 var(--font);border-radius:max(.7rem,10px);min-height:max(2.6rem,34px);padding:.3rem .5rem;cursor:pointer;width:100%}.maxi[aria-pressed=true]{background:var(--fg);color:var(--surface);border-color:var(--fg)}
 
 /* zoom: alles is in rem, dus de letterhoogte van de pagina bepaalt hoeveel er past. De knoppen zelf worden nooit te klein. */
-.zoom{display:flex;align-items:center;background:var(--fld);border-radius:max(.7rem,10px);padding:3px;font-size:max(.875rem,13px)}.zoom button{border:0;background:none;color:var(--fg);font:inherit;font-weight:600;min-height:max(2.4rem,32px);min-width:max(2.4rem,32px);border-radius:max(.55rem,8px);cursor:pointer;padding:0}.zoom button:hover:not(:disabled){background:var(--surface)}.zoom button:disabled{opacity:.35;cursor:default}.zoom .zp{flex:1;font-variant-numeric:tabular-nums}.zoom .zk{font-size:1.35em;line-height:1}
+.ondk{display:flex;align-items:center;gap:6px;flex:none}.zoom{display:flex;align-items:center}
+.ondk button{position:relative;border:1px solid transparent;background:none;color:var(--fg);font:600 13px/1 var(--font);min-width:30px;height:28px;border-radius:8px;padding:0;display:grid;place-items:center;cursor:pointer}.ondk button:hover:not([aria-disabled=true]){background:var(--fld);border-color:var(--edge)}.ondk button[aria-disabled=true]{color:color-mix(in srgb,var(--fg) 38%,transparent);cursor:default}.ondk .zp{min-width:46px;font-variant-numeric:tabular-nums}.ondk svg{width:17px;height:17px}
+/* tekstwolkje boven de knop, bij de muis erop of met de Tab-toets */
+.ondk button::after{content:attr(data-w);position:absolute;bottom:calc(100% + 11px);left:50%;translate:-50% 4px;background:var(--fg);color:var(--surface);font:600 13px/1.3 var(--font);white-space:nowrap;padding:8px 12px;border-radius:10px;box-shadow:0 8px 20px -6px rgba(0,0,0,.45)}.ondk button::before{content:'';position:absolute;bottom:calc(100% + 6px);left:50%;width:11px;height:11px;margin-left:-5.5px;rotate:45deg;background:var(--fg)}
+.ondk button::before,.ondk button::after{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .14s,translate .14s,visibility .14s}.ondk button:hover::before,.ondk button:hover::after,.ondk button:focus-visible::before,.ondk button:focus-visible::after{opacity:1;visibility:visible}.ondk button:hover::after,.ondk button:focus-visible::after{translate:-50% 0}
+.ondk #theme::after{left:auto;right:-4px;translate:0 4px}.ondk #theme:hover::after,.ondk #theme:focus-visible::after{translate:0 0}@media(prefers-reduced-motion:reduce){.ondk button::before,.ondk button::after{transition:none}}
 #app{display:none;min-height:calc(100dvh - var(--eh));grid-template-columns:13.5rem minmax(0,1fr)}#app.on{display:grid}
 .side{background:var(--surface);border-right:1px solid var(--line);padding:1.25rem .85rem;display:flex;flex-direction:column;gap:1.1rem;position:sticky;top:0;height:calc(100dvh - var(--eh));overflow-y:auto}
 .brand{display:flex;align-items:center;gap:.6rem;padding:0 .4rem}.brand .ic0{width:2.6rem;flex:none}
@@ -91,8 +96,7 @@ nav button svg{flex:none;width:1.25rem;height:1.25rem}nav button:hover{color:var
 nav .n{margin-left:auto;min-width:1.6rem;text-align:center;background:var(--action);color:var(--on-action);border-radius:99px;font-size:.8125rem;padding:.1rem .45rem;font-weight:700}
 .sfoot{margin-top:auto;display:grid;gap:.6rem}
 .sfoot .back{font-size:.875rem;padding:0 .4rem;text-align:left}
-.theme{display:flex;background:var(--fld);border-radius:var(--r2);padding:3px}
-.theme button{flex:1;border:0;background:transparent;border-radius:var(--r1);min-height:2.25rem;font-size:.8125rem;font-weight:600;color:var(--muted);padding:0}.theme button.on{background:var(--surface);color:var(--fg)}.theme svg{display:none}
+
 .me{display:flex;align-items:center;gap:.6rem;line-height:1.25;padding:0 .4rem}.me>span:nth-child(2){flex:1}.me b{display:block;font-size:.875rem;overflow:hidden;text-overflow:ellipsis}.me small{display:block;font-size:.8125rem;color:var(--muted)}
 #uit{width:2.5rem;height:2.5rem}
 #main{display:block}
@@ -155,17 +159,17 @@ table.t2 .r{text-align:right;white-space:nowrap}table.t2 .c{text-align:center}
 .hp{width:min(24rem,calc(100vw - 2.2rem));max-height:calc(100dvh - var(--hb,0px) - 6.6rem);overflow-y:auto;background:var(--surface);border:1px solid var(--edge);border-radius:var(--r2);box-shadow:0 18px 44px -12px rgba(0,0,0,.5);padding:1rem;display:grid;gap:.8rem}.hp .kop{display:flex;align-items:center;justify-content:space-between}.hp .rond{font-size:1.4rem;line-height:1}.hpl{display:grid;gap:1rem;max-height:18rem;overflow-y:auto}.hpl article{display:grid;gap:.45rem}.hpl article>small{color:var(--muted)}.hpl .msg.c{justify-self:end;background:var(--bluesoft)}.hpl .msg.p{justify-self:start;background:var(--fld)}.hr{display:flex;gap:.5rem}.hr .t{flex:1}#hf{display:grid;gap:.55rem;border-top:1px solid var(--line);padding-top:.8rem}#hf .tabs{justify-self:start}.hpl+#hf .t{min-height:3rem}
 #main .vw{padding-bottom:5.5rem}
 /* vast onderaan het venster; --eh is de hoogte ervan, en alles wat onderaan staat houdt die ruimte vrij */
-:root{--eh:1.7rem}.eig{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);color:var(--muted);font-size:max(.75rem,11px);line-height:1.35;padding:.3rem 1rem;text-align:center}body{padding-bottom:var(--eh)}
+:root{--eh:1.7rem}.eig{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);color:var(--muted);font-size:max(.75rem,11px);line-height:1.35;padding:3px 12px;text-align:center;display:flex;align-items:center;gap:16px}.eig>span{flex:1}body{padding-bottom:var(--eh)}
 .thread{display:grid;gap:.5rem;margin-bottom:.9rem}
 .msg{max-width:85%;padding:.6rem .85rem;border-radius:var(--r2);white-space:pre-line;overflow-wrap:anywhere}.msg.p{background:var(--bluesoft);justify-self:end}.msg.c{background:var(--fld);justify-self:start}
 .msg small{display:block;color:var(--muted);font-size:.8125rem;margin-top:.15rem}
 .vstand{margin:0 0 .9rem;padding:.8rem 1rem;background:var(--fld);border-radius:var(--r2);font-size:.875rem}.vstand ul{list-style:none;margin:.3rem 0 0;padding:0;display:grid;gap:.2rem;color:var(--muted)}.vstand .ok{color:var(--fg)}
 .reply{display:grid;gap:.7rem}
 .log{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;font-size:.875rem;color:var(--muted)}
-@media(max-width:1280px) and (min-width:761px){.zoom{flex-direction:column-reverse;align-self:stretch}.zoom button{width:100%}#app.on{grid-template-columns:6.4rem minmax(0,1fr)}.side{padding:1rem .6rem;align-items:center}.brand{padding:0}.brand .wm,.sfoot .theme,.sfoot .back,.me>span:nth-child(2),.me .av{display:none}nav button{flex-direction:column;gap:.15rem;padding:.5rem .1rem;font-size:.8125rem;position:relative}nav{width:100%}nav .n{position:absolute;top:.1rem;right:.5rem;margin:0}.beo{grid-template-columns:16rem minmax(0,1fr)}}
-@media(max-width:760px){.zoom,.maxi,.mgreep{display:none!important}.side nav button{font-size:.8125rem;padding:.4rem .1rem;position:relative;letter-spacing:-.01em}.side nav .n{position:absolute;top:-.35rem;right:0;margin:0;transform:scale(.85)}}
+@media(max-width:1280px) and (min-width:761px){#app.on{grid-template-columns:6.4rem minmax(0,1fr)}.side{padding:1rem .6rem;align-items:center}.brand{padding:0}.brand .wm,.sfoot .back,.me>span:nth-child(2),.me .av{display:none}nav button{flex-direction:column;gap:.15rem;padding:.5rem .1rem;font-size:.8125rem;position:relative}nav{width:100%}nav .n{position:absolute;top:.1rem;right:.5rem;margin:0}.beo{grid-template-columns:16rem minmax(0,1fr)}}
+@media(max-width:760px){.ondk,.maxi,.mgreep{display:none!important}.side nav button{font-size:.8125rem;padding:.4rem .1rem;position:relative;letter-spacing:-.01em}.side nav .n{position:absolute;top:-.35rem;right:0;margin:0;transform:scale(.85)}}
 @media(max-width:900px){.two{grid-template-columns:1fr}}
-@media(max-width:760px){#app.on{grid-template-columns:1fr;grid-template-rows:auto 1fr}.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:.9rem .8rem .7rem;display:grid;grid-template-columns:1fr auto;gap:.7rem}.side nav{grid-column:1/-1;grid-row:2;display:flex}.side nav button{flex:1 1 auto;justify-content:center;padding:.4rem .35rem;gap:.35rem;font-size:.875rem;min-height:2.75rem}.side nav button svg{display:none}nav .n{margin:0;min-width:1.35rem;padding:.05rem .35rem}.sfoot .theme,.sfoot .back,.me>span:nth-child(2),.me .av{display:none}.sfoot{margin:0}
+@media(max-width:760px){#app.on{grid-template-columns:1fr;grid-template-rows:auto 1fr}.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:.9rem .8rem .7rem;display:grid;grid-template-columns:1fr auto;gap:.7rem}.side nav{grid-column:1/-1;grid-row:2;display:flex}.side nav button{flex:1 1 auto;justify-content:center;padding:.4rem .35rem;gap:.35rem;font-size:.875rem;min-height:2.75rem}.side nav button svg{display:none}nav .n{margin:0;min-width:1.35rem;padding:.05rem .35rem}.sfoot .back,.me>span:nth-child(2),.me .av{display:none}.sfoot{margin:0}
  .beo{display:block;min-height:0}.lijst{position:static;height:auto;border-right:0}.beo:not(.open) .det,.beo.open .lijst{display:none}.naar{display:inline-flex;justify-self:start}.voet .btn{flex:1 1 auto}.voet .r{width:100%;margin:0;text-align:center}}
 
 /* op een telefoon wordt elke dag, en bij Beheer elke persoon, een blokje onder elkaar */
@@ -316,13 +320,13 @@ mark{background:light-dark(#FFE08A,#6B5200);color:inherit;border-radius:.2rem}.m
   <aside class="side" id="side">
     <div class="brand"><span class="ic0" id="sbLogo"></span><span class="wm"><b>JobTijd</b><small>Planneromgeving</small></span></div>
     <nav id="nav" aria-label="Hoofdmenu"></nav>
-    <div class="sfoot"><button class="back" id="ntf" hidden>Meldingen op deze computer aanzetten</button><button class="maxi" id="maxi" title="Zoveel mogelijk op het scherm, nog goed leesbaar">Alles in beeld</button><div class="zoom" id="zoom" role="group" aria-label="Grootte van het scherm"></div><div class="theme" id="theme" role="group" aria-label="Weergave"></div>
+    <div class="sfoot"><button class="back" id="ntf" hidden>Meldingen op deze computer aanzetten</button><button class="maxi" id="maxi" title="Zoveel mogelijk op het scherm, nog goed leesbaar">Alles in beeld</button>
       <div class="me"><span class="av s" id="meAv"></span><span><b id="meNaam"></b><small id="meRol"></small></span><button class="rond" id="uit" title="Op slot" aria-label="Scherm op slot zetten"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div></div>
   </aside>
   <button class="mgreep" id="mgreep" aria-controls="side"></button>
   <main id="main"></main>
 </div>
-<footer id="eig" class="eig">© 2026 Jelle Rotensen, Dwarscode. Alle rechten voorbehouden. Kopiëren of gebruiken mag alleen met schriftelijke toestemming.</footer>
+<footer id="eig" class="eig"><span>© 2026 Jelle Rotensen, Dwarscode. Alle rechten voorbehouden. Kopiëren of gebruiken mag alleen met schriftelijke toestemming.</span><div class="ondk"><div class="zoom" id="zoom" role="group" aria-label="Grootte van het scherm"></div><button type="button" id="theme"></button></div></footer>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <div id="hulp" hidden></div>
 <div id="layer"></div>
@@ -399,10 +403,12 @@ const IC={chat:sv('<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/>
  undo:sv('<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>'),bell:sv('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z M10 20a2 2 0 0 0 4 0"/>'),info:sv('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>')};
 
 // ===================== weergave =====================
+const DKM=matchMedia('(prefers-color-scheme: dark)'),isDonker=()=>TH==='dark'||TH==='auto'&&DKM.matches;
 let TH=ls.get('jtp-theme')||'auto';
 function zetTheme(v){TH=v;ls.set('jtp-theme',v);if(v==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',v);
- $('#theme').innerHTML=[['auto','Auto'],['light','Licht'],['dark','Donker']].map(([k,l])=>`<button data-th="${k}" class="${TH===k?'on':''}" title="${l}" aria-pressed="${TH===k}">${IC[k==='light'?'sun':k==='dark'?'moon':'auto']}<span>${l}</span></button>`).join('');
- $$('[data-th]').forEach(b=>b.onclick=()=>zetTheme(b.dataset.th))}
+ const d=isDonker(),t=d?'Lichte weergave':'Donkere weergave',b=$('#theme');b.innerHTML=IC[d?'sun':'moon'];b.dataset.w=t;b.setAttribute('aria-label',t)
+ b.onclick=()=>zetTheme(isDonker()?'light':'dark')}
+DKM.addEventListener('change',()=>zetTheme(TH));
 zetTheme(TH);
 
 // ===================== inloggen =====================
@@ -447,8 +453,12 @@ const ZMQ=[...document.styleSheets].flatMap(x=>{try{return[...x.cssRules]}catch(
 function zoom(){const z=innerWidth<=760?1:ZM/100,t=z===1?'':z*100+'%';
  if(document.documentElement.style.fontSize!==t||zoom.z!==z){zoom.z=z;document.documentElement.style.fontSize=t;ZMQ.forEach(([r,o])=>{r.media.mediaText=z===1?o:o.replace(/([\d.]+)px/g,(m,n)=>Math.round(n*z)+'px')})}
  const h=document.documentElement.classList;h.toggle('klein',z<1);h.toggle('dicht',!!DICHT&&innerWidth>760);$('#maxi').setAttribute('aria-pressed',!!DICHT);
- const i=ZST.indexOf(ZM);$('#zoom').innerHTML=`<button class="zk" data-z="-1" aria-label="Kleiner, meer op het scherm" title="Kleiner, meer op het scherm" ${i?'':'disabled'}>−</button><button class="zp" data-z="0" aria-label="Grootte ${ZM}%, klik voor 100%" title="Terug naar 100%">${ZM}%</button><button class="zk" data-z="1" aria-label="Groter" title="Groter" ${i<ZST.length-1?'':'disabled'}>+</button>`}
-$('#zoom').onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;const d=+b.dataset.z;ZM=d?ZST[Math.max(0,Math.min(ZST.length-1,ZST.indexOf(ZM)+d))]:100;ls.set('jtp-zoom',ZM);zoom();const n=$(`#zoom [data-z="${d}"]`);(n.disabled?$('#zoom .zp'):n).focus()};
+ const i=ZST.indexOf(ZM);const zi=x=>`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${x}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,g=$('#zoom');
+ // de knoppen blijven staan en krijgen alleen nieuwe tekst, zodat het wolkje rustig in beeld blijft
+ if(!g.firstChild)g.innerHTML=[[-1,'zk',zi('M3 8h10')],[0,'zp',''],[1,'zk',zi('M3 8h10M8 3v10')]].map(([d,k,l])=>`<button type="button" class="${k}" data-z="${d}">${l}</button>`).join('');
+ const [mn,pr,pl]=g.children,w=(b,t,uit)=>{b.dataset.w=t;b.setAttribute('aria-label',t);b.setAttribute('aria-disabled',!!uit)};pr.textContent=ZM+'%';
+ w(mn,i?'Kleiner, meer op het scherm':'Kleiner kan niet',!i);w(pr,ZM===100?'Normale grootte':'Terug naar 100%');w(pl,i<ZST.length-1?'Groter':'Groter kan niet',i===ZST.length-1)}
+$('#zoom').onclick=e=>{const b=e.target.closest('[data-z]');if(!b||b.getAttribute('aria-disabled')==='true')return;const d=+b.dataset.z;ZM=d?ZST[Math.max(0,Math.min(ZST.length-1,ZST.indexOf(ZM)+d))]:100;ls.set('jtp-zoom',ZM);zoom()};
 $('#maxi').onclick=()=>{if(DICHT){const[a,b]=DICHT.split(',');ZM=ZST.includes(+a)?+a:100;MAANDV=b==='1';DICHT=''}else{DICHT=ZM+','+(MAANDV?1:0);ZM=Math.min(ZM,ZLEES);MAANDV=true}
  ls.set('jtp-dicht',DICHT);ls.set('jtp-zoom',ZM);ls.set('jtp-maand',MAANDV?'1':'0');zoom();if(PRIV)render()};
 let MDICHT=ls.get('jtp-menu')==='1';
