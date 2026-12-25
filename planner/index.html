@@ -83,10 +83,8 @@ input[type=range]{accent-color:var(--action);width:100%}
 /* zoom: alles is in rem, dus de letterhoogte van de pagina bepaalt hoeveel er past. De knoppen zelf worden nooit te klein. */
 .ondk{display:flex;align-items:center;gap:6px;flex:none}.zoom{display:flex;align-items:center}
 .ondk button{position:relative;border:1px solid transparent;background:none;color:var(--fg);font:600 13px/1 var(--font);min-width:30px;height:28px;border-radius:8px;padding:0;display:grid;place-items:center;cursor:pointer}.ondk button:hover:not([aria-disabled=true]){background:var(--fld);border-color:var(--edge)}.ondk button[aria-disabled=true]{color:color-mix(in srgb,var(--fg) 38%,transparent);cursor:default}.ondk .zp{min-width:46px;font-variant-numeric:tabular-nums}.ondk svg{width:17px;height:17px}
-/* tekstwolkje boven de knop, bij de muis erop of met de Tab-toets */
-.ondk button::after{content:attr(data-w);position:absolute;bottom:calc(100% + 11px);left:50%;translate:-50% 4px;background:var(--fg);color:var(--surface);font:600 13px/1.3 var(--font);white-space:nowrap;padding:8px 12px;border-radius:10px;box-shadow:0 8px 20px -6px rgba(0,0,0,.45)}.ondk button::before{content:'';position:absolute;bottom:calc(100% + 6px);left:50%;width:11px;height:11px;margin-left:-5.5px;rotate:45deg;background:var(--fg)}
-.ondk button::before,.ondk button::after{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .14s,translate .14s,visibility .14s}.ondk button:hover::before,.ondk button:hover::after,.ondk button:focus-visible::before,.ondk button:focus-visible::after{opacity:1;visibility:visible}.ondk button:hover::after,.ondk button:focus-visible::after{translate:-50% 0}
-.ondk #theme::after{left:auto;right:-4px;translate:0 4px}.ondk #theme:hover::after,.ondk #theme:focus-visible::after{translate:0 0}@media(prefers-reduced-motion:reduce){.ondk button::before,.ondk button::after{transition:none}}
+/* een tekstwolkje voor het hele portaal: staat er meteen, zonder wachttijd of overgang */
+#tip{position:fixed;left:0;top:0;z-index:200;pointer-events:none;max-width:min(300px,calc(100vw - 16px));background:var(--fg);color:var(--surface);font:600 13px/1.35 var(--font);padding:7px 11px;border-radius:10px;box-shadow:0 8px 20px -6px rgba(0,0,0,.45)}#tip[hidden]{display:none}#tip i{position:absolute;width:10px;height:10px;margin:-5px;rotate:45deg;background:var(--fg)}
 #app{display:none;min-height:calc(100dvh - var(--eh));grid-template-columns:13.5rem minmax(0,1fr)}#app.on{display:grid}
 .side{background:var(--surface);border-right:1px solid var(--line);padding:1.25rem .85rem;display:flex;flex-direction:column;gap:1.1rem;position:sticky;top:0;height:calc(100dvh - var(--eh));overflow-y:auto}
 .brand{display:flex;align-items:center;gap:.6rem;padding:0 .4rem}.brand .ic0{width:2.6rem;flex:none}
@@ -152,9 +150,9 @@ table.t2 .r{text-align:right;white-space:nowrap}table.t2 .c{text-align:center}
 .nt{background:var(--action);color:var(--on-action);border-radius:99px;min-width:1.6rem;padding:.15rem .45rem;text-align:center;font-weight:700;font-size:.875rem;flex:none}.niet .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.niet .nogn{background:var(--surface);color:var(--fg);border:0;margin:0;padding:.9rem clamp(1rem,2.4vw,1.9rem) 1.1rem}
 .dicht .nt,.dicht .niet .nm,.dicht .dp,.dicht .eig,.dicht .vdl small,.dicht .dsb{font-size:max(.8125rem,11px)}.dicht .niet>summary{min-height:2.2rem;padding-top:.1rem;padding-bottom:.1rem}
 #hulp{position:fixed;z-index:20;right:1.1rem;bottom:calc(var(--hb,0px) + 1rem);display:grid;gap:.7rem;justify-items:end;pointer-events:none}#hulp[hidden]{display:none}#hulp>*{pointer-events:auto}
-.hb{position:relative;width:3.4rem;height:3.4rem;border-radius:99px;border:0;background:var(--blue);color:light-dark(#fff,#10131A);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px -6px rgba(0,0,0,.5)}.hb svg{width:1.7rem;height:1.7rem}.hb{width:auto;min-width:3.4rem;padding:0;grid-template-columns:0fr 3.4rem;transition:grid-template-columns .28s cubic-bezier(.3,.7,.3,1),transform .28s cubic-bezier(.3,1.6,.5,1),box-shadow .28s}.hbt{overflow:hidden;min-width:0;white-space:nowrap;text-align:left;opacity:0;transition:opacity .18s}.hbt b,.hbt small{display:block;line-height:1.3;padding-left:1.3rem}.hbt small{font-size:.8125rem}
+.hb{position:relative;width:3.4rem;height:3.4rem;border-radius:99px;border:0;background:var(--blue);color:light-dark(#fff,#10131A);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px -6px rgba(0,0,0,.5)}.hb svg{width:1.7rem;height:1.7rem}.hb{width:auto;min-width:3.4rem;padding:0;grid-template-columns:0fr 3.4rem;transition:grid-template-columns .14s cubic-bezier(.3,.7,.3,1),transform .16s cubic-bezier(.3,1.6,.5,1),box-shadow .14s}.hbt{overflow:hidden;min-width:0;white-space:nowrap;text-align:left;opacity:0;transition:opacity .1s}.hbt b,.hbt small{display:block;line-height:1.3;padding-left:1.3rem}.hbt small{font-size:.8125rem}
 .hb[aria-expanded=false]:focus-visible{grid-template-columns:1fr 3.4rem}.hb[aria-expanded=false]:focus-visible .hbt{opacity:1}
-@media(hover:hover){.hb[aria-expanded=false]:hover{grid-template-columns:1fr 3.4rem;transform:translateY(-4px) scale(1.04);box-shadow:0 16px 30px -8px rgba(0,0,0,.55)}.hb[aria-expanded=false]:hover .hbt{opacity:1;transition-delay:.08s}}
+@media(hover:hover){.hb[aria-expanded=false]:hover{grid-template-columns:1fr 3.4rem;transform:translateY(-4px) scale(1.04);box-shadow:0 16px 30px -8px rgba(0,0,0,.55)}.hb[aria-expanded=false]:hover .hbt{opacity:1}}
 @media(prefers-reduced-motion:reduce){.hb,.hbt{transition:none}.hb[aria-expanded=false]:hover{transform:none}}.hb .n{position:absolute;top:-.25rem;right:-.25rem;background:var(--action);color:var(--on-action);border-radius:99px;min-width:1.5rem;padding:.1rem .4rem;font:700 .8125rem/1.3 var(--font);text-align:center}
 .hp{width:min(24rem,calc(100vw - 2.2rem));max-height:calc(100dvh - var(--hb,0px) - 6.6rem);overflow-y:auto;background:var(--surface);border:1px solid var(--edge);border-radius:var(--r2);box-shadow:0 18px 44px -12px rgba(0,0,0,.5);padding:1rem;display:grid;gap:.8rem}.hp .kop{display:flex;align-items:center;justify-content:space-between}.hp .rond{font-size:1.4rem;line-height:1}.hpl{display:grid;gap:1rem;max-height:18rem;overflow-y:auto}.hpl article{display:grid;gap:.45rem}.hpl article>small{color:var(--muted)}.hpl .msg.c{justify-self:end;background:var(--bluesoft)}.hpl .msg.p{justify-self:start;background:var(--fld)}.hr{display:flex;gap:.5rem}.hr .t{flex:1}#hf{display:grid;gap:.55rem;border-top:1px solid var(--line);padding-top:.8rem}#hf .tabs{justify-self:start}.hpl+#hf .t{min-height:3rem}
 #main .vw{padding-bottom:5.5rem}
@@ -183,10 +181,12 @@ table.t2 .r{text-align:right;white-space:nowrap}table.t2 .c{text-align:center}
 :root{--mb:13.5rem;--sw:13.5rem;--rand:color-mix(in srgb,var(--accent) 24%,var(--surface))}
 @media(max-width:1280px) and (min-width:761px){:root{--mb:6.4rem;--sw:6.4rem}}
 @media(min-width:761px){#app.on{grid-template-columns:var(--mb) minmax(0,1fr)!important}.side{width:var(--sw)}html.zmenu{--mb:max(3.7rem,52px);--sw:var(--mb)}}
+/* Beheer staat los van de rest, helemaal onderin de zijbalk (op de telefoon gewoon in de rij) */
+@media(min-width:761px){.side{gap:0}.side #nav{display:contents}.side #nav button{order:1;flex:none;margin-top:.35rem}.side .brand{margin-bottom:.75rem}.side .sfoot{order:2;margin-top:auto;padding-top:1.1rem}.side #nav [data-go=beheer]{order:3;margin-top:.7rem}}@media(max-width:1280px) and (min-width:761px){html:not(.zmenu) #nav button{width:100%}}
 /* ingeklapt menu: smalle balk met het logo en de naam een kwartslag gedraaid, daaronder alleen de pictogrammen */
-@media(min-width:761px){html.zmenu .side{padding:1rem 0 .8rem;align-items:center;gap:1.1rem;overflow-x:hidden;scrollbar-width:none}
+@media(min-width:761px){html.zmenu .side{padding:1rem 0 .8rem;align-items:center;overflow-x:hidden;scrollbar-width:none}
 html.zmenu .brand{writing-mode:vertical-rl;rotate:180deg;padding:0;flex:none}html.zmenu .brand .ic0{rotate:90deg;width:2.3rem;height:2.3rem}html.zmenu .brand .wm{display:block;white-space:nowrap}
-html.zmenu #nav{width:auto;display:grid;gap:.35rem}html.zmenu #nav button{width:max(2.7rem,40px);height:max(2.7rem,40px);min-height:0;padding:0;display:grid;place-items:center;position:relative}
+html.zmenu #nav button{width:max(2.7rem,40px);height:max(2.7rem,40px);min-height:0;padding:0;display:grid;place-items:center;position:relative}
 html.zmenu #nav button>span:not(.n){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}html.zmenu #nav .n{position:absolute;top:-.3rem;right:-.3rem;margin:0;min-width:1.25rem;padding:.05rem .3rem;font-size:max(.72rem,11px)}
 html.zmenu .sfoot>:not(.me),html.zmenu .me>:not(#uit){display:none!important}html.zmenu .sfoot .me{padding:0;border:0;justify-content:center}}
 .wh{display:flex;align-items:center;gap:.6rem}.wis,.wh.leeg{display:none}.wis{place-items:center;flex:none;width:2.75rem;height:2.75rem;border-radius:99px;border:1px solid var(--edge);background:var(--surface);color:var(--accent);cursor:pointer}.wis:hover{background:var(--fld)}.wis .chev{width:20px;height:20px;transition:transform .2s}
@@ -482,6 +482,25 @@ function menuWissel(){MDICHT=!MDICHT;KIES=false;kiesPlek();ls.set('jtp-menu',MDI
  g.onpointermove=e=>{if(x0===null)return;const d=e.clientX-x0,goed=MDICHT?d>0:d<0;if(Math.abs(d)>10)al=Date.now();g.style.transform=goed?`translateX(${Math.max(-14,Math.min(14,d/2))}px)`:'';if(goed&&Math.abs(d)>24){los();al=Date.now();menuWissel()}};
  g.onpointerup=g.onpointercancel=()=>{los()}}
 addEventListener('resize',()=>{zoom();menu()});zoom();
+
+// tekstwolkje: elke title en data-w verschijnt direct bij de muis erop of met de Tab-toets, in plaats van het trage wolkje van de browser.
+// Zolang het in beeld is, is de title van het element af; daarna staat hij er weer op.
+{const T=document.createElement('div');T.id='tip';T.hidden=true;T.setAttribute('aria-hidden','true');T.innerHTML='<span></span><i></i>';document.body.appendChild(T);let el=null,ti=null;
+ const weg=()=>{if(el&&ti!==null&&!el.hasAttribute('title')&&el.isConnected)el.title=ti;el=ti=null;T.hidden=true};
+ const toon=e=>{if(e!==el)weg();if(!e||!e.isConnected)return;const t=e.getAttribute('title')||(e===el&&ti)||e.dataset.w;if(!t){weg();return}if(e.hasAttribute('title')){ti=t;e.removeAttribute('title')}el=e;
+  T.firstChild.textContent=t;T.hidden=false;T.style.transform='';const r=e.getBoundingClientRect(),b=T.offsetWidth,h=T.offsetHeight,B=innerWidth,p=T.lastChild.style,zij=!!e.closest('.side')&&r.right+b+14<B;let x,y;p.cssText='';
+  if(zij){x=r.right+10;y=Math.max(8,Math.min(r.top+r.height/2-h/2,innerHeight-h-8));p.left='0';p.top=r.top+r.height/2-y+'px'}
+  else{const mid=r.left+Math.min(r.width/2,90),onder=r.top-h-10<4;x=Math.max(8,Math.min(mid-b/2,B-b-8));y=onder?r.bottom+10:r.top-h-10;p.left=Math.max(12,Math.min(mid-x,b-12))+'px';p[onder?'top':'bottom']='0'}
+  T.style.left=x+'px';T.style.top=y+'px'};
+ const van=t=>t&&t.closest?t.closest('[title],[data-w]')||(el&&el.contains(t)?el:null):null;
+ document.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const n=el&&el.contains(e.target)&&!e.target.closest('[title]')?el:van(e.target);if(n!==el)toon(n)});
+ document.documentElement.addEventListener('pointerleave',weg);
+ document.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))toon(van(e.target))});document.addEventListener('focusout',weg);
+ // na een klik kan de tekst van de knop veranderd zijn, of de knop weg
+ document.addEventListener('click',()=>{const e=el;if(e)setTimeout(()=>{if(el===e)e.isConnected&&e.offsetWidth?toon(e):weg()})});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')weg()},true);// bij scrollen schuift er iets anders onder de muis
+ let mx=-1,my=-1,wf=0;document.addEventListener('pointermove',e=>{mx=e.pointerType==='touch'?-1:e.clientX;my=e.clientY},{passive:true});
+ addEventListener('scroll',()=>{if(!wf)wf=requestAnimationFrame(()=>{wf=0;const n=mx<0?null:van(document.elementFromPoint(mx,my));if(n)toon(n);else weg()})},{passive:true,capture:true})}
 
 // ===================== gegevens ophalen en openen =====================
 let V='beo',sel=null,coll=null,ctab='over',bekend=new Set(),eerste=true,LSIG='',LOOPT=null;
