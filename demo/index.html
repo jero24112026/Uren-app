@@ -1445,7 +1445,8 @@ html[lang=en] .row.now .d::after,html[lang=en] .bl.today::after,html[lang=en] .b
 @keyframes ptrSpat{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
 .ptrz{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:1;text-align:center;font:600 14px var(--font);color:var(--muted);pointer-events:none;transition:opacity .2s ease}.ptrz.klaar{color:var(--action,#F07800);font-weight:700}
 .ptr-puf{position:fixed;z-index:59;font-size:18px;pointer-events:none;opacity:0;animation:ptrPuf .9s ease-out both}
-@keyframes ptrPuf{0%{opacity:0;transform:translate(0,0) scale(.5)}25%{opacity:.9}100%{opacity:0;transform:translate(-34px,-6px) scale(1.4)}}
+/* gespiegeld (min bij de breedte): het logo rijdt naar rechts, dus de smalle kant van het wolkje hoort rechts, bij het logo */
+@keyframes ptrPuf{0%{opacity:0;transform:translate(0,0) scale(-.5,.5)}25%{opacity:.9}100%{opacity:0;transform:translate(-34px,-6px) scale(-1.4,1.4)}}
 .mflogo{transition:transform .15s ease}
 .mflogo.mf-rij{animation:mfRij 2.2s cubic-bezier(.45,0,.3,1) both}
 @keyframes mfRij{0%{transform:translateX(0)}10%{transform:translateX(-10px) rotate(-6deg)}42%{transform:translateX(75vw) rotate(0)}43%{transform:translateX(75vw);opacity:0}44%{transform:translateX(-75vw);opacity:0}45%{opacity:1}82%{transform:translateX(6px) rotate(4deg)}90%{transform:translateX(-3px) rotate(-2deg)}100%{transform:translateX(0) rotate(0)}}
@@ -1789,7 +1790,7 @@ const BOL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFcAAABXCAYAAABxyNlsAAB
 const themeOf=()=>S.theme==='light'||S.theme==='dark'?S.theme:'auto';
 function applyTheme(){const t=themeOf(),r=document.documentElement;if(t==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);
   const dk=t==='dark'||(t==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.querySelectorAll('meta[name=theme-color]').forEach(m=>{if(t==='auto'){m.setAttribute('content',m.getAttribute('media').includes('dark')?'#0F0F10':'#E6E6E8')}else m.setAttribute('content',dk?'#0F0F10':'#E6E6E8')})}
-const APP_VERSION='7.9',APP_DATE='23 december 2026',APP_BUILD='2026-12-24a';
+const APP_VERSION='7.9',APP_DATE='23 december 2026',APP_BUILD='2026-12-25a';
 // laatste build waarvoor een open app 'Tik om te vernieuwen' laat zien; bij een kleine update niet aanpassen (die komt vanzelf mee bij een volgende keer openen)
 const APP_MELD='2026-12-23b';
 // niet inzoomen: knijpen (iOS) en dubbeltikken tegenhouden
