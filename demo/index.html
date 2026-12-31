@@ -5805,15 +5805,16 @@ async function bonPas(url,max=640000){if(url.length<=max)return url;const im=new
  throw new Error('Foto te groot')}
 let plBonBezig=false;
 async function plBonnen(){if(window.DEMO||!S.wk||!crypto.subtle||plBonBezig)return;
- const L=(S.decl||[]).filter(x=>x.pn&&x.hoe==='mail'&&Date.now()-x.t<30*864e5).slice(0,10);if(!L.length)return;plBonBezig=true;let n=0;
+ const L=(S.decl||[]).filter(x=>x.pn&&x.hoe==='mail'&&Date.now()-x.t<30*864e5).sort((a,b)=>a.pn-b.pn).slice(0,10);if(!L.length)return;plBonBezig=true;let n=0;
  try{const k=await plSleutel(),r=await postJ('pl/ik',{pub:k.pub,type:'bon'},true);S.plAan=!!r.aan;if(!r.planners||!r.planners.length)return;
   const ontv={c:k.pub};r.planners.forEach(p=>ontv[p.id]=p.pub);
-  for(const x of L){const url=await bonHaal(x.id);if(!url){delete x.pn;continue}
+  // één geweigerde bon houdt de rest niet tegen: die schuift achteraan en komt later weer aan de beurt
+  for(const x of L)try{const url=await bonHaal(x.id);if(!url){delete x.pn;continue}
    const datum=x.datum||tdKey(),per=datum.slice(0,7);
    const pak=await JTC.pakIn({v:1,naam:S.name||'',per,at:x.t,nr:x.id,datum,bedrag:x.bedrag||'',soort:x.soort||dsoortGok(x.oms),winkel:x.winkel||'',toelichting:x.toelichting||'',betaald:x.betaald==='jobtrans'?'jobtrans':'zelf',origineel:!!x.origineel,factuur:!!x.factuur},ontv);
    const foto=await JTC.zet(JTC.ub(pak.K),{jpg:(await bonPas(url)).split(',')[1]});
    await postJ('pl/indienen',{type:'bon',per,nr:x.id,env:pak.env,keys:pak.keys,foto},true);
-   delete x.pn;if(S.plAan)x.status='wacht';n++;save()}
+   delete x.pn;if(S.plAan)x.status='wacht';n++;save()}catch(e){x.pn++}
  }catch(e){/* volgende keer opnieuw */}finally{plBonBezig=false;save()}
  if(n&&S.plAan)setTimeout(plSync,1500)}
 // planning van deze en volgende maand bijwerken voor de planner (alleen als de planneromgeving aan staat, hooguit eens per 6 uur en alleen bij een wijziging)
